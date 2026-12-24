@@ -1,0 +1,23 @@
+{
+  "block.scpfacility.console": "Пульт управления",
+  "block.scpfacility.lamp": "Лампа комплекса",
+  "block.scpfacility.siren": "Сирена",
+  "item.scpfacility.keycard": "Карта доступа",
+  "item.scpfacility.linker": "Связыватель дверей",
+  "itemGroup.scpfacility": "Комплекс SCP",
+  "message.scpfacility.denied": "Доступ запрещён",
+  "message.scpfacility.linked": "Дверь подключена",
+  "message.scpfacility.unlinked": "Дверь отключена",
+  "message.scpfacility.lockdown_on": "БЛОКИРОВКА ВКЛЮЧЕНА",
+  "message.scpfacility.lockdown_off": "Блокировка снята",
+  "screen.scpfacility.panel": "Пульт управления фондом",
+  "button.scpfacility.lockdown_on": "Включить блокировку",
+  "button.scpfacility.lockdown_off": "Снять блокировку",
+  "button.scpfacility.alarm_on": "Включить тревогу",
+  "button.scpfacility.alarm_off": "Выключить тревогу",
+  "button.scpfacility.lights_on": "Включить свет",
+  "button.scpfacility.lights_off": "Выключить свет",
+  "button.scpfacility.doors_open": "Открыть двери",
+  "button.scpfacility.doors_close": "Закрыть двери",
+  "button.scpfacility.status": "Состояние"
+}

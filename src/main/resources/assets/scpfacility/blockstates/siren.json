@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "scpfacility:block/siren"
+    },
+    "lit=true": {
+      "model": "scpfacility:block/siren_on"
+    }
+  }
+}

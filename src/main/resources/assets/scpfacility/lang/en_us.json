@@ -1,0 +1,23 @@
+{
+  "block.scpfacility.console": "Control Console",
+  "block.scpfacility.lamp": "Facility Lamp",
+  "block.scpfacility.siren": "Siren",
+  "item.scpfacility.keycard": "Keycard",
+  "item.scpfacility.linker": "Door Linker",
+  "itemGroup.scpfacility": "SCP Facility",
+  "message.scpfacility.denied": "Access denied",
+  "message.scpfacility.linked": "Door linked",
+  "message.scpfacility.unlinked": "Door unlinked",
+  "message.scpfacility.lockdown_on": "LOCKDOWN ENGAGED",
+  "message.scpfacility.lockdown_off": "Lockdown lifted",
+  "screen.scpfacility.panel": "Foundation Control Panel",
+  "button.scpfacility.lockdown_on": "Start lockdown",
+  "button.scpfacility.lockdown_off": "Lift lockdown",
+  "button.scpfacility.alarm_on": "Alarm on",
+  "button.scpfacility.alarm_off": "Alarm off",
+  "button.scpfacility.lights_on": "Lights on",
+  "button.scpfacility.lights_off": "Lights off",
+  "button.scpfacility.doors_open": "Open doors",
+  "button.scpfacility.doors_close": "Close doors",
+  "button.scpfacility.status": "Status"
+}

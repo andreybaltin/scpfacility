@@ -1,0 +1,46 @@
+package com.example.scpfacility;
+
+import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.state.properties.BlockStateProperties;
+import net.minecraftforge.fml.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+
+public class Registry {
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ScpFacility.ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ScpFacility.ID);
+
+    public static final ItemGroup TAB = new ItemGroup(ScpFacility.ID) {
+        @Override
+        public ItemStack makeIcon() {
+            return new ItemStack(Registry.KEYCARD.get());
+        }
+    };
+
+    public static final RegistryObject<Block> CONSOLE = block("console", new ConsoleBlock(metal()));
+    public static final RegistryObject<Block> LAMP = block("lamp", new SyncedBlock(
+            metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 15 : 0), false));
+    public static final RegistryObject<Block> SIREN = block("siren", new SyncedBlock(
+            metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 7 : 0), true));
+
+    public static final RegistryObject<Item> KEYCARD = ITEMS.register("keycard",
+            () -> new Item(new Item.Properties().tab(TAB).stacksTo(1)));
+    public static final RegistryObject<Item> LINKER = ITEMS.register("linker",
+            () -> new LinkerItem(new Item.Properties().tab(TAB).stacksTo(1)));
+
+    private static AbstractBlock.Properties metal() {
+        return AbstractBlock.Properties.of(Material.METAL).strength(3.0F, 8.0F);
+    }
+
+    private static RegistryObject<Block> block(String name, Block instance) {
+        RegistryObject<Block> result = BLOCKS.register(name, () -> instance);
+        ITEMS.register(name, () -> new BlockItem(result.get(), new Item.Properties().tab(TAB)));
+        return result;
+    }
+}

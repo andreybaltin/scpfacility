@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="CC BY-SA 3.0"
+[[mods]]
+modId="scpfacility"
+version="0.2.0"
+displayName="SCP Facility"
+description="Facility control core. Inspired by the SCP Foundation wiki (CC BY-SA 3.0)."

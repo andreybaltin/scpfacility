@@ -1,0 +1,43 @@
+package com.example.scpfacility;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.command.CommandSource;
+import net.minecraft.command.Commands;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.world.server.ServerWorld;
+
+import java.util.function.BiConsumer;
+
+/** /facility ... - for operators, command blocks and, later, a web bridge over RCON. */
+public class FacilityCommand {
+    public static void register(CommandDispatcher<CommandSource> dispatcher) {
+        dispatcher.register(Commands.literal("facility")
+                .requires(s -> s.hasPermission(2))
+                .then(toggle("lights", "on", "off", (w, v) -> FacilityData.get(w).setLights(v)))
+                .then(toggle("alarm", "on", "off", (w, v) -> FacilityData.get(w).setAlarm(v)))
+                .then(toggle("lockdown", "on", "off", (w, v) -> FacilityData.get(w).setLockdown(w, v)))
+                .then(toggle("doors", "open", "close", (w, v) -> FacilityData.get(w).setDoors(w, v)))
+                .then(Commands.literal("status").executes(c -> report(c.getSource()))));
+    }
+
+    private static LiteralArgumentBuilder<CommandSource> toggle(String name, String on, String off,
+                                                                BiConsumer<ServerWorld, Boolean> action) {
+        return Commands.literal(name)
+                .then(Commands.literal(on).executes(c -> {
+                    action.accept(c.getSource().getLevel(), true);
+                    return report(c.getSource());
+                }))
+                .then(Commands.literal(off).executes(c -> {
+                    action.accept(c.getSource().getLevel(), false);
+                    return report(c.getSource());
+                }));
+    }
+
+    private static int report(CommandSource source) {
+        FacilityData d = FacilityData.get(source.getLevel());
+        source.sendSuccess(new StringTextComponent("lights=" + d.lights() + " alarm=" + d.alarm()
+                + " lockdown=" + d.lockdown() + " doors=" + d.doorCount()), false);
+        return 1;
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "scpfacility:block/lamp"
+    },
+    "lit=true": {
+      "model": "scpfacility:block/lamp_on"
+    }
+  }
+}
