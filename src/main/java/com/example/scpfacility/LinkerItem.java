@@ -29,9 +29,15 @@ public class LinkerItem extends Item {
                 player.displayClientMessage(new TranslationTextComponent("message.scpfacility.denied"), true);
             } else {
                 if (state.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER) pos = pos.below();
-                boolean linked = FacilityData.get((ServerWorld) world).toggleDoor(pos);
-                player.displayClientMessage(new TranslationTextComponent(
-                        linked ? "message.scpfacility.linked" : "message.scpfacility.unlinked"), true);
+                FacilityData data = FacilityData.get((ServerWorld) world);
+                String message = "message.scpfacility.unlinked";
+                if (!data.unlink(pos)) {
+                    // a linker renamed on an anvil gives its name to the door
+                    String name = stack.hasCustomHoverName() ? stack.getHoverName().getString() : "";
+                    if (name.length() > 40) name = name.substring(0, 40);
+                    message = data.link(pos, name) ? "message.scpfacility.linked" : "message.scpfacility.full";
+                }
+                player.displayClientMessage(new TranslationTextComponent(message), true);
             }
         }
         return ActionResultType.sidedSuccess(world.isClientSide);

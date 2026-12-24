@@ -7,6 +7,7 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.TallBlockItem;
 import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
@@ -32,8 +33,12 @@ public class Registry {
     public static final RegistryObject<Block> CONSOLE = block("console", new ConsoleBlock(metal()));
     public static final RegistryObject<Block> LAMP = block("lamp", new SyncedBlock(
             metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 15 : 0), false));
-    public static final RegistryObject<Block> SIREN = block("siren", new SyncedBlock(
-            metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 12 : 0).noOcclusion(), true));
+    public static final RegistryObject<Block> SIREN = block("siren", new SirenBlock(
+            metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 12 : 0).noOcclusion()));
+    public static final RegistryObject<Block> HERMETIC_DOOR = BLOCKS.register("hermetic_door",
+            () -> new HermeticDoorBlock(AbstractBlock.Properties.of(Material.METAL).strength(6.0F, 30.0F).noOcclusion()));
+    public static final RegistryObject<Item> HERMETIC_DOOR_ITEM = ITEMS.register("hermetic_door",
+            () -> new TallBlockItem(HERMETIC_DOOR.get(), new Item.Properties().tab(TAB)));
 
     public static final RegistryObject<Item> KEYCARD = ITEMS.register("keycard",
             () -> new Item(new Item.Properties().tab(TAB).stacksTo(1)));

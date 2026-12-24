@@ -3,6 +3,7 @@ package com.example.scpfacility;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.BlockItemUseContext;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.BlockStateProperties;
@@ -13,8 +14,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.BlockRayTraceResult;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 
 public class ConsoleBlock extends Block {
     public ConsoleBlock(Properties properties) {
@@ -36,9 +35,9 @@ public class ConsoleBlock extends Block {
     @Override
     public ActionResultType use(BlockState state, World world, BlockPos pos, PlayerEntity player,
                                 Hand hand, BlockRayTraceResult hit) {
-        if (world.isClientSide) {
-            if (player.getItemInHand(hand).getItem() == Registry.KEYCARD.get()) {
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> PanelScreen.open());
+        if (!world.isClientSide) {
+            if (Network.hasKeycard(player)) {
+                Network.sendState((ServerPlayerEntity) player, pos, true);
             } else {
                 player.displayClientMessage(new TranslationTextComponent("message.scpfacility.denied"), true);
             }

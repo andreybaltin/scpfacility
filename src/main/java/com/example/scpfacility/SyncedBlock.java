@@ -7,10 +7,6 @@ import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.particles.RedstoneParticleData;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.shapes.ISelectionContext;
-import net.minecraft.util.math.shapes.VoxelShape;
-import net.minecraft.util.math.shapes.VoxelShapes;
-import net.minecraft.world.IBlockReader;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 
@@ -18,9 +14,6 @@ import java.util.Random;
 
 /** A lamp or siren that follows the facility state once a second (also after chunk reload). */
 public class SyncedBlock extends Block {
-    private static final VoxelShape SIREN_SHAPE = VoxelShapes.or(
-            Block.box(2, 0, 2, 14, 4, 14), Block.box(4, 4, 4, 12, 13, 12));
-
     private final boolean siren;
 
     public SyncedBlock(Properties properties, boolean siren) {
@@ -51,11 +44,6 @@ public class SyncedBlock extends Block {
             world.playSound(null, pos, Registry.SIREN_SOUND.get(), SoundCategory.BLOCKS, 4.0F, 1.0F);
         }
         world.getBlockTicks().scheduleTick(pos, this, 20);
-    }
-
-    @Override
-    public VoxelShape getShape(BlockState state, IBlockReader world, BlockPos pos, ISelectionContext context) {
-        return siren ? SIREN_SHAPE : VoxelShapes.block();
     }
 
     @Override
