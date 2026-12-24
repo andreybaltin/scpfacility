@@ -1,7 +1,5 @@
 package com.example.scpfacility;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.DoorBlock;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.nbt.ListNBT;
 import net.minecraft.util.math.BlockPos;
@@ -9,6 +7,7 @@ import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.storage.WorldSavedData;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -19,6 +18,10 @@ public class FacilityData extends WorldSavedData {
 
     /** Lower half of each linked door and its name, in linking order. */
     private final Map<BlockPos, String> doors = new LinkedHashMap<>();
+    private final Map<BlockPos, String> cameras = new LinkedHashMap<>();
+    /** Doors opened with the code during a lockdown, with the game time when they shut again. */
+    private final Map<BlockPos, Long> granted = new HashMap<>();
+    private String code = "0000";
     private boolean lights = true;
     private boolean alarm = false;
     private boolean lockdown = false;
@@ -36,6 +39,42 @@ public class FacilityData extends WorldSavedData {
     public boolean lockdown() { return lockdown; }
     public int doorCount() { return doors.size(); }
     public Map<BlockPos, String> doors() { return doors; }
+
+    public Map<BlockPos, String> cameras() { return cameras; }
+    public boolean codeMatches(String entered) { return code.equals(entered); }
+
+    public boolean setCode(String value) {
+        if (!value.matches("[0-9]{4,8}")) return false;
+        code = value;
+        setDirty();
+        return true;
+    }
+
+    public void addCamera(BlockPos pos, String name) {
+        if (cameras.size() >= MAX_DOORS) return;
+        cameras.put(pos.immutable(), name);
+        setDirty();
+    }
+
+    public void removeCamera(BlockPos pos) {
+        if (cameras.remove(pos) != null) setDirty();
+    }
+
+    public void grant(ServerWorld world, BlockPos pos) {
+        granted.put(pos.immutable(), world.getGameTime() + 100);
+        DoorOps.setOpen(world, pos, true);
+    }
+
+    /** Shuts every linked door that was opened during a lockdown without the code. */
+    public void enforce(ServerWorld world) {
+        if (!lockdown) return;
+        granted.values().removeIf(until -> until <= world.getGameTime());
+        for (BlockPos pos : doors.keySet()) {
+            if (!granted.containsKey(pos) && world.hasChunkAt(pos) && DoorOps.isOpen(world.getBlockState(pos))) {
+                DoorOps.setOpen(world, pos, false);
+            }
+        }
+    }
 
     public void setLights(boolean value) { lights = value; setDirty(); }
     public void setAlarm(boolean value) { alarm = value; setDirty(); }
@@ -56,15 +95,11 @@ public class FacilityData extends WorldSavedData {
     /** Opens or closes one linked door if its chunk is loaded. */
     public boolean setDoor(ServerWorld world, BlockPos pos, boolean open) {
         if (!doors.containsKey(pos) || !world.hasChunkAt(pos)) return false;
-        BlockState state = world.getBlockState(pos);
-        if (!(state.getBlock() instanceof DoorBlock)) {
+        if (DoorOps.base(world, pos) == null) {
             unlink(pos);
             return false;
         }
-        if (state.getValue(DoorBlock.OPEN) != open) {
-            world.setBlock(pos, state.setValue(DoorBlock.OPEN, open), 10);
-            world.levelEvent(null, open ? 1005 : 1011, pos, 0);
-        }
+        DoorOps.setOpen(world, pos, open);
         return true;
     }
 
@@ -74,6 +109,7 @@ public class FacilityData extends WorldSavedData {
 
     public void setLockdown(ServerWorld world, boolean value) {
         lockdown = value;
+        granted.clear();
         alarm = value;
         if (value) setDoors(world, false);
         setDirty();
@@ -89,6 +125,13 @@ public class FacilityData extends WorldSavedData {
             CompoundNBT door = list.getCompound(i);
             doors.put(BlockPos.of(door.getLong("pos")), door.getString("name"));
         }
+        cameras.clear();
+        ListNBT seen = tag.getList("cameras", 10);
+        for (int i = 0; i < seen.size(); i++) {
+            CompoundNBT camera = seen.getCompound(i);
+            cameras.put(BlockPos.of(camera.getLong("pos")), camera.getString("name"));
+        }
+        if (tag.contains("code")) code = tag.getString("code");
         lights = tag.getBoolean("lights");
         alarm = tag.getBoolean("alarm");
         lockdown = tag.getBoolean("lockdown");
@@ -104,6 +147,15 @@ public class FacilityData extends WorldSavedData {
             list.add(door);
         });
         tag.put("doorList", list);
+        ListNBT seen = new ListNBT();
+        cameras.forEach((pos, name) -> {
+            CompoundNBT camera = new CompoundNBT();
+            camera.putLong("pos", pos.asLong());
+            camera.putString("name", name);
+            seen.add(camera);
+        });
+        tag.put("cameras", seen);
+        tag.putString("code", code);
         tag.putBoolean("lights", lights);
         tag.putBoolean("alarm", alarm);
         tag.putBoolean("lockdown", lockdown);

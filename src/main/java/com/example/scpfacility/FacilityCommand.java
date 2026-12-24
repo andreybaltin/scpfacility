@@ -1,6 +1,7 @@
 package com.example.scpfacility;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
@@ -18,6 +19,11 @@ public class FacilityCommand {
                 .then(toggle("alarm", "on", "off", (w, v) -> FacilityData.get(w).setAlarm(v)))
                 .then(toggle("lockdown", "on", "off", (w, v) -> FacilityData.get(w).setLockdown(w, v)))
                 .then(toggle("doors", "open", "close", (w, v) -> FacilityData.get(w).setDoors(w, v)))
+                .then(Commands.literal("code").then(Commands.argument("digits", StringArgumentType.word()).executes(c -> {
+                    boolean ok = FacilityData.get(c.getSource().getLevel()).setCode(StringArgumentType.getString(c, "digits"));
+                    c.getSource().sendSuccess(new StringTextComponent(ok ? "code changed" : "code must be 4-8 digits"), false);
+                    return ok ? 1 : 0;
+                })))
                 .then(Commands.literal("status").executes(c -> report(c.getSource()))));
     }
 

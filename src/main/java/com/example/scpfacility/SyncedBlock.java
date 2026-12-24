@@ -40,7 +40,7 @@ public class SyncedBlock extends Block {
             world.setBlock(pos, state.setValue(BlockStateProperties.LIT, on), 2);
         }
         // the wail lasts just under 3 s, so start it every third second
-        if (siren && on && world.getGameTime() / 20 % 3 == 0) {
+        if (siren && on && world.getGameTime() / 20 % 4 == 0) {
             world.playSound(null, pos, Registry.SIREN_SOUND.get(), SoundCategory.BLOCKS, 4.0F, 1.0F);
         }
         world.getBlockTicks().scheduleTick(pos, this, 20);

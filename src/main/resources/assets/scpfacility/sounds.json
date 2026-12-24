@@ -4,5 +4,11 @@
     "sounds": [
       "scpfacility:siren"
     ]
+  },
+  "door": {
+    "subtitle": "subtitles.scpfacility.door",
+    "sounds": [
+      "scpfacility:door"
+    ]
   }
 }

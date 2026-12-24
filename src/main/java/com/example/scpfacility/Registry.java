@@ -9,6 +9,7 @@ import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.TallBlockItem;
 import net.minecraft.state.properties.BlockStateProperties;
+import net.minecraft.tileentity.TileEntityType;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import net.minecraftforge.fml.RegistryObject;
@@ -39,6 +40,15 @@ public class Registry {
             () -> new HermeticDoorBlock(AbstractBlock.Properties.of(Material.METAL).strength(6.0F, 30.0F).noOcclusion()));
     public static final RegistryObject<Item> HERMETIC_DOOR_ITEM = ITEMS.register("hermetic_door",
             () -> new TallBlockItem(HERMETIC_DOOR.get(), new Item.Properties().tab(TAB)));
+
+    public static final RegistryObject<Block> CAMERA = block("camera", new CameraBlock(metal().noOcclusion()));
+    public static final RegistryObject<Block> BLAST_DOOR = block("blast_door", new BlastDoorBlock(
+            AbstractBlock.Properties.of(Material.METAL).strength(8.0F, 1200.0F).noOcclusion()));
+    public static final DeferredRegister<TileEntityType<?>> TILES = DeferredRegister.create(ForgeRegistries.TILE_ENTITIES, ScpFacility.ID);
+    public static final RegistryObject<TileEntityType<BlastDoorTile>> BLAST_DOOR_TILE = TILES.register("blast_door",
+            () -> TileEntityType.Builder.of(BlastDoorTile::new, BLAST_DOOR.get()).build(null));
+    public static final RegistryObject<SoundEvent> DOOR_SOUND = SOUNDS.register("door",
+            () -> new SoundEvent(new ResourceLocation(ScpFacility.ID, "door")));
 
     public static final RegistryObject<Item> KEYCARD = ITEMS.register("keycard",
             () -> new Item(new Item.Properties().tab(TAB).stacksTo(1)));

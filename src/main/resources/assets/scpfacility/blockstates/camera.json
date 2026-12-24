@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,hanging=false": {
+      "model": "scpfacility:block/camera_wall"
+    },
+    "facing=north,hanging=true": {
+      "model": "scpfacility:block/camera_ceiling"
+    },
+    "facing=east,hanging=false": {
+      "model": "scpfacility:block/camera_wall",
+      "y": 90
+    },
+    "facing=east,hanging=true": {
+      "model": "scpfacility:block/camera_ceiling",
+      "y": 90
+    },
+    "facing=south,hanging=false": {
+      "model": "scpfacility:block/camera_wall",
+      "y": 180
+    },
+    "facing=south,hanging=true": {
+      "model": "scpfacility:block/camera_ceiling",
+      "y": 180
+    },
+    "facing=west,hanging=false": {
+      "model": "scpfacility:block/camera_wall",
+      "y": 270
+    },
+    "facing=west,hanging=true": {
+      "model": "scpfacility:block/camera_ceiling",
+      "y": 270
+    }
+  }
+}

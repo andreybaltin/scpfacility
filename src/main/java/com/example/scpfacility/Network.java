@@ -1,13 +1,12 @@
 package com.example.scpfacility;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.DoorBlock;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
@@ -15,30 +14,69 @@ import net.minecraftforge.fml.network.NetworkRegistry;
 import net.minecraftforge.fml.network.PacketDistributor;
 import net.minecraftforge.fml.network.simple.SimpleChannel;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
 public class Network {
-    public enum Action { REFRESH, LOCKDOWN, ALARM, LIGHTS, OPEN_ALL, CLOSE_ALL, TOGGLE_DOOR }
+    public enum Action { REFRESH, LOCKDOWN, ALARM, LIGHTS, OPEN_ALL, CLOSE_ALL, TOGGLE_DOOR, SET_CODE, ENTER_CODE }
 
     /** Client to server: a button press on the panel. */
     public static class Press {
         final BlockPos console;
         final Action action;
         final BlockPos door;
+        final String code;
 
-        public Press(BlockPos console, Action action, BlockPos door) {
+        public Press(BlockPos console, Action action, BlockPos door, String code) {
             this.console = console;
             this.action = action;
             this.door = door;
+            this.code = code;
         }
 
         void write(PacketBuffer buf) {
             buf.writeBlockPos(console);
             buf.writeEnum(action);
             buf.writeBlockPos(door);
+            buf.writeUtf(code, 8);
         }
 
         static Press read(PacketBuffer buf) {
-            return new Press(buf.readBlockPos(), buf.readEnum(Action.class), buf.readBlockPos());
+            return new Press(buf.readBlockPos(), buf.readEnum(Action.class), buf.readBlockPos(), buf.readUtf(8));
         }
+    }
+
+    /** Server to client: show the keypad for a door. */
+    public static class Keypad {
+        final BlockPos door;
+
+        Keypad(BlockPos door) {
+            this.door = door;
+        }
+    }
+
+    /** Game time until which a player may not try another code. */
+    private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
+
+    public static void sendKeypad(ServerPlayerEntity player, BlockPos door) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Keypad(door));
+    }
+
+    private static boolean checkCode(ServerPlayerEntity player, FacilityData data, String entered) {
+        long now = player.getLevel().getGameTime();
+        Long until = COOLDOWN.get(player.getUUID());
+        boolean ok = (until == null || now >= until || until - now > 40) && data.codeMatches(entered);
+        if (!ok) {
+            COOLDOWN.put(player.getUUID(), now + 40);
+            player.displayClientMessage(new TranslationTextComponent("message.scpfacility.wrong_code"), true);
+        }
+        return ok;
+    }
+
+    private static boolean near(ServerPlayerEntity player, BlockPos at) {
+        return player.distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5) <= 64 && player.getLevel().hasChunkAt(at);
     }
 
     private static final String VERSION = "1";
@@ -46,6 +84,7 @@ public class Network {
             new ResourceLocation(ScpFacility.ID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     public static void register() {
+        registerKeypad();
         CHANNEL.registerMessage(0, Press.class, Press::write, Press::read, (message, context) -> {
             context.get().enqueueWork(() -> handle(message, context.get().getSender()));
             context.get().setPacketHandled(true);
@@ -57,6 +96,15 @@ public class Network {
         });
     }
 
+    private static void registerKeypad() {
+        CHANNEL.registerMessage(2, Keypad.class, (message, buf) -> buf.writeBlockPos(message.door),
+                buf -> new Keypad(buf.readBlockPos()), (message, context) -> {
+                    context.get().enqueueWork(() ->
+                            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> KeypadScreen.open(message.door)));
+                    context.get().setPacketHandled(true);
+                });
+    }
+
     public static boolean hasKeycard(PlayerEntity player) {
         for (Hand hand : Hand.values()) {
             if (player.getItemInHand(hand).getItem() == Registry.KEYCARD.get()) return true;
@@ -64,25 +112,46 @@ public class Network {
         return false;
     }
 
-    /** The server trusts nothing from the client: keycard, distance and console are checked here. */
+    /** The server trusts nothing from the client: distance, keycard and code are checked here. */
     private static void handle(Press press, ServerPlayerEntity player) {
-        if (player == null || !hasKeycard(player)) return;
+        if (player == null) return;
         ServerWorld world = player.getLevel();
-        BlockPos at = press.console;
-        if (player.distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5) > 64
-                || !world.hasChunkAt(at) || !(world.getBlockState(at).getBlock() instanceof ConsoleBlock)) return;
         FacilityData data = FacilityData.get(world);
+        if (press.action == Action.ENTER_CODE) {
+            // the keypad works without a keycard, but only next to the door
+            if (near(player, press.door) && press.door.equals(DoorOps.base(world, press.door))
+                    && checkCode(player, data, press.code)) {
+                data.grant(world, press.door);
+            }
+            return;
+        }
+        BlockPos at = press.console;
+        if (!hasKeycard(player) || !near(player, at) || !(world.getBlockState(at).getBlock() instanceof ConsoleBlock)) return;
+        boolean locked = data.lockdown();
         switch (press.action) {
-            case LOCKDOWN: data.setLockdown(world, !data.lockdown()); break;
+            case LOCKDOWN:
+                if (!locked || checkCode(player, data, press.code)) data.setLockdown(world, !locked);
+                break;
             case ALARM: data.setAlarm(!data.alarm()); break;
             case LIGHTS: data.setLights(!data.lights()); break;
-            case OPEN_ALL: data.setDoors(world, true); break;
+            case OPEN_ALL:
+                if (!locked) data.setDoors(world, true);
+                else if (checkCode(player, data, press.code)) data.doors().keySet().stream()
+                        .filter(world::hasChunkAt).collect(Collectors.toList()).forEach(door -> data.grant(world, door));
+                break;
             case CLOSE_ALL: data.setDoors(world, false); break;
             case TOGGLE_DOOR:
                 if (data.doors().containsKey(press.door) && world.hasChunkAt(press.door)) {
-                    BlockState state = world.getBlockState(press.door);
-                    boolean open = state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.OPEN);
-                    data.setDoor(world, press.door, !open);
+                    boolean open = DoorOps.isOpen(world.getBlockState(press.door));
+                    if (!locked || open) data.setDoor(world, press.door, !open);
+                    else if (checkCode(player, data, press.code)) data.grant(world, press.door);
+                }
+                break;
+            case SET_CODE:
+                if (!locked && data.setCode(press.code)) {
+                    player.displayClientMessage(new TranslationTextComponent("message.scpfacility.code_set"), true);
+                } else {
+                    player.displayClientMessage(new TranslationTextComponent("message.scpfacility.code_bad"), true);
                 }
                 break;
             default: break;
@@ -101,13 +170,10 @@ public class Network {
         state.lockdown = data.lockdown();
         data.doors().forEach((pos, name) -> {
             boolean loaded = world.hasChunkAt(pos);
-            boolean open = false;
-            if (loaded) {
-                BlockState block = world.getBlockState(pos);
-                open = block.getBlock() instanceof DoorBlock && block.getValue(DoorBlock.OPEN);
-            }
+            boolean open = loaded && DoorOps.isOpen(world.getBlockState(pos));
             state.doors.add(new PanelState.Door(pos, name, open, loaded));
         });
+        data.cameras().forEach((pos, name) -> state.cameras.add(new PanelState.Camera(pos, name)));
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), state);
     }
 }

@@ -22,6 +22,17 @@ public class PanelState {
         }
     }
 
+    public static class Camera {
+        public final BlockPos pos;
+        public final String name;
+
+        public Camera(BlockPos pos, String name) {
+            this.pos = pos;
+            this.name = name;
+        }
+    }
+
+    public final List<Camera> cameras = new ArrayList<>();
     public BlockPos console;
     public boolean openScreen;
     public boolean lights;
@@ -42,6 +53,11 @@ public class PanelState {
             buf.writeBoolean(door.open);
             buf.writeBoolean(door.loaded);
         }
+        buf.writeVarInt(cameras.size());
+        for (Camera camera : cameras) {
+            buf.writeBlockPos(camera.pos);
+            buf.writeUtf(camera.name, 64);
+        }
     }
 
     public static PanelState read(PacketBuffer buf) {
@@ -55,6 +71,8 @@ public class PanelState {
         for (int i = 0; i < count; i++) {
             state.doors.add(new Door(buf.readBlockPos(), buf.readUtf(64), buf.readBoolean(), buf.readBoolean()));
         }
+        int seen = Math.min(buf.readVarInt(), FacilityData.MAX_DOORS);
+        for (int i = 0; i < seen; i++) state.cameras.add(new Camera(buf.readBlockPos(), buf.readUtf(64)));
         return state;
     }
 }

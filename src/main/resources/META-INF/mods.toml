@@ -3,6 +3,6 @@ loaderVersion="[36,)"
 license="CC BY-SA 3.0"
 [[mods]]
 modId="scpfacility"
-version="0.4.0"
+version="0.5.0"
 displayName="SCP Facility"
 description="Facility control core. Inspired by the SCP Foundation wiki (CC BY-SA 3.0)."
