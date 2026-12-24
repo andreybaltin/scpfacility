@@ -27,6 +27,12 @@ public class LinkerItem extends Item {
                 pos = DoorOps.base(world, pos);
                 FacilityData data = FacilityData.get((ServerWorld) world);
                 String message = "message.scpfacility.unlinked";
+                if (player.isShiftKeyDown() && data.doors().containsKey(pos)) {
+                    // Shift + click on a linked door: next card level
+                    data.setLevel(pos, data.level(pos) % 5 + 1);
+                    player.displayClientMessage(new TranslationTextComponent("message.scpfacility.level", data.level(pos)), true);
+                    return ActionResultType.sidedSuccess(false);
+                }
                 if (!data.unlink(pos)) {
                     // a linker renamed on an anvil gives its name to the door
                     String name = stack.hasCustomHoverName() ? stack.getHoverName().getString() : "";

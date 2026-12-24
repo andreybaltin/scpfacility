@@ -6,6 +6,9 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
+import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.fml.event.server.FMLServerStoppedEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -20,17 +23,54 @@ public class FacilityEvents {
         }
     }
 
-    /** During a lockdown clicking any door asks for the code instead. */
+    @SubscribeEvent
+    public static void onBuild(TickEvent.WorldTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.world instanceof ServerWorld) BaseBuilder.tick((ServerWorld) event.world);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayerEntity) {
+            CameraView.tick((ServerPlayerEntity) event.player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getPlayer() instanceof ServerPlayerEntity) CameraView.stop((ServerPlayerEntity) event.getPlayer());
+    }
+
+    @SubscribeEvent
+    public static void onStopped(FMLServerStoppedEvent event) {
+        BaseBuilder.clear();
+    }
+
+    /** Linked doors need a card of their level; during a lockdown they ask for the code instead. */
     @SubscribeEvent
     public static void onClick(PlayerInteractEvent.RightClickBlock event) {
         World world = event.getWorld();
-        if (!(world instanceof ServerWorld) || !FacilityData.get((ServerWorld) world).lockdown()) return;
+        if (!(world instanceof ServerWorld)) return;
+        FacilityData data = FacilityData.get((ServerWorld) world);
         BlockPos base = DoorOps.base(world, event.getPos());
         if (base == null) return;
+        ServerPlayerEntity player = (ServerPlayerEntity) event.getPlayer();
+        boolean linked = data.doors().containsKey(base);
+        if (!data.lockdown()) {
+            boolean ours = world.getBlockState(base).getBlock() instanceof HermeticDoorBlock;
+            if (event.getItemStack().getItem() == Registry.LINKER.get() || player.isShiftKeyDown() || !linked && !ours) return;
+        }
         event.setCanceled(true);
         event.setCancellationResult(ActionResultType.SUCCESS);
+        if (event.getHand() == Hand.MAIN_HAND) {
+            if (data.lockdown()) {
+                Network.sendKeypad(player, base);
+            } else if (Cards.level(player) >= data.level(base)) {
+                DoorOps.setOpen((ServerWorld) world, base, !DoorOps.isOpen(world.getBlockState(base)));
+            } else {
+                player.displayClientMessage(new TranslationTextComponent("message.scpfacility.need_level", data.level(base)), true);
+            }
+        }
         world.sendBlockUpdated(base, world.getBlockState(base), world.getBlockState(base), 3);
         world.sendBlockUpdated(base.above(), world.getBlockState(base.above()), world.getBlockState(base.above()), 3);
-        if (event.getHand() == Hand.MAIN_HAND) Network.sendKeypad((ServerPlayerEntity) event.getPlayer(), base);
     }
 }

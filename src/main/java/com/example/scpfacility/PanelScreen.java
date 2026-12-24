@@ -110,7 +110,7 @@ public class PanelScreen extends Screen {
             if (cameras) {
                 PanelState.Camera camera = state.cameras.get(index);
                 addButton(new Button(x + 220, rowY, 80, 17, text("button.scpfacility.view"),
-                        b -> CameraScreen.open(camera.pos, name(camera.name, "screen.scpfacility.camera", index))));
+                        b -> press(Network.Action.VIEW_CAMERA, camera.pos)));
             } else {
                 PanelState.Door door = state.doors.get(index);
                 Button toggle = addButton(new Button(x + 220, rowY, 80, 17,

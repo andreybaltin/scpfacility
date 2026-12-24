@@ -36,7 +36,7 @@ public class ConsoleBlock extends Block {
     public ActionResultType use(BlockState state, World world, BlockPos pos, PlayerEntity player,
                                 Hand hand, BlockRayTraceResult hit) {
         if (!world.isClientSide) {
-            if (Network.hasKeycard(player)) {
+            if (Cards.level(player) >= 4) {
                 Network.sendState((ServerPlayerEntity) player, pos, true);
             } else {
                 player.displayClientMessage(new TranslationTextComponent("message.scpfacility.denied"), true);

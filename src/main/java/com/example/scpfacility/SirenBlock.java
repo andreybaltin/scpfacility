@@ -32,6 +32,16 @@ public class SirenBlock extends SyncedBlock {
     }
 
     @Override
+    public boolean hasTileEntity(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public net.minecraft.tileentity.TileEntity createTileEntity(BlockState state, IBlockReader world) {
+        return new SirenTile();
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockItemUseContext context) {
         return defaultBlockState().setValue(BlockStateProperties.FACING, context.getClickedFace());
     }

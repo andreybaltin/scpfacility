@@ -35,7 +35,7 @@ public class Registry {
     public static final RegistryObject<Block> LAMP = block("lamp", new SyncedBlock(
             metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 15 : 0), false));
     public static final RegistryObject<Block> SIREN = block("siren", new SirenBlock(
-            metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 12 : 0).noOcclusion()));
+            metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion()));
     public static final RegistryObject<Block> HERMETIC_DOOR = BLOCKS.register("hermetic_door",
             () -> new HermeticDoorBlock(AbstractBlock.Properties.of(Material.METAL).strength(6.0F, 30.0F).noOcclusion()));
     public static final RegistryObject<Item> HERMETIC_DOOR_ITEM = ITEMS.register("hermetic_door",
@@ -50,10 +50,21 @@ public class Registry {
     public static final RegistryObject<SoundEvent> DOOR_SOUND = SOUNDS.register("door",
             () -> new SoundEvent(new ResourceLocation(ScpFacility.ID, "door")));
 
-    public static final RegistryObject<Item> KEYCARD = ITEMS.register("keycard",
-            () -> new Item(new Item.Properties().tab(TAB).stacksTo(1)));
+    public static final RegistryObject<Item> CARD_1 = card("keycard_1", 1);
+    public static final RegistryObject<Item> CARD_2 = card("keycard_2", 2);
+    public static final RegistryObject<Item> CARD_3 = card("keycard_3", 3);
+    public static final RegistryObject<Item> CARD_4 = card("keycard_4", 4);
+    /** The card of older versions is now the top level. */
+    public static final RegistryObject<Item> KEYCARD = card("keycard", 5);
+    public static final RegistryObject<Block> BUILDER = block("base_builder", new BuilderBlock(metal()));
+    public static final RegistryObject<TileEntityType<SirenTile>> SIREN_TILE = TILES.register("siren",
+            () -> TileEntityType.Builder.of(SirenTile::new, SIREN.get()).build(null));
     public static final RegistryObject<Item> LINKER = ITEMS.register("linker",
             () -> new LinkerItem(new Item.Properties().tab(TAB).stacksTo(1)));
+
+    private static RegistryObject<Item> card(String name, int level) {
+        return ITEMS.register(name, () -> new Cards(level, new Item.Properties().tab(TAB).stacksTo(1)));
+    }
 
     private static AbstractBlock.Properties metal() {
         return AbstractBlock.Properties.of(Material.METAL).strength(3.0F, 8.0F);

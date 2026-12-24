@@ -21,6 +21,8 @@ public class FacilityData extends WorldSavedData {
     private final Map<BlockPos, String> cameras = new LinkedHashMap<>();
     /** Doors opened with the code during a lockdown, with the game time when they shut again. */
     private final Map<BlockPos, Long> granted = new HashMap<>();
+    /** Card level a door needs; doors not listed need level 1. */
+    private final Map<BlockPos, Integer> levels = new HashMap<>();
     private String code = "0000";
     private boolean lights = true;
     private boolean alarm = false;
@@ -39,6 +41,13 @@ public class FacilityData extends WorldSavedData {
     public boolean lockdown() { return lockdown; }
     public int doorCount() { return doors.size(); }
     public Map<BlockPos, String> doors() { return doors; }
+
+    public int level(BlockPos pos) { return levels.getOrDefault(pos, 1); }
+
+    public void setLevel(BlockPos pos, int level) {
+        levels.put(pos.immutable(), level);
+        setDirty();
+    }
 
     public Map<BlockPos, String> cameras() { return cameras; }
     public boolean codeMatches(String entered) { return code.equals(entered); }
@@ -80,6 +89,7 @@ public class FacilityData extends WorldSavedData {
     public void setAlarm(boolean value) { alarm = value; setDirty(); }
 
     public boolean unlink(BlockPos pos) {
+        levels.remove(pos);
         boolean removed = doors.remove(pos) != null;
         if (removed) setDirty();
         return removed;
@@ -118,12 +128,14 @@ public class FacilityData extends WorldSavedData {
     @Override
     public void load(CompoundNBT tag) {
         doors.clear();
+        levels.clear();
         // worlds saved by 0.3.0 and older
         for (long value : tag.getLongArray("doors")) doors.put(BlockPos.of(value), "");
         ListNBT list = tag.getList("doorList", 10);
         for (int i = 0; i < list.size(); i++) {
             CompoundNBT door = list.getCompound(i);
             doors.put(BlockPos.of(door.getLong("pos")), door.getString("name"));
+            if (door.contains("level")) levels.put(BlockPos.of(door.getLong("pos")), door.getInt("level"));
         }
         cameras.clear();
         ListNBT seen = tag.getList("cameras", 10);
@@ -144,6 +156,7 @@ public class FacilityData extends WorldSavedData {
             CompoundNBT door = new CompoundNBT();
             door.putLong("pos", pos.asLong());
             door.putString("name", name);
+            door.putInt("level", level(pos));
             list.add(door);
         });
         tag.put("doorList", list);

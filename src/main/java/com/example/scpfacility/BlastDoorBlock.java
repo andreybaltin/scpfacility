@@ -135,7 +135,7 @@ public class BlastDoorBlock extends Block {
     public ActionResultType use(BlockState state, World world, BlockPos pos, PlayerEntity player,
                                 Hand hand, BlockRayTraceResult hit) {
         if (!world.isClientSide) {
-            if (Network.hasKeycard(player)) {
+            if (Cards.level(player) >= 1) {
                 setOpen((ServerWorld) world, controller(state, pos), !state.getValue(OPEN));
             } else {
                 player.displayClientMessage(new net.minecraft.util.text.TranslationTextComponent("message.scpfacility.denied"), true);

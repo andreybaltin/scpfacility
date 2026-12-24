@@ -1,0 +1,220 @@
+package com.example.scpfacility;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.DoorBlock;
+import net.minecraft.block.WallSignBlock;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.state.properties.BlockStateProperties;
+import net.minecraft.state.properties.DoubleBlockHalf;
+import net.minecraft.tileentity.SignTileEntity;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.Direction;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.world.server.ServerWorld;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+/**
+ * Builds the layout from data/scpfacility/base.txt a little every tick, so that the server does not freeze.
+ * Coordinates are relative: y=0 is the ground, the main gate is at z=0, the base extends to -z (north).
+ */
+public class BaseBuilder {
+    private static final int CLEAR_HEIGHT = 20;
+    private static final Map<ServerWorld, BaseBuilder> RUNNING = new HashMap<>();
+
+    private final List<String> lines;
+    private final BlockPos origin;
+    private final UUID owner;
+    private int line;
+    /** Cursor inside the current box. */
+    private int x, y, z;
+    private boolean inBox;
+
+    private BaseBuilder(List<String> lines, BlockPos origin, UUID owner) {
+        this.lines = lines;
+        this.origin = origin;
+        this.owner = owner;
+    }
+
+    public static boolean start(ServerWorld world, BlockPos builderPos, UUID owner) {
+        if (RUNNING.containsKey(world)) return false;
+        InputStream in = BaseBuilder.class.getResourceAsStream("/data/scpfacility/base.txt");
+        if (in == null) return false;
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            // the gate ends up three blocks north of the builder block
+            RUNNING.put(world, new BaseBuilder(reader.lines().collect(Collectors.toList()), builderPos.offset(0, -1, -5), owner));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return true;
+    }
+
+    public static void tick(ServerWorld world) {
+        BaseBuilder job = RUNNING.get(world);
+        if (job == null) return;
+        long end = System.nanoTime() + 25_000_000L;
+        while (job.line < job.lines.size() && System.nanoTime() < end) job.step(world);
+        if (job.line >= job.lines.size()) {
+            RUNNING.remove(world);
+            ServerPlayerEntity player = world.getServer().getPlayerList().getPlayer(job.owner);
+            if (player != null) player.displayClientMessage(new TranslationTextComponent("message.scpfacility.built"), false);
+        }
+    }
+
+    public static void clear() {
+        RUNNING.clear();
+    }
+
+    private static BlockState block(String code) {
+        switch (code) {
+            case "grass": return Blocks.GRASS_BLOCK.defaultBlockState();
+            case "road": return Blocks.GRAY_CONCRETE.defaultBlockState();
+            case "line": return Blocks.YELLOW_CONCRETE.defaultBlockState();
+            case "white": return Blocks.WHITE_CONCRETE.defaultBlockState();
+            case "black": return Blocks.BLACK_CONCRETE.defaultBlockState();
+            case "wall": return Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+            case "dark": return Blocks.STONE_BRICKS.defaultBlockState();
+            case "floor": return Blocks.SMOOTH_STONE.defaultBlockState();
+            case "roof": return Blocks.ANDESITE.defaultBlockState();
+            case "glass": return Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
+            case "red": return Blocks.RED_CONCRETE.defaultBlockState();
+            case "bars": return Blocks.IRON_BARS.defaultBlockState();
+            case "glow": return Blocks.GLOWSTONE.defaultBlockState();
+            case "lamp": return Registry.LAMP.get().defaultBlockState();
+            default: return Blocks.AIR.defaultBlockState();
+        }
+    }
+
+    private BlockPos at(String[] p, int i) {
+        return origin.offset(Integer.parseInt(p[i]), Integer.parseInt(p[i + 1]), Integer.parseInt(p[i + 2]));
+    }
+
+    /** One block of a box, or one whole special object. */
+    private void step(ServerWorld world) {
+        String text = lines.get(line);
+        String[] p = text.split(" ", text.startsWith("T ") ? 5 : text.startsWith("C ") ? 6 : 7);
+        FacilityData data = FacilityData.get(world);
+        switch (p[0]) {
+            case "A": clearStep(world, p); return;
+            case "F": fillStep(world, p); return;
+            case "D": gate(world, data, p); break;
+            case "H": door(world, data, p); break;
+            case "C": {
+                BlockPos pos = at(p, 1);
+                world.setBlock(pos, Registry.CAMERA.get().defaultBlockState().setValue(BlockStateProperties.HANGING, true)
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.byName(p[4])), 3);
+                data.addCamera(pos, p[5]);
+                break;
+            }
+            case "S": world.setBlock(at(p, 1), Registry.SIREN.get().defaultBlockState()
+                    .setValue(BlockStateProperties.FACING, Direction.byName(p[4])), 3); break;
+            case "K": world.setBlock(at(p, 1), Registry.CONSOLE.get().defaultBlockState()
+                    .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.byName(p[4])), 3); break;
+            case "T": sign(world, p); break;
+            default: break;
+        }
+        line++;
+    }
+
+    /** "A x1 z1 x2 z2": remove everything above the ground and put earth under it. */
+    private void clearStep(ServerWorld world, String[] p) {
+        int x1 = Integer.parseInt(p[1]), z1 = Integer.parseInt(p[2]), x2 = Integer.parseInt(p[3]), z2 = Integer.parseInt(p[4]);
+        if (!inBox) {
+            x = x1;
+            y = 0;
+            z = z1;
+            inBox = true;
+        }
+        BlockPos pos = origin.offset(x, y, z);
+        if (y == 0) world.setBlock(pos.below(), Blocks.DIRT.defaultBlockState(), 18);
+        if (!world.getBlockState(pos).isAir()) world.setBlock(pos, Blocks.AIR.defaultBlockState(), 18);
+        if (++y > CLEAR_HEIGHT || pos.getY() >= 255) {
+            y = 0;
+            if (++x > x2) {
+                x = x1;
+                if (++z > z2) {
+                    inBox = false;
+                    line++;
+                }
+            }
+        }
+    }
+
+    /** "F block x1 y1 z1 x2 y2 z2" */
+    private void fillStep(ServerWorld world, String[] p) {
+        String[] last = p[6].split(" ");
+        int x1 = Integer.parseInt(p[2]), y1 = Integer.parseInt(p[3]), z1 = Integer.parseInt(p[4]);
+        int x2 = Integer.parseInt(p[5]), y2 = Integer.parseInt(last[0]), z2 = Integer.parseInt(last[1]);
+        if (!inBox) {
+            x = x1;
+            y = y1;
+            z = z1;
+            inBox = true;
+        }
+        BlockState state = block(p[1]);
+        world.setBlock(origin.offset(x, y, z), state, state.is(Blocks.IRON_BARS) ? 3 : 18);
+        if (++x > x2) {
+            x = x1;
+            if (++z > z2) {
+                z = z1;
+                if (++y > y2) {
+                    inBox = false;
+                    line++;
+                }
+            }
+        }
+    }
+
+    /** "D facing level x y z name": a 3x3 gate with its bottom middle at x y z. */
+    private void gate(ServerWorld world, FacilityData data, String[] p) {
+        Direction facing = Direction.byName(p[1]);
+        BlockPos base = at(p, 3);
+        Direction right = facing.getClockWise();
+        for (int column = 0; column < 3; column++) {
+            for (int row = 0; row < 3; row++) {
+                world.setBlock(base.relative(right, column - 1).above(row), Registry.BLAST_DOOR.get().defaultBlockState()
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING, facing)
+                        .setValue(BlastDoorBlock.X, column).setValue(BlastDoorBlock.Y, row), 18);
+            }
+        }
+        data.link(base, p[6]);
+        data.setLevel(base, Integer.parseInt(p[2]));
+    }
+
+    private void door(ServerWorld world, FacilityData data, String[] p) {
+        BlockPos base = at(p, 3);
+        BlockState lower = Registry.HERMETIC_DOOR.get().defaultBlockState()
+                .setValue(DoorBlock.FACING, Direction.byName(p[1]).getOpposite());
+        world.setBlock(base, lower, 18);
+        world.setBlock(base.above(), lower.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), 18);
+        data.link(base, p[6]);
+        data.setLevel(base, Integer.parseInt(p[2]));
+    }
+
+    /** "T x y z line|line": a sign hanging on the south side of a wall. */
+    private void sign(ServerWorld world, String[] p) {
+        BlockPos pos = at(p, 1);
+        Block block = Blocks.OAK_WALL_SIGN;
+        world.setBlock(pos, block.defaultBlockState().setValue(WallSignBlock.FACING, Direction.SOUTH), 18);
+        TileEntity tile = world.getBlockEntity(pos);
+        if (tile instanceof SignTileEntity) {
+            String[] rows = p[4].split("[|]");
+            for (int i = 0; i < rows.length && i < 4; i++) ((SignTileEntity) tile).setMessage(i, new StringTextComponent(rows[i]));
+            tile.setChanged();
+            world.sendBlockUpdated(pos, tile.getBlockState(), tile.getBlockState(), 3);
+        }
+    }
+}

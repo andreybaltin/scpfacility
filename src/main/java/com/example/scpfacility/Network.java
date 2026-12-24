@@ -1,9 +1,7 @@
 package com.example.scpfacility;
 
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.Hand;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TranslationTextComponent;
@@ -20,7 +18,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class Network {
-    public enum Action { REFRESH, LOCKDOWN, ALARM, LIGHTS, OPEN_ALL, CLOSE_ALL, TOGGLE_DOOR, SET_CODE, ENTER_CODE }
+    public enum Action { REFRESH, LOCKDOWN, ALARM, LIGHTS, OPEN_ALL, CLOSE_ALL, TOGGLE_DOOR, SET_CODE, ENTER_CODE, VIEW_CAMERA }
 
     /** Client to server: a button press on the panel. */
     public static class Press {
@@ -79,7 +77,7 @@ public class Network {
         return player.distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5) <= 64 && player.getLevel().hasChunkAt(at);
     }
 
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ScpFacility.ID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -96,20 +94,32 @@ public class Network {
         });
     }
 
+    /** Server to client: a camera view started or ended. */
+    public static class Viewing {
+        final boolean on;
+
+        Viewing(boolean on) {
+            this.on = on;
+        }
+    }
+
+    public static void sendViewing(ServerPlayerEntity player, boolean on) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Viewing(on));
+    }
+
     private static void registerKeypad() {
+        CHANNEL.registerMessage(3, Viewing.class, (message, buf) -> buf.writeBoolean(message.on),
+                buf -> new Viewing(buf.readBoolean()), (message, context) -> {
+                    context.get().enqueueWork(() ->
+                            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientEvents.setWatching(message.on)));
+                    context.get().setPacketHandled(true);
+                });
         CHANNEL.registerMessage(2, Keypad.class, (message, buf) -> buf.writeBlockPos(message.door),
                 buf -> new Keypad(buf.readBlockPos()), (message, context) -> {
                     context.get().enqueueWork(() ->
                             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> KeypadScreen.open(message.door)));
                     context.get().setPacketHandled(true);
                 });
-    }
-
-    public static boolean hasKeycard(PlayerEntity player) {
-        for (Hand hand : Hand.values()) {
-            if (player.getItemInHand(hand).getItem() == Registry.KEYCARD.get()) return true;
-        }
-        return false;
     }
 
     /** The server trusts nothing from the client: distance, keycard and code are checked here. */
@@ -126,7 +136,7 @@ public class Network {
             return;
         }
         BlockPos at = press.console;
-        if (!hasKeycard(player) || !near(player, at) || !(world.getBlockState(at).getBlock() instanceof ConsoleBlock)) return;
+        if (Cards.level(player) < 4 || !near(player, at) || !(world.getBlockState(at).getBlock() instanceof ConsoleBlock)) return;
         boolean locked = data.lockdown();
         switch (press.action) {
             case LOCKDOWN:
@@ -152,6 +162,12 @@ public class Network {
                     player.displayClientMessage(new TranslationTextComponent("message.scpfacility.code_set"), true);
                 } else {
                     player.displayClientMessage(new TranslationTextComponent("message.scpfacility.code_bad"), true);
+                }
+                break;
+            case VIEW_CAMERA:
+                if (data.cameras().containsKey(press.door)) {
+                    CameraView.start(player, press.door);
+                    return;
                 }
                 break;
             default: break;

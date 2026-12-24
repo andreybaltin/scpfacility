@@ -54,6 +54,15 @@ public class CameraBlock extends Block {
         super.onRemove(state, world, pos, next, moving);
     }
 
+    /** A card of level 3 or higher opens the view right at the camera. */
+    @Override
+    public net.minecraft.util.ActionResultType use(BlockState state, World world, BlockPos pos,
+            net.minecraft.entity.player.PlayerEntity player, net.minecraft.util.Hand hand, net.minecraft.util.math.BlockRayTraceResult hit) {
+        if (hand != net.minecraft.util.Hand.MAIN_HAND || Cards.level(player) < 3) return net.minecraft.util.ActionResultType.PASS;
+        if (!world.isClientSide) CameraView.start((net.minecraft.entity.player.ServerPlayerEntity) player, pos);
+        return net.minecraft.util.ActionResultType.sidedSuccess(world.isClientSide);
+    }
+
     @Override
     public VoxelShape getShape(BlockState state, IBlockReader world, BlockPos pos, ISelectionContext context) {
         return SHAPE;
