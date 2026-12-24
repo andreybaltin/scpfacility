@@ -19,5 +19,6 @@
   "button.scpfacility.lights_off": "Выключить свет",
   "button.scpfacility.doors_open": "Открыть двери",
   "button.scpfacility.doors_close": "Закрыть двери",
-  "button.scpfacility.status": "Состояние"
+  "button.scpfacility.status": "Состояние",
+  "subtitles.scpfacility.siren": "Воет сирена"
 }

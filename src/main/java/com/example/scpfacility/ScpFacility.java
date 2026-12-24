@@ -12,6 +12,7 @@ public class ScpFacility {
     public ScpFacility() {
         Registry.BLOCKS.register(FMLJavaModLoadingContext.get().getModEventBus());
         Registry.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
+        Registry.SOUNDS.register(FMLJavaModLoadingContext.get().getModEventBus());
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> FacilityCommand.register(e.getDispatcher()));
     }
 }

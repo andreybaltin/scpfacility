@@ -8,6 +8,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.state.properties.BlockStateProperties;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundEvent;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -15,6 +17,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class Registry {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ScpFacility.ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ScpFacility.ID);
+
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ScpFacility.ID);
+    public static final RegistryObject<SoundEvent> SIREN_SOUND = SOUNDS.register("siren",
+            () -> new SoundEvent(new ResourceLocation(ScpFacility.ID, "siren")));
 
     public static final ItemGroup TAB = new ItemGroup(ScpFacility.ID) {
         @Override
@@ -27,7 +33,7 @@ public class Registry {
     public static final RegistryObject<Block> LAMP = block("lamp", new SyncedBlock(
             metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 15 : 0), false));
     public static final RegistryObject<Block> SIREN = block("siren", new SyncedBlock(
-            metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 7 : 0), true));
+            metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 12 : 0).noOcclusion(), true));
 
     public static final RegistryObject<Item> KEYCARD = ITEMS.register("keycard",
             () -> new Item(new Item.Properties().tab(TAB).stacksTo(1)));

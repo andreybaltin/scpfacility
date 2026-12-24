@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "scpfacility:block/console"
+    },
+    "facing=east": {
+      "model": "scpfacility:block/console",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scpfacility:block/console",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scpfacility:block/console",
+      "y": 270
     }
   }
 }

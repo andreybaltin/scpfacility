@@ -19,5 +19,6 @@
   "button.scpfacility.lights_off": "Lights off",
   "button.scpfacility.doors_open": "Open doors",
   "button.scpfacility.doors_close": "Close doors",
-  "button.scpfacility.status": "Status"
+  "button.scpfacility.status": "Status",
+  "subtitles.scpfacility.siren": "Siren wails"
 }
