@@ -57,6 +57,27 @@ public class Registry {
     /** The card of older versions is now the top level. */
     public static final RegistryObject<Item> KEYCARD = card("keycard", 5);
     public static final RegistryObject<Block> BUILDER = block("base_builder", new BuilderBlock(metal()));
+    public static final RegistryObject<Block> TRANSPORT_PLANE = block("transport_plane", new VehicleBlock("transport_plane", metal().noOcclusion()));
+    public static final RegistryObject<Block> FIGHTER_JET = block("fighter_jet", new VehicleBlock("fighter_jet", metal().noOcclusion()));
+    public static final RegistryObject<Block> HELICOPTER = block("helicopter", new VehicleBlock("helicopter", metal().noOcclusion()));
+    public static final RegistryObject<TileEntityType<VehicleTile>> VEHICLE_TILE = TILES.register("vehicle",
+            () -> TileEntityType.Builder.of(VehicleTile::new, TRANSPORT_PLANE.get(), FIGHTER_JET.get(), HELICOPTER.get()).build(null));
+    static {
+        block("office_table", new DecorBlock(metal().noOcclusion(), 0, 0, 0, 16, 16, 16));
+        block("office_chair", new DecorBlock(metal().noOcclusion(), 3, 0, 3, 13, 16, 13));
+        block("computer", new DecorBlock(metal().noOcclusion(), 1, 0, 2, 15, 13, 14));
+        block("server_rack", new DecorBlock(metal().noOcclusion(), 1, 0, 1, 15, 16, 15));
+        block("locker", new DecorBlock(metal().noOcclusion(), 0, 0, 3, 16, 16, 16));
+        block("crate", new DecorBlock(metal().noOcclusion(), 1, 0, 1, 15, 14, 15));
+        block("filing_cabinet", new DecorBlock(metal().noOcclusion(), 2, 0, 2, 14, 16, 14));
+        block("medical_bed", new DecorBlock(metal().noOcclusion(), 1, 0, 0, 15, 11, 16));
+        block("warning_sign", new DecorBlock(metal().noOcclusion(), 2, 2, 15, 14, 14, 16));
+        block("extinguisher", new DecorBlock(metal().noOcclusion(), 5, 1, 10, 11, 15, 16));
+        block("ceiling_panel", new FixtureBlock(metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion(), false, 7, 2));
+        block("wall_lamp", new FixtureBlock(metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion(), false, 4, 5));
+        block("emergency_lamp", new FixtureBlock(metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 10 : 0).noOcclusion(), true, 4, 7));
+        block("floodlight", new FixtureBlock(metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion(), false, 6, 8));
+    }
     public static final RegistryObject<TileEntityType<SirenTile>> SIREN_TILE = TILES.register("siren",
             () -> TileEntityType.Builder.of(SirenTile::new, SIREN.get()).build(null));
     public static final RegistryObject<Item> LINKER = ITEMS.register("linker",

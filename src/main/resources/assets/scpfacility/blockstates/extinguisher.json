@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "scpfacility:block/extinguisher"
+    },
+    "facing=east": {
+      "model": "scpfacility:block/extinguisher",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scpfacility:block/extinguisher",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scpfacility:block/extinguisher",
+      "y": 270
+    }
+  }
+}

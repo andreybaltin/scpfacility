@@ -124,6 +124,17 @@ public class BaseBuilder {
             case "K": world.setBlock(at(p, 1), Registry.CONSOLE.get().defaultBlockState()
                     .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.byName(p[4])), 3); break;
             case "T": sign(world, p); break;
+            case "B": {
+                // "B name facing x y z"
+                Block named = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+                        new net.minecraft.util.ResourceLocation(ScpFacility.ID, p[1]));
+                BlockState placed = named.defaultBlockState();
+                Direction facing = Direction.byName(p[2]);
+                if (placed.hasProperty(BlockStateProperties.FACING)) placed = placed.setValue(BlockStateProperties.FACING, facing);
+                else placed = placed.setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
+                world.setBlock(at(p, 3), placed, 3);
+                break;
+            }
             default: break;
         }
         line++;

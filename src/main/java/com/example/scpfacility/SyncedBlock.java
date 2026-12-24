@@ -32,10 +32,14 @@ public class SyncedBlock extends Block {
         if (!world.isClientSide) world.getBlockTicks().scheduleTick(pos, this, 1);
     }
 
+    protected boolean active(ServerWorld world, BlockPos pos) {
+        FacilityData data = FacilityData.get(world);
+        return siren ? data.alarm() || world.hasNeighborSignal(pos) : data.lights();
+    }
+
     @Override
     public void tick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        FacilityData data = FacilityData.get(world);
-        boolean on = siren ? data.alarm() || world.hasNeighborSignal(pos) : data.lights();
+        boolean on = active(world, pos);
         if (state.getValue(BlockStateProperties.LIT) != on) {
             world.setBlock(pos, state.setValue(BlockStateProperties.LIT, on), 2);
         }

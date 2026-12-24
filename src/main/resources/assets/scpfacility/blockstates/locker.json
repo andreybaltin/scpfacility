@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "scpfacility:block/locker"
+    },
+    "facing=east": {
+      "model": "scpfacility:block/locker",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scpfacility:block/locker",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scpfacility:block/locker",
+      "y": 270
+    }
+  }
+}

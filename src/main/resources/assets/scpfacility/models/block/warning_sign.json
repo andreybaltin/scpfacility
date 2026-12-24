@@ -1,0 +1,49 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "steel": "scpfacility:block/d_steel",
+    "warning": "scpfacility:block/d_warning",
+    "dark": "scpfacility:block/d_dark",
+    "particle": "scpfacility:block/d_dark"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        15
+      ],
+      "to": [
+        14,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#warning",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#dark"
+        },
+        "down": {
+          "texture": "#dark"
+        },
+        "east": {
+          "texture": "#dark"
+        },
+        "west": {
+          "texture": "#dark"
+        }
+      }
+    }
+  ]
+}

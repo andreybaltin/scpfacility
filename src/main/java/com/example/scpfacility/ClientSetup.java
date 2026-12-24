@@ -12,5 +12,6 @@ public class ClientSetup {
     public static void onSetup(FMLClientSetupEvent event) {
         ClientRegistry.bindTileEntityRenderer(Registry.BLAST_DOOR_TILE.get(), BlastDoorRenderer::new);
         ClientRegistry.bindTileEntityRenderer(Registry.SIREN_TILE.get(), SirenRenderer::new);
+        ClientRegistry.bindTileEntityRenderer(Registry.VEHICLE_TILE.get(), VehicleRenderer::new);
     }
 }
