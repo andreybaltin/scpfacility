@@ -37,6 +37,21 @@ public class VehicleBlock extends Block {
     }
 
     @Override
+    public void onPlace(BlockState state, net.minecraft.world.World world, BlockPos pos, BlockState old, boolean moving) {
+        if (world instanceof net.minecraft.world.server.ServerWorld) {
+            FacilityData.get((net.minecraft.world.server.ServerWorld) world).addPoint("vehicle", pos);
+        }
+    }
+
+    @Override
+    public void onRemove(BlockState state, net.minecraft.world.World world, BlockPos pos, BlockState next, boolean moving) {
+        if (!state.is(next.getBlock()) && world instanceof net.minecraft.world.server.ServerWorld) {
+            FacilityData.get((net.minecraft.world.server.ServerWorld) world).removePoint("vehicle", pos);
+        }
+        super.onRemove(state, world, pos, next, moving);
+    }
+
+    @Override
     public BlockRenderType getRenderShape(BlockState state) {
         return BlockRenderType.INVISIBLE;
     }

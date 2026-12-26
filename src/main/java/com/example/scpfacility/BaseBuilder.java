@@ -69,6 +69,7 @@ public class BaseBuilder {
         while (job.line < job.lines.size() && System.nanoTime() < end) job.step(world);
         if (job.line >= job.lines.size()) {
             RUNNING.remove(world);
+            org.apache.logging.log4j.LogManager.getLogger(ScpFacility.ID).info("Facility built: {} steps", job.lines.size());
             ServerPlayerEntity player = world.getServer().getPlayerList().getPlayer(job.owner);
             if (player != null) player.displayClientMessage(new TranslationTextComponent("message.scpfacility.built"), false);
         }
@@ -78,23 +79,29 @@ public class BaseBuilder {
         RUNNING.clear();
     }
 
+    private static BlockState mod(String name) {
+        return net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+                new net.minecraft.util.ResourceLocation(ScpFacility.ID, name)).defaultBlockState();
+    }
+
     private static BlockState block(String code) {
         switch (code) {
             case "grass": return Blocks.GRASS_BLOCK.defaultBlockState();
-            case "road": return Blocks.GRAY_CONCRETE.defaultBlockState();
+            case "road": return mod("asphalt");
             case "line": return Blocks.YELLOW_CONCRETE.defaultBlockState();
             case "white": return Blocks.WHITE_CONCRETE.defaultBlockState();
-            case "black": return Blocks.BLACK_CONCRETE.defaultBlockState();
-            case "wall": return Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
-            case "dark": return Blocks.STONE_BRICKS.defaultBlockState();
-            case "floor": return Blocks.SMOOTH_STONE.defaultBlockState();
-            case "roof": return Blocks.ANDESITE.defaultBlockState();
+            case "black": return mod("runway");
+            case "wall": return mod("wall_panel");
+            case "dark": return mod("wall_concrete");
+            case "floor": return mod("floor_tile");
+            case "roof": return mod("roof_plate");
             case "glass": return Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
-            case "red": return Blocks.RED_CONCRETE.defaultBlockState();
+            case "red": return mod("wall_red");
             case "bars": return Blocks.IRON_BARS.defaultBlockState();
             case "glow": return Blocks.GLOWSTONE.defaultBlockState();
             case "lamp": return Registry.LAMP.get().defaultBlockState();
-            default: return Blocks.AIR.defaultBlockState();
+            case "air": return Blocks.AIR.defaultBlockState();
+            default: return mod(code);
         }
     }
 
@@ -124,6 +131,15 @@ public class BaseBuilder {
             case "K": world.setBlock(at(p, 1), Registry.CONSOLE.get().defaultBlockState()
                     .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.byName(p[4])), 3); break;
             case "T": sign(world, p); break;
+            case "G": garage(world, data, p); break;
+            case "N": {
+                // "N entity x y z"
+                net.minecraft.entity.EntityType<?> type = net.minecraftforge.registries.ForgeRegistries.ENTITIES.getValue(
+                        new net.minecraft.util.ResourceLocation(ScpFacility.ID, p[1]));
+                type.spawn(world, (net.minecraft.item.ItemStack) null, null, at(p, 2),
+                        net.minecraft.entity.SpawnReason.STRUCTURE, false, false);
+                break;
+            }
             case "B": {
                 // "B name facing x y z"
                 Block named = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
@@ -199,6 +215,22 @@ public class BaseBuilder {
                 world.setBlock(base.relative(right, column - 1).above(row), Registry.BLAST_DOOR.get().defaultBlockState()
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, facing)
                         .setValue(BlastDoorBlock.X, column).setValue(BlastDoorBlock.Y, row), 18);
+            }
+        }
+        data.link(base, p[6]);
+        data.setLevel(base, Integer.parseInt(p[2]));
+    }
+
+    /** "G facing level x y z name": a 10x5 garage door; part x=4 of the bottom row is at x y z. */
+    private void garage(ServerWorld world, FacilityData data, String[] p) {
+        Direction facing = Direction.byName(p[1]);
+        BlockPos base = at(p, 3);
+        Direction right = facing.getClockWise();
+        for (int column = 0; column < 10; column++) {
+            for (int row = 0; row < 5; row++) {
+                world.setBlock(base.relative(right, column - 4).above(row), Registry.GARAGE_DOOR.get().defaultBlockState()
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING, facing)
+                        .setValue(GarageDoorBlock.X, column).setValue(GarageDoorBlock.Y, row), 18);
             }
         }
         data.link(base, p[6]);

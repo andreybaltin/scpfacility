@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/door_keypad"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/door_keypad",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/door_keypad",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/door_keypad",
+   "y": 270
+  }
+ }
+}

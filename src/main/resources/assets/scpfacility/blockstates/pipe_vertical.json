@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/pipe_vertical"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/pipe_vertical",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/pipe_vertical",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/pipe_vertical",
+   "y": 270
+  }
+ }
+}

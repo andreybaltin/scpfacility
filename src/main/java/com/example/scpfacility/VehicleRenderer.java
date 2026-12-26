@@ -32,6 +32,11 @@ public class VehicleRenderer extends TileEntityRenderer<VehicleTile> {
         stack.pushPose();
         stack.translate(0.5, 0, 0.5);
         stack.mulPose(Vector3f.YP.rotationDegrees(180 - tile.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot()));
+        if (!model.equals("helicopter") && !model.equals("fighter_jet") && !model.equals("transport_plane")) {
+            Boxes.draw(model, stack, buffers, light, overlay, 0, 0, 0);
+            stack.popPose();
+            return;
+        }
         IVertexBuilder out = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         float[][] boxes = model.equals("helicopter") ? VehicleModels.HELICOPTER
                 : model.equals("fighter_jet") ? VehicleModels.FIGHTER_JET : VehicleModels.TRANSPORT_PLANE;

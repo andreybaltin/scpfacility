@@ -24,6 +24,13 @@ public class FacilityCommand {
                     c.getSource().sendSuccess(new StringTextComponent(ok ? "code changed" : "code must be 4-8 digits"), false);
                     return ok ? 1 : 0;
                 })))
+                .then(Commands.literal("build").executes(c -> {
+                    boolean started = BaseBuilder.start(c.getSource().getLevel(),
+                            new net.minecraft.util.math.BlockPos(c.getSource().getPosition()),
+                            c.getSource().getEntity() == null ? java.util.UUID.randomUUID() : c.getSource().getEntity().getUUID());
+                    c.getSource().sendSuccess(new StringTextComponent(started ? "building started" : "already building"), true);
+                    return started ? 1 : 0;
+                }))
                 .then(Commands.literal("status").executes(c -> report(c.getSource()))));
     }
 

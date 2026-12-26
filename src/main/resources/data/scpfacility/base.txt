@@ -1564,7 +1564,6 @@ F lamp 77 10 -142 77 10 -142
 F lamp 77 10 -138 77 10 -138
 F lamp 77 10 -134 77 10 -134
 F air 58 1 -132 60 3 -132
-D south 2 59 1 -132 Ангары
 T 61 2 -131 Ангары|Допуск 2
 B crate south 41 1 -143
 B crate south 43 1 -143
@@ -2025,7 +2024,6 @@ F air -64 1 -110 -64 2 -110
 H south 3 -64 1 -110 Камера 1
 T -63 2 -109 Камера 1|Допуск 3
 C -66 5 -116 south Камера 1
-F bars -66 1 -114 -62 4 -114
 F floor -60 0 -117 -54 0 -110
 F dark -60 1 -117 -54 5 -117
 F dark -60 1 -110 -54 5 -110
@@ -2036,7 +2034,6 @@ F lamp -58 6 -115 -58 6 -115
 F air -57 1 -110 -57 2 -110
 H south 3 -57 1 -110 Камера 2
 T -56 2 -109 Камера 2|Допуск 3
-F bars -59 1 -114 -55 4 -114
 F floor -53 0 -117 -47 0 -110
 F dark -53 1 -117 -47 5 -117
 F dark -53 1 -110 -47 5 -110
@@ -2047,7 +2044,6 @@ F lamp -51 6 -115 -51 6 -115
 F air -50 1 -110 -50 2 -110
 H south 3 -50 1 -110 Камера 3
 T -49 2 -109 Камера 3|Допуск 3
-F bars -52 1 -114 -48 4 -114
 F floor -44 0 -117 -38 0 -110
 F dark -44 1 -117 -38 5 -117
 F dark -44 1 -110 -38 5 -110
@@ -2059,7 +2055,6 @@ F air -41 1 -110 -41 2 -110
 H south 3 -41 1 -110 Камера 4
 T -40 2 -109 Камера 4|Допуск 3
 C -43 5 -116 south Камера 4
-F bars -43 1 -114 -39 4 -114
 F floor -37 0 -117 -31 0 -110
 F dark -37 1 -117 -31 5 -117
 F dark -37 1 -110 -31 5 -110
@@ -2070,7 +2065,6 @@ F lamp -35 6 -115 -35 6 -115
 F air -34 1 -110 -34 2 -110
 H south 3 -34 1 -110 Камера 5
 T -33 2 -109 Камера 5|Допуск 3
-F bars -36 1 -114 -32 4 -114
 F floor -30 0 -117 -24 0 -110
 F dark -30 1 -117 -24 5 -117
 F dark -30 1 -110 -24 5 -110
@@ -2081,7 +2075,6 @@ F lamp -28 6 -115 -28 6 -115
 F air -27 1 -110 -27 2 -110
 H south 3 -27 1 -110 Камера 6
 T -26 2 -109 Камера 6|Допуск 3
-F bars -29 1 -114 -25 4 -114
 F floor -67 0 -108 -61 0 -101
 F dark -67 1 -108 -61 5 -108
 F dark -67 1 -101 -61 5 -101
@@ -2093,7 +2086,6 @@ F air -64 1 -101 -64 2 -101
 H south 3 -64 1 -101 Камера 7
 T -63 2 -100 Камера 7|Допуск 3
 C -66 5 -107 south Камера 7
-F bars -66 1 -105 -62 4 -105
 F floor -60 0 -108 -54 0 -101
 F dark -60 1 -108 -54 5 -108
 F dark -60 1 -101 -54 5 -101
@@ -2104,7 +2096,6 @@ F lamp -58 6 -106 -58 6 -106
 F air -57 1 -101 -57 2 -101
 H south 3 -57 1 -101 Камера 8
 T -56 2 -100 Камера 8|Допуск 3
-F bars -59 1 -105 -55 4 -105
 F floor -53 0 -108 -47 0 -101
 F dark -53 1 -108 -47 5 -108
 F dark -53 1 -101 -47 5 -101
@@ -2115,7 +2106,6 @@ F lamp -51 6 -106 -51 6 -106
 F air -50 1 -101 -50 2 -101
 H south 3 -50 1 -101 Камера 9
 T -49 2 -100 Камера 9|Допуск 3
-F bars -52 1 -105 -48 4 -105
 F floor -44 0 -108 -38 0 -101
 F dark -44 1 -108 -38 5 -108
 F dark -44 1 -101 -38 5 -101
@@ -2127,7 +2117,6 @@ F air -41 1 -101 -41 2 -101
 H south 3 -41 1 -101 Камера 10
 T -40 2 -100 Камера 10|Допуск 3
 C -43 5 -107 south Камера 10
-F bars -43 1 -105 -39 4 -105
 F floor -37 0 -108 -31 0 -101
 F dark -37 1 -108 -31 5 -108
 F dark -37 1 -101 -31 5 -101
@@ -2138,7 +2127,6 @@ F lamp -35 6 -106 -35 6 -106
 F air -34 1 -101 -34 2 -101
 H south 3 -34 1 -101 Камера 11
 T -33 2 -100 Камера 11|Допуск 3
-F bars -36 1 -105 -32 4 -105
 F floor -30 0 -108 -24 0 -101
 F dark -30 1 -108 -24 5 -108
 F dark -30 1 -101 -24 5 -101
@@ -2149,7 +2137,6 @@ F lamp -28 6 -106 -28 6 -106
 F air -27 1 -101 -27 2 -101
 H south 3 -27 1 -101 Камера 12
 T -26 2 -100 Камера 12|Допуск 3
-F bars -29 1 -105 -25 4 -105
 F floor 26 0 -117 33 0 -111
 F wall 26 1 -117 33 4 -117
 F wall 26 1 -111 33 4 -111
@@ -3919,3 +3906,2103 @@ B floodlight up 153 12 -71
 B floodlight up -157 12 -54
 B floodlight up -12 12 -2
 B floodlight up 15 12 -2
+G south 2 59 1 -132 Ангары
+S -67 4 -142 south
+B loudspeaker south -64 4 -142
+S 58 4 -143 south
+B loudspeaker south 61 4 -143
+S -1 4 -129 south
+B loudspeaker south 2 4 -129
+B shelf south -4 1 -129
+B pallet_boxes south -4 1 -127
+B shelf south -1 1 -129
+B pallet_boxes south -1 1 -127
+B shelf south 2 1 -129
+B pallet_boxes south 2 1 -127
+S -13 4 -127 south
+B loudspeaker south -10 4 -127
+S 10 4 -127 south
+B loudspeaker south 13 4 -127
+S -1 4 -115 south
+B loudspeaker south 2 4 -115
+B lab_bench south -4 1 -115
+B centrifuge south -2 1 -115
+B chem_tank south 0 1 -115
+B lab_bench south 2 1 -115
+S -13 4 -113 south
+B loudspeaker south -10 4 -113
+S 10 4 -113 south
+B loudspeaker south 13 4 -113
+S -1 4 -99 south
+B loudspeaker south 2 4 -99
+S -13 4 -97 south
+B loudspeaker south -10 4 -97
+S 10 4 -97 south
+B loudspeaker south 13 4 -97
+S -1 4 -86 south
+B loudspeaker south 2 4 -86
+S 0 4 -62 south
+B loudspeaker south 3 4 -62
+S -17 4 -62 south
+B loudspeaker south -14 4 -62
+S -17 4 -55 south
+B loudspeaker south -14 4 -55
+S -17 4 -48 south
+B loudspeaker south -14 4 -48
+S 16 4 -62 south
+B loudspeaker south 19 4 -62
+S 16 4 -55 south
+B loudspeaker south 19 4 -55
+S 16 4 -48 south
+B loudspeaker south 19 4 -48
+B bunk_bed south -66 1 -116
+B cell_toilet south -62 1 -116
+B waypoint_cell north -64 1 -114
+S -65 4 -116 south
+B loudspeaker south -62 4 -116
+B bunk_bed south -59 1 -116
+B cell_toilet south -55 1 -116
+B waypoint_cell north -57 1 -114
+S -58 4 -116 south
+B loudspeaker south -55 4 -116
+B bunk_bed south -52 1 -116
+B cell_toilet south -48 1 -116
+B waypoint_cell north -50 1 -114
+S -51 4 -116 south
+B loudspeaker south -48 4 -116
+B bunk_bed south -43 1 -116
+B cell_toilet south -39 1 -116
+B waypoint_cell north -41 1 -114
+S -42 4 -116 south
+B loudspeaker south -39 4 -116
+B bunk_bed south -36 1 -116
+B cell_toilet south -32 1 -116
+B waypoint_cell north -34 1 -114
+S -35 4 -116 south
+B loudspeaker south -32 4 -116
+B bunk_bed south -29 1 -116
+B cell_toilet south -25 1 -116
+B waypoint_cell north -27 1 -114
+S -28 4 -116 south
+B loudspeaker south -25 4 -116
+B bunk_bed south -66 1 -107
+B cell_toilet south -62 1 -107
+B waypoint_cell north -64 1 -105
+S -65 4 -107 south
+B loudspeaker south -62 4 -107
+B bunk_bed south -59 1 -107
+B cell_toilet south -55 1 -107
+B waypoint_cell north -57 1 -105
+S -58 4 -107 south
+B loudspeaker south -55 4 -107
+B bunk_bed south -52 1 -107
+B cell_toilet south -48 1 -107
+B waypoint_cell north -50 1 -105
+S -51 4 -107 south
+B loudspeaker south -48 4 -107
+B bunk_bed south -43 1 -107
+B cell_toilet south -39 1 -107
+B waypoint_cell north -41 1 -105
+S -42 4 -107 south
+B loudspeaker south -39 4 -107
+B bunk_bed south -36 1 -107
+B cell_toilet south -32 1 -107
+B waypoint_cell north -34 1 -105
+S -35 4 -107 south
+B loudspeaker south -32 4 -107
+B bunk_bed south -29 1 -107
+B cell_toilet south -25 1 -107
+B waypoint_cell north -27 1 -105
+S -28 4 -107 south
+B loudspeaker south -25 4 -107
+S 28 4 -116 south
+B loudspeaker south 31 4 -116
+S 36 4 -116 south
+B loudspeaker south 39 4 -116
+S 44 4 -116 south
+B loudspeaker south 47 4 -116
+S 52 4 -116 south
+B loudspeaker south 55 4 -116
+S 61 4 -116 south
+B loudspeaker south 64 4 -116
+S 69 4 -116 south
+B loudspeaker south 72 4 -116
+S 28 4 -107 south
+B loudspeaker south 31 4 -107
+S 36 4 -107 south
+B loudspeaker south 39 4 -107
+S 44 4 -107 south
+B loudspeaker south 47 4 -107
+S 52 4 -107 south
+B loudspeaker south 55 4 -107
+S 61 4 -107 south
+B loudspeaker south 64 4 -107
+S 69 4 -107 south
+B loudspeaker south 72 4 -107
+S -48 4 -91 south
+B loudspeaker south -45 4 -91
+S -84 4 -114 south
+B loudspeaker south -81 4 -114
+B generator south -89 1 -113
+B generator south -86 1 -113
+B generator south -83 1 -113
+B generator south -80 1 -113
+B generator south -77 1 -113
+S -84 4 -98 south
+B loudspeaker south -81 4 -98
+B shelf south -89 1 -98
+B pallet_boxes south -89 1 -96
+B shelf south -86 1 -98
+B pallet_boxes south -86 1 -96
+B shelf south -83 1 -98
+B pallet_boxes south -83 1 -96
+B shelf south -80 1 -98
+B pallet_boxes south -80 1 -96
+B shelf south -77 1 -98
+B pallet_boxes south -77 1 -96
+S -84 4 -86 south
+B loudspeaker south -81 4 -86
+B shelf south -89 1 -86
+B pallet_boxes south -89 1 -84
+B shelf south -86 1 -86
+B pallet_boxes south -86 1 -84
+B shelf south -83 1 -86
+B pallet_boxes south -83 1 -84
+B shelf south -80 1 -86
+B pallet_boxes south -80 1 -84
+B shelf south -77 1 -86
+B pallet_boxes south -77 1 -84
+S 42 4 -94 south
+B loudspeaker south 45 4 -94
+B bunk_bed south 32 1 -94
+B ammo_crate west 55 1 -92
+B bunk_bed south 35 1 -94
+B ammo_crate west 55 1 -91
+B bunk_bed south 38 1 -94
+B ammo_crate west 55 1 -89
+B bunk_bed south 41 1 -94
+B ammo_crate west 55 1 -88
+B bunk_bed south 44 1 -94
+B ammo_crate west 55 1 -86
+B bunk_bed south 47 1 -94
+B ammo_crate west 55 1 -85
+B bunk_bed south 50 1 -94
+B ammo_crate west 55 1 -83
+B bunk_bed south 53 1 -94
+B ammo_crate west 55 1 -82
+S 71 4 -92 south
+B loudspeaker south 74 4 -92
+S -61 4 -63 south
+B loudspeaker south -58 4 -63
+S -87 4 -62 south
+B loudspeaker south -84 4 -62
+S -87 4 -56 south
+B loudspeaker south -84 4 -56
+S -87 4 -49 south
+B loudspeaker south -84 4 -49
+S -79 4 -62 south
+B loudspeaker south -76 4 -62
+S -79 4 -56 south
+B loudspeaker south -76 4 -56
+S -79 4 -49 south
+B loudspeaker south -76 4 -49
+S -43 4 -62 south
+B loudspeaker south -40 4 -62
+S -43 4 -56 south
+B loudspeaker south -40 4 -56
+S -43 4 -49 south
+B loudspeaker south -40 4 -49
+S -35 4 -62 south
+B loudspeaker south -32 4 -62
+S -35 4 -56 south
+B loudspeaker south -32 4 -56
+S -35 4 -49 south
+B loudspeaker south -32 4 -49
+S 36 4 -65 south
+B loudspeaker south 39 4 -65
+S 36 4 -59 south
+B loudspeaker south 39 4 -59
+S 76 4 -65 south
+B loudspeaker south 79 4 -65
+S 76 4 -59 south
+B loudspeaker south 79 4 -59
+S 57 4 -51 south
+B loudspeaker south 60 4 -51
+B monitor_wall south 48 2 -51
+B control_desk south 48 1 -48
+B monitor_wall south 50 2 -51
+B control_desk south 50 1 -48
+B monitor_wall south 52 2 -51
+B control_desk south 52 1 -48
+B monitor_wall south 54 2 -51
+B control_desk south 54 1 -48
+B monitor_wall south 56 2 -51
+B control_desk south 56 1 -48
+B monitor_wall south 58 2 -51
+B control_desk south 58 1 -48
+B monitor_wall south 60 2 -51
+B control_desk south 60 1 -48
+B monitor_wall south 62 2 -51
+B control_desk south 62 1 -48
+B monitor_wall south 64 2 -51
+B control_desk south 64 1 -48
+B monitor_wall south 66 2 -51
+B control_desk south 66 1 -48
+B monitor_wall south 68 2 -51
+B control_desk south 68 1 -48
+S -57 4 -27 south
+B loudspeaker south -54 4 -27
+B chem_tank south -68 1 -27
+B barrel_yellow south -68 1 -25
+B chem_tank south -65 1 -27
+B barrel_yellow south -65 1 -25
+B chem_tank south -62 1 -27
+B barrel_yellow south -62 1 -25
+B chem_tank south -59 1 -27
+B barrel_yellow south -59 1 -25
+B chem_tank south -56 1 -27
+B barrel_yellow south -56 1 -25
+B chem_tank south -53 1 -27
+B barrel_yellow south -53 1 -25
+B chem_tank south -50 1 -27
+B barrel_yellow south -50 1 -25
+B chem_tank south -47 1 -27
+B barrel_yellow south -47 1 -25
+B chem_tank south -44 1 -27
+B barrel_yellow south -44 1 -25
+S -25 4 -32 south
+B loudspeaker south -22 4 -32
+S -25 4 -25 south
+B loudspeaker south -22 4 -25
+S 26 4 -32 south
+B loudspeaker south 29 4 -32
+S 26 4 -25 south
+B loudspeaker south 29 4 -25
+S 59 4 -31 south
+B loudspeaker south 62 4 -31
+S 94 4 -30 south
+B loudspeaker south 97 4 -30
+N warm_stone -34 1 -106
+N glass_deer -27 1 -106
+F wall_concrete -94 1 -147 -94 5 -147
+F floor_hazard -94 6 -147 -94 6 -147
+F wall_concrete -94 1 -11 -94 5 -11
+F floor_hazard -94 6 -11 -94 6 -11
+F wall_concrete -93 1 -147 -93 5 -147
+F floor_hazard -93 6 -147 -93 6 -147
+S -93 7 -147 up
+F wall_concrete -93 1 -11 -93 5 -11
+F floor_hazard -93 6 -11 -93 6 -11
+F wall_concrete -92 1 -147 -92 5 -147
+F floor_hazard -92 6 -147 -92 6 -147
+F wall_concrete -92 1 -11 -92 5 -11
+F floor_hazard -92 6 -11 -92 6 -11
+F wall_concrete -91 1 -147 -91 5 -147
+F floor_hazard -91 6 -147 -91 6 -147
+F wall_concrete -91 1 -11 -91 5 -11
+F floor_hazard -91 6 -11 -91 6 -11
+F wall_concrete -90 1 -147 -90 5 -147
+F floor_hazard -90 6 -147 -90 6 -147
+F wall_concrete -90 1 -11 -90 5 -11
+F floor_hazard -90 6 -11 -90 6 -11
+F wall_concrete -89 1 -147 -89 5 -147
+F floor_hazard -89 6 -147 -89 6 -147
+F wall_concrete -89 1 -11 -89 5 -11
+F floor_hazard -89 6 -11 -89 6 -11
+F wall_concrete -88 1 -147 -88 5 -147
+F floor_hazard -88 6 -147 -88 6 -147
+F wall_concrete -88 1 -11 -88 5 -11
+F floor_hazard -88 6 -11 -88 6 -11
+F wall_concrete -87 1 -147 -87 5 -147
+F floor_hazard -87 6 -147 -87 6 -147
+F wall_concrete -87 1 -11 -87 5 -11
+F floor_hazard -87 6 -11 -87 6 -11
+F wall_concrete -86 1 -147 -86 5 -147
+F floor_hazard -86 6 -147 -86 6 -147
+F wall_concrete -86 1 -11 -86 5 -11
+F floor_hazard -86 6 -11 -86 6 -11
+F wall_concrete -85 1 -147 -85 5 -147
+F floor_hazard -85 6 -147 -85 6 -147
+F wall_concrete -85 1 -11 -85 5 -11
+F floor_hazard -85 6 -11 -85 6 -11
+S -85 7 -11 up
+F wall_concrete -84 1 -147 -84 5 -147
+F floor_hazard -84 6 -147 -84 6 -147
+F wall_concrete -84 1 -11 -84 5 -11
+F floor_hazard -84 6 -11 -84 6 -11
+F wall_concrete -83 1 -147 -83 5 -147
+F floor_hazard -83 6 -147 -83 6 -147
+F wall_concrete -83 1 -11 -83 5 -11
+F floor_hazard -83 6 -11 -83 6 -11
+F wall_concrete -82 1 -147 -82 5 -147
+F floor_hazard -82 6 -147 -82 6 -147
+F wall_concrete -82 1 -11 -82 5 -11
+F floor_hazard -82 6 -11 -82 6 -11
+F wall_concrete -81 1 -147 -81 5 -147
+F floor_hazard -81 6 -147 -81 6 -147
+F wall_concrete -81 1 -11 -81 5 -11
+F floor_hazard -81 6 -11 -81 6 -11
+F wall_concrete -80 1 -147 -80 5 -147
+F floor_hazard -80 6 -147 -80 6 -147
+F wall_concrete -80 1 -11 -80 5 -11
+F floor_hazard -80 6 -11 -80 6 -11
+F wall_concrete -79 1 -147 -79 5 -147
+F floor_hazard -79 6 -147 -79 6 -147
+F wall_concrete -79 1 -11 -79 5 -11
+F floor_hazard -79 6 -11 -79 6 -11
+F wall_concrete -78 1 -147 -78 5 -147
+F floor_hazard -78 6 -147 -78 6 -147
+F wall_concrete -78 1 -11 -78 5 -11
+F floor_hazard -78 6 -11 -78 6 -11
+F wall_concrete -77 1 -147 -77 5 -147
+F floor_hazard -77 6 -147 -77 6 -147
+F wall_concrete -77 1 -11 -77 5 -11
+F floor_hazard -77 6 -11 -77 6 -11
+F wall_concrete -76 1 -147 -76 5 -147
+F floor_hazard -76 6 -147 -76 6 -147
+F wall_concrete -76 1 -11 -76 5 -11
+F floor_hazard -76 6 -11 -76 6 -11
+F wall_concrete -75 1 -147 -75 5 -147
+F floor_hazard -75 6 -147 -75 6 -147
+F wall_concrete -75 1 -11 -75 5 -11
+F floor_hazard -75 6 -11 -75 6 -11
+F wall_concrete -74 1 -147 -74 5 -147
+F floor_hazard -74 6 -147 -74 6 -147
+F wall_concrete -74 1 -11 -74 5 -11
+F floor_hazard -74 6 -11 -74 6 -11
+F wall_concrete -73 1 -147 -73 5 -147
+F floor_hazard -73 6 -147 -73 6 -147
+F wall_concrete -73 1 -11 -73 5 -11
+F floor_hazard -73 6 -11 -73 6 -11
+F wall_concrete -72 1 -147 -72 5 -147
+F floor_hazard -72 6 -147 -72 6 -147
+F wall_concrete -72 1 -11 -72 5 -11
+F floor_hazard -72 6 -11 -72 6 -11
+F wall_concrete -71 1 -147 -71 5 -147
+F floor_hazard -71 6 -147 -71 6 -147
+F wall_concrete -71 1 -11 -71 5 -11
+F floor_hazard -71 6 -11 -71 6 -11
+F wall_concrete -70 1 -147 -70 5 -147
+F floor_hazard -70 6 -147 -70 6 -147
+F wall_concrete -70 1 -11 -70 5 -11
+F floor_hazard -70 6 -11 -70 6 -11
+F wall_concrete -69 1 -147 -69 5 -147
+F floor_hazard -69 6 -147 -69 6 -147
+S -69 7 -147 up
+F wall_concrete -69 1 -11 -69 5 -11
+F floor_hazard -69 6 -11 -69 6 -11
+F wall_concrete -68 1 -147 -68 5 -147
+F floor_hazard -68 6 -147 -68 6 -147
+F wall_concrete -68 1 -11 -68 5 -11
+F floor_hazard -68 6 -11 -68 6 -11
+F wall_concrete -67 1 -147 -67 5 -147
+F floor_hazard -67 6 -147 -67 6 -147
+F wall_concrete -67 1 -11 -67 5 -11
+F floor_hazard -67 6 -11 -67 6 -11
+F wall_concrete -66 1 -147 -66 5 -147
+F floor_hazard -66 6 -147 -66 6 -147
+F wall_concrete -66 1 -11 -66 5 -11
+F floor_hazard -66 6 -11 -66 6 -11
+F wall_concrete -65 1 -147 -65 5 -147
+F floor_hazard -65 6 -147 -65 6 -147
+F wall_concrete -65 1 -11 -65 5 -11
+F floor_hazard -65 6 -11 -65 6 -11
+F wall_concrete -64 1 -147 -64 5 -147
+F floor_hazard -64 6 -147 -64 6 -147
+F wall_concrete -64 1 -11 -64 5 -11
+F floor_hazard -64 6 -11 -64 6 -11
+F wall_concrete -63 1 -147 -63 5 -147
+F floor_hazard -63 6 -147 -63 6 -147
+F wall_concrete -63 1 -11 -63 5 -11
+F floor_hazard -63 6 -11 -63 6 -11
+F wall_concrete -62 1 -147 -62 5 -147
+F floor_hazard -62 6 -147 -62 6 -147
+F wall_concrete -62 1 -11 -62 5 -11
+F floor_hazard -62 6 -11 -62 6 -11
+F wall_concrete -61 1 -147 -61 5 -147
+F floor_hazard -61 6 -147 -61 6 -147
+F wall_concrete -61 1 -11 -61 5 -11
+F floor_hazard -61 6 -11 -61 6 -11
+S -61 7 -11 up
+F wall_concrete -60 1 -147 -60 5 -147
+F floor_hazard -60 6 -147 -60 6 -147
+F wall_concrete -60 1 -11 -60 5 -11
+F floor_hazard -60 6 -11 -60 6 -11
+F wall_concrete -59 1 -147 -59 5 -147
+F floor_hazard -59 6 -147 -59 6 -147
+F wall_concrete -59 1 -11 -59 5 -11
+F floor_hazard -59 6 -11 -59 6 -11
+F wall_concrete -58 1 -147 -58 5 -147
+F floor_hazard -58 6 -147 -58 6 -147
+F wall_concrete -58 1 -11 -58 5 -11
+F floor_hazard -58 6 -11 -58 6 -11
+F wall_concrete -57 1 -147 -57 5 -147
+F floor_hazard -57 6 -147 -57 6 -147
+F wall_concrete -57 1 -11 -57 5 -11
+F floor_hazard -57 6 -11 -57 6 -11
+F wall_concrete -56 1 -147 -56 5 -147
+F floor_hazard -56 6 -147 -56 6 -147
+F wall_concrete -56 1 -11 -56 5 -11
+F floor_hazard -56 6 -11 -56 6 -11
+F wall_concrete -55 1 -147 -55 5 -147
+F floor_hazard -55 6 -147 -55 6 -147
+F wall_concrete -55 1 -11 -55 5 -11
+F floor_hazard -55 6 -11 -55 6 -11
+F wall_concrete -54 1 -147 -54 5 -147
+F floor_hazard -54 6 -147 -54 6 -147
+F wall_concrete -54 1 -11 -54 5 -11
+F floor_hazard -54 6 -11 -54 6 -11
+F wall_concrete -53 1 -147 -53 5 -147
+F floor_hazard -53 6 -147 -53 6 -147
+F wall_concrete -53 1 -11 -53 5 -11
+F floor_hazard -53 6 -11 -53 6 -11
+F wall_concrete -52 1 -147 -52 5 -147
+F floor_hazard -52 6 -147 -52 6 -147
+F wall_concrete -52 1 -11 -52 5 -11
+F floor_hazard -52 6 -11 -52 6 -11
+F wall_concrete -51 1 -147 -51 5 -147
+F floor_hazard -51 6 -147 -51 6 -147
+F wall_concrete -51 1 -11 -51 5 -11
+F floor_hazard -51 6 -11 -51 6 -11
+F wall_concrete -50 1 -147 -50 5 -147
+F floor_hazard -50 6 -147 -50 6 -147
+F wall_concrete -50 1 -11 -50 5 -11
+F floor_hazard -50 6 -11 -50 6 -11
+F wall_concrete -49 1 -147 -49 5 -147
+F floor_hazard -49 6 -147 -49 6 -147
+F wall_concrete -49 1 -11 -49 5 -11
+F floor_hazard -49 6 -11 -49 6 -11
+F wall_concrete -48 1 -147 -48 5 -147
+F floor_hazard -48 6 -147 -48 6 -147
+F wall_concrete -48 1 -11 -48 5 -11
+F floor_hazard -48 6 -11 -48 6 -11
+F wall_concrete -47 1 -147 -47 5 -147
+F floor_hazard -47 6 -147 -47 6 -147
+F wall_concrete -47 1 -11 -47 5 -11
+F floor_hazard -47 6 -11 -47 6 -11
+F wall_concrete -46 1 -147 -46 5 -147
+F floor_hazard -46 6 -147 -46 6 -147
+F wall_concrete -46 1 -11 -46 5 -11
+F floor_hazard -46 6 -11 -46 6 -11
+F wall_concrete -45 1 -147 -45 5 -147
+F floor_hazard -45 6 -147 -45 6 -147
+S -45 7 -147 up
+F wall_concrete -45 1 -11 -45 5 -11
+F floor_hazard -45 6 -11 -45 6 -11
+F wall_concrete -44 1 -147 -44 5 -147
+F floor_hazard -44 6 -147 -44 6 -147
+F wall_concrete -44 1 -11 -44 5 -11
+F floor_hazard -44 6 -11 -44 6 -11
+F wall_concrete -43 1 -147 -43 5 -147
+F floor_hazard -43 6 -147 -43 6 -147
+F wall_concrete -43 1 -11 -43 5 -11
+F floor_hazard -43 6 -11 -43 6 -11
+F wall_concrete -42 1 -147 -42 5 -147
+F floor_hazard -42 6 -147 -42 6 -147
+F wall_concrete -42 1 -11 -42 5 -11
+F floor_hazard -42 6 -11 -42 6 -11
+F wall_concrete -41 1 -147 -41 5 -147
+F floor_hazard -41 6 -147 -41 6 -147
+F wall_concrete -41 1 -11 -41 5 -11
+F floor_hazard -41 6 -11 -41 6 -11
+F wall_concrete -40 1 -147 -40 5 -147
+F floor_hazard -40 6 -147 -40 6 -147
+F wall_concrete -40 1 -11 -40 5 -11
+F floor_hazard -40 6 -11 -40 6 -11
+F wall_concrete -39 1 -147 -39 5 -147
+F floor_hazard -39 6 -147 -39 6 -147
+F wall_concrete -39 1 -11 -39 5 -11
+F floor_hazard -39 6 -11 -39 6 -11
+F wall_concrete -38 1 -147 -38 5 -147
+F floor_hazard -38 6 -147 -38 6 -147
+F wall_concrete -38 1 -11 -38 5 -11
+F floor_hazard -38 6 -11 -38 6 -11
+F wall_concrete -37 1 -147 -37 5 -147
+F floor_hazard -37 6 -147 -37 6 -147
+F wall_concrete -37 1 -11 -37 5 -11
+F floor_hazard -37 6 -11 -37 6 -11
+S -37 7 -11 up
+F wall_concrete -36 1 -147 -36 5 -147
+F floor_hazard -36 6 -147 -36 6 -147
+F wall_concrete -36 1 -11 -36 5 -11
+F floor_hazard -36 6 -11 -36 6 -11
+F wall_concrete -35 1 -147 -35 5 -147
+F floor_hazard -35 6 -147 -35 6 -147
+F wall_concrete -35 1 -11 -35 5 -11
+F floor_hazard -35 6 -11 -35 6 -11
+F wall_concrete -34 1 -147 -34 5 -147
+F floor_hazard -34 6 -147 -34 6 -147
+F wall_concrete -34 1 -11 -34 5 -11
+F floor_hazard -34 6 -11 -34 6 -11
+F wall_concrete -33 1 -147 -33 5 -147
+F floor_hazard -33 6 -147 -33 6 -147
+F wall_concrete -33 1 -11 -33 5 -11
+F floor_hazard -33 6 -11 -33 6 -11
+F wall_concrete -32 1 -147 -32 5 -147
+F floor_hazard -32 6 -147 -32 6 -147
+F wall_concrete -32 1 -11 -32 5 -11
+F floor_hazard -32 6 -11 -32 6 -11
+F wall_concrete -31 1 -147 -31 5 -147
+F floor_hazard -31 6 -147 -31 6 -147
+F wall_concrete -31 1 -11 -31 5 -11
+F floor_hazard -31 6 -11 -31 6 -11
+F wall_concrete -30 1 -147 -30 5 -147
+F floor_hazard -30 6 -147 -30 6 -147
+F wall_concrete -30 1 -11 -30 5 -11
+F floor_hazard -30 6 -11 -30 6 -11
+F wall_concrete -29 1 -147 -29 5 -147
+F floor_hazard -29 6 -147 -29 6 -147
+F wall_concrete -29 1 -11 -29 5 -11
+F floor_hazard -29 6 -11 -29 6 -11
+F wall_concrete -28 1 -147 -28 5 -147
+F floor_hazard -28 6 -147 -28 6 -147
+F wall_concrete -28 1 -11 -28 5 -11
+F floor_hazard -28 6 -11 -28 6 -11
+F wall_concrete -27 1 -147 -27 5 -147
+F floor_hazard -27 6 -147 -27 6 -147
+F wall_concrete -27 1 -11 -27 5 -11
+F floor_hazard -27 6 -11 -27 6 -11
+F wall_concrete -26 1 -147 -26 5 -147
+F floor_hazard -26 6 -147 -26 6 -147
+F wall_concrete -26 1 -11 -26 5 -11
+F floor_hazard -26 6 -11 -26 6 -11
+F wall_concrete -25 1 -147 -25 5 -147
+F floor_hazard -25 6 -147 -25 6 -147
+F wall_concrete -25 1 -11 -25 5 -11
+F floor_hazard -25 6 -11 -25 6 -11
+F wall_concrete -24 1 -147 -24 5 -147
+F floor_hazard -24 6 -147 -24 6 -147
+F wall_concrete -24 1 -11 -24 5 -11
+F floor_hazard -24 6 -11 -24 6 -11
+F wall_concrete -23 1 -147 -23 5 -147
+F floor_hazard -23 6 -147 -23 6 -147
+F wall_concrete -23 1 -11 -23 5 -11
+F floor_hazard -23 6 -11 -23 6 -11
+F wall_concrete -22 1 -147 -22 5 -147
+F floor_hazard -22 6 -147 -22 6 -147
+F wall_concrete -22 1 -11 -22 5 -11
+F floor_hazard -22 6 -11 -22 6 -11
+F wall_concrete -21 1 -147 -21 5 -147
+F floor_hazard -21 6 -147 -21 6 -147
+S -21 7 -147 up
+F wall_concrete -21 1 -11 -21 5 -11
+F floor_hazard -21 6 -11 -21 6 -11
+F wall_concrete -20 1 -147 -20 5 -147
+F floor_hazard -20 6 -147 -20 6 -147
+F wall_concrete -20 1 -11 -20 5 -11
+F floor_hazard -20 6 -11 -20 6 -11
+F wall_concrete -19 1 -147 -19 5 -147
+F floor_hazard -19 6 -147 -19 6 -147
+F wall_concrete -19 1 -11 -19 5 -11
+F floor_hazard -19 6 -11 -19 6 -11
+F wall_concrete -18 1 -147 -18 5 -147
+F floor_hazard -18 6 -147 -18 6 -147
+F wall_concrete -18 1 -11 -18 5 -11
+F floor_hazard -18 6 -11 -18 6 -11
+F wall_concrete -17 1 -147 -17 5 -147
+F floor_hazard -17 6 -147 -17 6 -147
+F wall_concrete -17 1 -11 -17 5 -11
+F floor_hazard -17 6 -11 -17 6 -11
+F wall_concrete -16 1 -147 -16 5 -147
+F floor_hazard -16 6 -147 -16 6 -147
+F wall_concrete -16 1 -11 -16 5 -11
+F floor_hazard -16 6 -11 -16 6 -11
+F wall_concrete -15 1 -147 -15 5 -147
+F floor_hazard -15 6 -147 -15 6 -147
+F wall_concrete -15 1 -11 -15 5 -11
+F floor_hazard -15 6 -11 -15 6 -11
+F wall_concrete -14 1 -147 -14 5 -147
+F floor_hazard -14 6 -147 -14 6 -147
+F wall_concrete -14 1 -11 -14 5 -11
+F floor_hazard -14 6 -11 -14 6 -11
+F wall_concrete -13 1 -147 -13 5 -147
+F floor_hazard -13 6 -147 -13 6 -147
+F wall_concrete -13 1 -11 -13 5 -11
+F floor_hazard -13 6 -11 -13 6 -11
+S -13 7 -11 up
+F wall_concrete -12 1 -147 -12 5 -147
+F floor_hazard -12 6 -147 -12 6 -147
+F wall_concrete -12 1 -11 -12 5 -11
+F floor_hazard -12 6 -11 -12 6 -11
+F wall_concrete -11 1 -147 -11 5 -147
+F floor_hazard -11 6 -147 -11 6 -147
+F wall_concrete -11 1 -11 -11 5 -11
+F floor_hazard -11 6 -11 -11 6 -11
+F wall_concrete -10 1 -147 -10 5 -147
+F floor_hazard -10 6 -147 -10 6 -147
+F wall_concrete -10 1 -11 -10 5 -11
+F floor_hazard -10 6 -11 -10 6 -11
+F wall_concrete -9 1 -147 -9 5 -147
+F floor_hazard -9 6 -147 -9 6 -147
+F wall_concrete -9 1 -11 -9 5 -11
+F floor_hazard -9 6 -11 -9 6 -11
+F wall_concrete -8 1 -147 -8 5 -147
+F floor_hazard -8 6 -147 -8 6 -147
+F wall_concrete -8 1 -11 -8 5 -11
+F floor_hazard -8 6 -11 -8 6 -11
+F wall_concrete -7 1 -147 -7 5 -147
+F floor_hazard -7 6 -147 -7 6 -147
+F wall_concrete -7 1 -11 -7 5 -11
+F floor_hazard -7 6 -11 -7 6 -11
+F wall_concrete -6 1 -147 -6 5 -147
+F floor_hazard -6 6 -147 -6 6 -147
+F wall_concrete -6 1 -11 -6 5 -11
+F floor_hazard -6 6 -11 -6 6 -11
+F wall_concrete -5 1 -147 -5 5 -147
+F floor_hazard -5 6 -147 -5 6 -147
+F wall_concrete 5 1 -11 5 5 -11
+F floor_hazard 5 6 -11 5 6 -11
+F wall_concrete 6 1 -147 6 5 -147
+F floor_hazard 6 6 -147 6 6 -147
+F wall_concrete 6 1 -11 6 5 -11
+F floor_hazard 6 6 -11 6 6 -11
+F wall_concrete 7 1 -147 7 5 -147
+F floor_hazard 7 6 -147 7 6 -147
+F wall_concrete 7 1 -11 7 5 -11
+F floor_hazard 7 6 -11 7 6 -11
+F wall_concrete 8 1 -147 8 5 -147
+F floor_hazard 8 6 -147 8 6 -147
+F wall_concrete 8 1 -11 8 5 -11
+F floor_hazard 8 6 -11 8 6 -11
+F wall_concrete 9 1 -147 9 5 -147
+F floor_hazard 9 6 -147 9 6 -147
+F wall_concrete 9 1 -11 9 5 -11
+F floor_hazard 9 6 -11 9 6 -11
+F wall_concrete 10 1 -147 10 5 -147
+F floor_hazard 10 6 -147 10 6 -147
+F wall_concrete 10 1 -11 10 5 -11
+F floor_hazard 10 6 -11 10 6 -11
+F wall_concrete 11 1 -147 11 5 -147
+F floor_hazard 11 6 -147 11 6 -147
+F wall_concrete 11 1 -11 11 5 -11
+F floor_hazard 11 6 -11 11 6 -11
+S 11 7 -11 up
+F wall_concrete 12 1 -147 12 5 -147
+F floor_hazard 12 6 -147 12 6 -147
+F wall_concrete 12 1 -11 12 5 -11
+F floor_hazard 12 6 -11 12 6 -11
+F wall_concrete 13 1 -147 13 5 -147
+F floor_hazard 13 6 -147 13 6 -147
+F wall_concrete 13 1 -11 13 5 -11
+F floor_hazard 13 6 -11 13 6 -11
+F wall_concrete 14 1 -147 14 5 -147
+F floor_hazard 14 6 -147 14 6 -147
+F wall_concrete 14 1 -11 14 5 -11
+F floor_hazard 14 6 -11 14 6 -11
+F wall_concrete 15 1 -147 15 5 -147
+F floor_hazard 15 6 -147 15 6 -147
+F wall_concrete 15 1 -11 15 5 -11
+F floor_hazard 15 6 -11 15 6 -11
+F wall_concrete 16 1 -147 16 5 -147
+F floor_hazard 16 6 -147 16 6 -147
+F wall_concrete 16 1 -11 16 5 -11
+F floor_hazard 16 6 -11 16 6 -11
+F wall_concrete 17 1 -147 17 5 -147
+F floor_hazard 17 6 -147 17 6 -147
+F wall_concrete 17 1 -11 17 5 -11
+F floor_hazard 17 6 -11 17 6 -11
+F wall_concrete 18 1 -147 18 5 -147
+F floor_hazard 18 6 -147 18 6 -147
+F wall_concrete 18 1 -11 18 5 -11
+F floor_hazard 18 6 -11 18 6 -11
+F wall_concrete 19 1 -147 19 5 -147
+F floor_hazard 19 6 -147 19 6 -147
+F wall_concrete 19 1 -11 19 5 -11
+F floor_hazard 19 6 -11 19 6 -11
+F wall_concrete 20 1 -147 20 5 -147
+F floor_hazard 20 6 -147 20 6 -147
+F wall_concrete 20 1 -11 20 5 -11
+F floor_hazard 20 6 -11 20 6 -11
+F wall_concrete 21 1 -147 21 5 -147
+F floor_hazard 21 6 -147 21 6 -147
+F wall_concrete 21 1 -11 21 5 -11
+F floor_hazard 21 6 -11 21 6 -11
+F wall_concrete 22 1 -147 22 5 -147
+F floor_hazard 22 6 -147 22 6 -147
+F wall_concrete 22 1 -11 22 5 -11
+F floor_hazard 22 6 -11 22 6 -11
+F wall_concrete 23 1 -147 23 5 -147
+F floor_hazard 23 6 -147 23 6 -147
+F wall_concrete 23 1 -11 23 5 -11
+F floor_hazard 23 6 -11 23 6 -11
+F wall_concrete 24 1 -147 24 5 -147
+F floor_hazard 24 6 -147 24 6 -147
+F wall_concrete 24 1 -11 24 5 -11
+F floor_hazard 24 6 -11 24 6 -11
+F wall_concrete 25 1 -147 25 5 -147
+F floor_hazard 25 6 -147 25 6 -147
+F wall_concrete 25 1 -11 25 5 -11
+F floor_hazard 25 6 -11 25 6 -11
+F wall_concrete 26 1 -147 26 5 -147
+F floor_hazard 26 6 -147 26 6 -147
+F wall_concrete 26 1 -11 26 5 -11
+F floor_hazard 26 6 -11 26 6 -11
+F wall_concrete 27 1 -147 27 5 -147
+F floor_hazard 27 6 -147 27 6 -147
+S 27 7 -147 up
+F wall_concrete 27 1 -11 27 5 -11
+F floor_hazard 27 6 -11 27 6 -11
+F wall_concrete 28 1 -147 28 5 -147
+F floor_hazard 28 6 -147 28 6 -147
+F wall_concrete 28 1 -11 28 5 -11
+F floor_hazard 28 6 -11 28 6 -11
+F wall_concrete 29 1 -147 29 5 -147
+F floor_hazard 29 6 -147 29 6 -147
+F wall_concrete 29 1 -11 29 5 -11
+F floor_hazard 29 6 -11 29 6 -11
+F wall_concrete 30 1 -147 30 5 -147
+F floor_hazard 30 6 -147 30 6 -147
+F wall_concrete 30 1 -11 30 5 -11
+F floor_hazard 30 6 -11 30 6 -11
+F wall_concrete 31 1 -147 31 5 -147
+F floor_hazard 31 6 -147 31 6 -147
+F wall_concrete 31 1 -11 31 5 -11
+F floor_hazard 31 6 -11 31 6 -11
+F wall_concrete 32 1 -147 32 5 -147
+F floor_hazard 32 6 -147 32 6 -147
+F wall_concrete 32 1 -11 32 5 -11
+F floor_hazard 32 6 -11 32 6 -11
+F wall_concrete 33 1 -147 33 5 -147
+F floor_hazard 33 6 -147 33 6 -147
+F wall_concrete 33 1 -11 33 5 -11
+F floor_hazard 33 6 -11 33 6 -11
+F wall_concrete 34 1 -147 34 5 -147
+F floor_hazard 34 6 -147 34 6 -147
+F wall_concrete 34 1 -11 34 5 -11
+F floor_hazard 34 6 -11 34 6 -11
+F wall_concrete 35 1 -147 35 5 -147
+F floor_hazard 35 6 -147 35 6 -147
+F wall_concrete 35 1 -11 35 5 -11
+F floor_hazard 35 6 -11 35 6 -11
+S 35 7 -11 up
+F wall_concrete 36 1 -147 36 5 -147
+F floor_hazard 36 6 -147 36 6 -147
+F wall_concrete 36 1 -11 36 5 -11
+F floor_hazard 36 6 -11 36 6 -11
+F wall_concrete 37 1 -147 37 5 -147
+F floor_hazard 37 6 -147 37 6 -147
+F wall_concrete 37 1 -11 37 5 -11
+F floor_hazard 37 6 -11 37 6 -11
+F wall_concrete 38 1 -147 38 5 -147
+F floor_hazard 38 6 -147 38 6 -147
+F wall_concrete 38 1 -11 38 5 -11
+F floor_hazard 38 6 -11 38 6 -11
+F wall_concrete 39 1 -147 39 5 -147
+F floor_hazard 39 6 -147 39 6 -147
+F wall_concrete 39 1 -11 39 5 -11
+F floor_hazard 39 6 -11 39 6 -11
+F wall_concrete 40 1 -147 40 5 -147
+F floor_hazard 40 6 -147 40 6 -147
+F wall_concrete 40 1 -11 40 5 -11
+F floor_hazard 40 6 -11 40 6 -11
+F wall_concrete 41 1 -147 41 5 -147
+F floor_hazard 41 6 -147 41 6 -147
+F wall_concrete 41 1 -11 41 5 -11
+F floor_hazard 41 6 -11 41 6 -11
+F wall_concrete 42 1 -147 42 5 -147
+F floor_hazard 42 6 -147 42 6 -147
+F wall_concrete 42 1 -11 42 5 -11
+F floor_hazard 42 6 -11 42 6 -11
+F wall_concrete 43 1 -147 43 5 -147
+F floor_hazard 43 6 -147 43 6 -147
+F wall_concrete 43 1 -11 43 5 -11
+F floor_hazard 43 6 -11 43 6 -11
+F wall_concrete 44 1 -147 44 5 -147
+F floor_hazard 44 6 -147 44 6 -147
+F wall_concrete 44 1 -11 44 5 -11
+F floor_hazard 44 6 -11 44 6 -11
+F wall_concrete 45 1 -147 45 5 -147
+F floor_hazard 45 6 -147 45 6 -147
+F wall_concrete 45 1 -11 45 5 -11
+F floor_hazard 45 6 -11 45 6 -11
+F wall_concrete 46 1 -147 46 5 -147
+F floor_hazard 46 6 -147 46 6 -147
+F wall_concrete 46 1 -11 46 5 -11
+F floor_hazard 46 6 -11 46 6 -11
+F wall_concrete 47 1 -147 47 5 -147
+F floor_hazard 47 6 -147 47 6 -147
+F wall_concrete 47 1 -11 47 5 -11
+F floor_hazard 47 6 -11 47 6 -11
+F wall_concrete 48 1 -147 48 5 -147
+F floor_hazard 48 6 -147 48 6 -147
+F wall_concrete 48 1 -11 48 5 -11
+F floor_hazard 48 6 -11 48 6 -11
+F wall_concrete 49 1 -147 49 5 -147
+F floor_hazard 49 6 -147 49 6 -147
+F wall_concrete 49 1 -11 49 5 -11
+F floor_hazard 49 6 -11 49 6 -11
+F wall_concrete 50 1 -147 50 5 -147
+F floor_hazard 50 6 -147 50 6 -147
+F wall_concrete 50 1 -11 50 5 -11
+F floor_hazard 50 6 -11 50 6 -11
+F wall_concrete 51 1 -147 51 5 -147
+F floor_hazard 51 6 -147 51 6 -147
+S 51 7 -147 up
+F wall_concrete 51 1 -11 51 5 -11
+F floor_hazard 51 6 -11 51 6 -11
+F wall_concrete 52 1 -147 52 5 -147
+F floor_hazard 52 6 -147 52 6 -147
+F wall_concrete 52 1 -11 52 5 -11
+F floor_hazard 52 6 -11 52 6 -11
+F wall_concrete 53 1 -147 53 5 -147
+F floor_hazard 53 6 -147 53 6 -147
+F wall_concrete 53 1 -11 53 5 -11
+F floor_hazard 53 6 -11 53 6 -11
+F wall_concrete 54 1 -147 54 5 -147
+F floor_hazard 54 6 -147 54 6 -147
+F wall_concrete 54 1 -11 54 5 -11
+F floor_hazard 54 6 -11 54 6 -11
+F wall_concrete 55 1 -147 55 5 -147
+F floor_hazard 55 6 -147 55 6 -147
+F wall_concrete 55 1 -11 55 5 -11
+F floor_hazard 55 6 -11 55 6 -11
+F wall_concrete 56 1 -147 56 5 -147
+F floor_hazard 56 6 -147 56 6 -147
+F wall_concrete 56 1 -11 56 5 -11
+F floor_hazard 56 6 -11 56 6 -11
+F wall_concrete 57 1 -147 57 5 -147
+F floor_hazard 57 6 -147 57 6 -147
+F wall_concrete 57 1 -11 57 5 -11
+F floor_hazard 57 6 -11 57 6 -11
+F wall_concrete 58 1 -147 58 5 -147
+F floor_hazard 58 6 -147 58 6 -147
+F wall_concrete 58 1 -11 58 5 -11
+F floor_hazard 58 6 -11 58 6 -11
+F wall_concrete 59 1 -147 59 5 -147
+F floor_hazard 59 6 -147 59 6 -147
+F wall_concrete 59 1 -11 59 5 -11
+F floor_hazard 59 6 -11 59 6 -11
+S 59 7 -11 up
+F wall_concrete 60 1 -147 60 5 -147
+F floor_hazard 60 6 -147 60 6 -147
+F wall_concrete 60 1 -11 60 5 -11
+F floor_hazard 60 6 -11 60 6 -11
+F wall_concrete 61 1 -147 61 5 -147
+F floor_hazard 61 6 -147 61 6 -147
+F wall_concrete 61 1 -11 61 5 -11
+F floor_hazard 61 6 -11 61 6 -11
+F wall_concrete 62 1 -147 62 5 -147
+F floor_hazard 62 6 -147 62 6 -147
+F wall_concrete 62 1 -11 62 5 -11
+F floor_hazard 62 6 -11 62 6 -11
+F wall_concrete 63 1 -147 63 5 -147
+F floor_hazard 63 6 -147 63 6 -147
+F wall_concrete 63 1 -11 63 5 -11
+F floor_hazard 63 6 -11 63 6 -11
+F wall_concrete 64 1 -147 64 5 -147
+F floor_hazard 64 6 -147 64 6 -147
+F wall_concrete 64 1 -11 64 5 -11
+F floor_hazard 64 6 -11 64 6 -11
+F wall_concrete 65 1 -147 65 5 -147
+F floor_hazard 65 6 -147 65 6 -147
+F wall_concrete 65 1 -11 65 5 -11
+F floor_hazard 65 6 -11 65 6 -11
+F wall_concrete 66 1 -147 66 5 -147
+F floor_hazard 66 6 -147 66 6 -147
+F wall_concrete 66 1 -11 66 5 -11
+F floor_hazard 66 6 -11 66 6 -11
+F wall_concrete 67 1 -147 67 5 -147
+F floor_hazard 67 6 -147 67 6 -147
+F wall_concrete 67 1 -11 67 5 -11
+F floor_hazard 67 6 -11 67 6 -11
+F wall_concrete 68 1 -147 68 5 -147
+F floor_hazard 68 6 -147 68 6 -147
+F wall_concrete 68 1 -11 68 5 -11
+F floor_hazard 68 6 -11 68 6 -11
+F wall_concrete 69 1 -147 69 5 -147
+F floor_hazard 69 6 -147 69 6 -147
+F wall_concrete 69 1 -11 69 5 -11
+F floor_hazard 69 6 -11 69 6 -11
+F wall_concrete 70 1 -147 70 5 -147
+F floor_hazard 70 6 -147 70 6 -147
+F wall_concrete 70 1 -11 70 5 -11
+F floor_hazard 70 6 -11 70 6 -11
+F wall_concrete 71 1 -147 71 5 -147
+F floor_hazard 71 6 -147 71 6 -147
+F wall_concrete 71 1 -11 71 5 -11
+F floor_hazard 71 6 -11 71 6 -11
+F wall_concrete 72 1 -147 72 5 -147
+F floor_hazard 72 6 -147 72 6 -147
+F wall_concrete 72 1 -11 72 5 -11
+F floor_hazard 72 6 -11 72 6 -11
+F wall_concrete 73 1 -147 73 5 -147
+F floor_hazard 73 6 -147 73 6 -147
+F wall_concrete 73 1 -11 73 5 -11
+F floor_hazard 73 6 -11 73 6 -11
+F wall_concrete 74 1 -147 74 5 -147
+F floor_hazard 74 6 -147 74 6 -147
+F wall_concrete 74 1 -11 74 5 -11
+F floor_hazard 74 6 -11 74 6 -11
+F wall_concrete 75 1 -147 75 5 -147
+F floor_hazard 75 6 -147 75 6 -147
+S 75 7 -147 up
+F wall_concrete 75 1 -11 75 5 -11
+F floor_hazard 75 6 -11 75 6 -11
+F wall_concrete 76 1 -147 76 5 -147
+F floor_hazard 76 6 -147 76 6 -147
+F wall_concrete 76 1 -11 76 5 -11
+F floor_hazard 76 6 -11 76 6 -11
+F wall_concrete 77 1 -147 77 5 -147
+F floor_hazard 77 6 -147 77 6 -147
+F wall_concrete 77 1 -11 77 5 -11
+F floor_hazard 77 6 -11 77 6 -11
+F wall_concrete 78 1 -147 78 5 -147
+F floor_hazard 78 6 -147 78 6 -147
+F wall_concrete 78 1 -11 78 5 -11
+F floor_hazard 78 6 -11 78 6 -11
+F wall_concrete 79 1 -147 79 5 -147
+F floor_hazard 79 6 -147 79 6 -147
+F wall_concrete 79 1 -11 79 5 -11
+F floor_hazard 79 6 -11 79 6 -11
+F wall_concrete 80 1 -147 80 5 -147
+F floor_hazard 80 6 -147 80 6 -147
+F wall_concrete 80 1 -11 80 5 -11
+F floor_hazard 80 6 -11 80 6 -11
+F wall_concrete 81 1 -147 81 5 -147
+F floor_hazard 81 6 -147 81 6 -147
+F wall_concrete 81 1 -11 81 5 -11
+F floor_hazard 81 6 -11 81 6 -11
+F wall_concrete 82 1 -147 82 5 -147
+F floor_hazard 82 6 -147 82 6 -147
+F wall_concrete 82 1 -11 82 5 -11
+F floor_hazard 82 6 -11 82 6 -11
+F wall_concrete 83 1 -147 83 5 -147
+F floor_hazard 83 6 -147 83 6 -147
+F wall_concrete 83 1 -11 83 5 -11
+F floor_hazard 83 6 -11 83 6 -11
+S 83 7 -11 up
+F wall_concrete 84 1 -147 84 5 -147
+F floor_hazard 84 6 -147 84 6 -147
+F wall_concrete 84 1 -11 84 5 -11
+F floor_hazard 84 6 -11 84 6 -11
+F wall_concrete 85 1 -147 85 5 -147
+F floor_hazard 85 6 -147 85 6 -147
+F wall_concrete 85 1 -11 85 5 -11
+F floor_hazard 85 6 -11 85 6 -11
+F wall_concrete 86 1 -147 86 5 -147
+F floor_hazard 86 6 -147 86 6 -147
+F wall_concrete 86 1 -11 86 5 -11
+F floor_hazard 86 6 -11 86 6 -11
+F wall_concrete 87 1 -147 87 5 -147
+F floor_hazard 87 6 -147 87 6 -147
+F wall_concrete 87 1 -11 87 5 -11
+F floor_hazard 87 6 -11 87 6 -11
+F wall_concrete 88 1 -147 88 5 -147
+F floor_hazard 88 6 -147 88 6 -147
+F wall_concrete 88 1 -11 88 5 -11
+F floor_hazard 88 6 -11 88 6 -11
+F wall_concrete 89 1 -147 89 5 -147
+F floor_hazard 89 6 -147 89 6 -147
+F wall_concrete 89 1 -11 89 5 -11
+F floor_hazard 89 6 -11 89 6 -11
+F wall_concrete 90 1 -147 90 5 -147
+F floor_hazard 90 6 -147 90 6 -147
+F wall_concrete 90 1 -11 90 5 -11
+F floor_hazard 90 6 -11 90 6 -11
+F wall_concrete 91 1 -147 91 5 -147
+F floor_hazard 91 6 -147 91 6 -147
+F wall_concrete 91 1 -11 91 5 -11
+F floor_hazard 91 6 -11 91 6 -11
+F wall_concrete 92 1 -147 92 5 -147
+F floor_hazard 92 6 -147 92 6 -147
+F wall_concrete 92 1 -11 92 5 -11
+F floor_hazard 92 6 -11 92 6 -11
+F wall_concrete 93 1 -147 93 5 -147
+F floor_hazard 93 6 -147 93 6 -147
+F wall_concrete 93 1 -11 93 5 -11
+F floor_hazard 93 6 -11 93 6 -11
+F wall_concrete 94 1 -147 94 5 -147
+F floor_hazard 94 6 -147 94 6 -147
+F wall_concrete 94 1 -11 94 5 -11
+F floor_hazard 94 6 -11 94 6 -11
+F wall_concrete 95 1 -147 95 5 -147
+F floor_hazard 95 6 -147 95 6 -147
+F wall_concrete 95 1 -11 95 5 -11
+F floor_hazard 95 6 -11 95 6 -11
+F wall_concrete 96 1 -147 96 5 -147
+F floor_hazard 96 6 -147 96 6 -147
+F wall_concrete 96 1 -11 96 5 -11
+F floor_hazard 96 6 -11 96 6 -11
+F wall_concrete 97 1 -147 97 5 -147
+F floor_hazard 97 6 -147 97 6 -147
+F wall_concrete 97 1 -11 97 5 -11
+F floor_hazard 97 6 -11 97 6 -11
+F wall_concrete 98 1 -147 98 5 -147
+F floor_hazard 98 6 -147 98 6 -147
+F wall_concrete 98 1 -11 98 5 -11
+F floor_hazard 98 6 -11 98 6 -11
+F wall_concrete 99 1 -147 99 5 -147
+F floor_hazard 99 6 -147 99 6 -147
+S 99 7 -147 up
+F wall_concrete 99 1 -11 99 5 -11
+F floor_hazard 99 6 -11 99 6 -11
+F wall_concrete 100 1 -147 100 5 -147
+F floor_hazard 100 6 -147 100 6 -147
+F wall_concrete 100 1 -11 100 5 -11
+F floor_hazard 100 6 -11 100 6 -11
+F wall_concrete 101 1 -147 101 5 -147
+F floor_hazard 101 6 -147 101 6 -147
+F wall_concrete 101 1 -11 101 5 -11
+F floor_hazard 101 6 -11 101 6 -11
+F wall_concrete 102 1 -147 102 5 -147
+F floor_hazard 102 6 -147 102 6 -147
+F wall_concrete 102 1 -11 102 5 -11
+F floor_hazard 102 6 -11 102 6 -11
+F wall_concrete 103 1 -147 103 5 -147
+F floor_hazard 103 6 -147 103 6 -147
+F wall_concrete 103 1 -11 103 5 -11
+F floor_hazard 103 6 -11 103 6 -11
+F wall_concrete 104 1 -147 104 5 -147
+F floor_hazard 104 6 -147 104 6 -147
+F wall_concrete 104 1 -11 104 5 -11
+F floor_hazard 104 6 -11 104 6 -11
+F wall_concrete 105 1 -147 105 5 -147
+F floor_hazard 105 6 -147 105 6 -147
+F wall_concrete 105 1 -11 105 5 -11
+F floor_hazard 105 6 -11 105 6 -11
+F wall_concrete 106 1 -147 106 5 -147
+F floor_hazard 106 6 -147 106 6 -147
+F wall_concrete 106 1 -11 106 5 -11
+F floor_hazard 106 6 -11 106 6 -11
+F wall_concrete 107 1 -147 107 5 -147
+F floor_hazard 107 6 -147 107 6 -147
+F wall_concrete 107 1 -11 107 5 -11
+F floor_hazard 107 6 -11 107 6 -11
+S 107 7 -11 up
+F wall_concrete 108 1 -147 108 5 -147
+F floor_hazard 108 6 -147 108 6 -147
+F wall_concrete 108 1 -11 108 5 -11
+F floor_hazard 108 6 -11 108 6 -11
+F wall_concrete 109 1 -147 109 5 -147
+F floor_hazard 109 6 -147 109 6 -147
+F wall_concrete 109 1 -11 109 5 -11
+F floor_hazard 109 6 -11 109 6 -11
+F wall_concrete 110 1 -147 110 5 -147
+F floor_hazard 110 6 -147 110 6 -147
+F wall_concrete 110 1 -11 110 5 -11
+F floor_hazard 110 6 -11 110 6 -11
+F wall_concrete 111 1 -147 111 5 -147
+F floor_hazard 111 6 -147 111 6 -147
+F wall_concrete 111 1 -11 111 5 -11
+F floor_hazard 111 6 -11 111 6 -11
+F wall_concrete 112 1 -147 112 5 -147
+F floor_hazard 112 6 -147 112 6 -147
+F wall_concrete 112 1 -11 112 5 -11
+F floor_hazard 112 6 -11 112 6 -11
+F wall_concrete 113 1 -147 113 5 -147
+F floor_hazard 113 6 -147 113 6 -147
+F wall_concrete 113 1 -11 113 5 -11
+F floor_hazard 113 6 -11 113 6 -11
+F wall_concrete 114 1 -147 114 5 -147
+F floor_hazard 114 6 -147 114 6 -147
+F wall_concrete 114 1 -11 114 5 -11
+F floor_hazard 114 6 -11 114 6 -11
+F wall_concrete 115 1 -147 115 5 -147
+F floor_hazard 115 6 -147 115 6 -147
+F wall_concrete 115 1 -11 115 5 -11
+F floor_hazard 115 6 -11 115 6 -11
+F wall_concrete 116 1 -147 116 5 -147
+F floor_hazard 116 6 -147 116 6 -147
+F wall_concrete 116 1 -11 116 5 -11
+F floor_hazard 116 6 -11 116 6 -11
+F wall_concrete 117 1 -147 117 5 -147
+F floor_hazard 117 6 -147 117 6 -147
+F wall_concrete 117 1 -11 117 5 -11
+F floor_hazard 117 6 -11 117 6 -11
+F wall_concrete 118 1 -147 118 5 -147
+F floor_hazard 118 6 -147 118 6 -147
+F wall_concrete 118 1 -11 118 5 -11
+F floor_hazard 118 6 -11 118 6 -11
+F wall_concrete 119 1 -147 119 5 -147
+F floor_hazard 119 6 -147 119 6 -147
+F wall_concrete 119 1 -11 119 5 -11
+F floor_hazard 119 6 -11 119 6 -11
+F wall_concrete 120 1 -147 120 5 -147
+F floor_hazard 120 6 -147 120 6 -147
+F wall_concrete 120 1 -11 120 5 -11
+F floor_hazard 120 6 -11 120 6 -11
+F wall_concrete 121 1 -147 121 5 -147
+F floor_hazard 121 6 -147 121 6 -147
+F wall_concrete 121 1 -11 121 5 -11
+F floor_hazard 121 6 -11 121 6 -11
+F wall_concrete 122 1 -147 122 5 -147
+F floor_hazard 122 6 -147 122 6 -147
+F wall_concrete 122 1 -11 122 5 -11
+F floor_hazard 122 6 -11 122 6 -11
+F wall_concrete 123 1 -147 123 5 -147
+F floor_hazard 123 6 -147 123 6 -147
+S 123 7 -147 up
+F wall_concrete 123 1 -11 123 5 -11
+F floor_hazard 123 6 -11 123 6 -11
+F wall_concrete 124 1 -147 124 5 -147
+F floor_hazard 124 6 -147 124 6 -147
+F wall_concrete 124 1 -11 124 5 -11
+F floor_hazard 124 6 -11 124 6 -11
+F wall_concrete 125 1 -147 125 5 -147
+F floor_hazard 125 6 -147 125 6 -147
+F wall_concrete 125 1 -11 125 5 -11
+F floor_hazard 125 6 -11 125 6 -11
+F wall_concrete 126 1 -147 126 5 -147
+F floor_hazard 126 6 -147 126 6 -147
+F wall_concrete 126 1 -11 126 5 -11
+F floor_hazard 126 6 -11 126 6 -11
+F wall_concrete 127 1 -147 127 5 -147
+F floor_hazard 127 6 -147 127 6 -147
+F wall_concrete 127 1 -11 127 5 -11
+F floor_hazard 127 6 -11 127 6 -11
+F wall_concrete 128 1 -147 128 5 -147
+F floor_hazard 128 6 -147 128 6 -147
+F wall_concrete 128 1 -11 128 5 -11
+F floor_hazard 128 6 -11 128 6 -11
+F wall_concrete 129 1 -147 129 5 -147
+F floor_hazard 129 6 -147 129 6 -147
+F wall_concrete 129 1 -11 129 5 -11
+F floor_hazard 129 6 -11 129 6 -11
+F wall_concrete 130 1 -147 130 5 -147
+F floor_hazard 130 6 -147 130 6 -147
+F wall_concrete 130 1 -11 130 5 -11
+F floor_hazard 130 6 -11 130 6 -11
+F wall_concrete 131 1 -147 131 5 -147
+F floor_hazard 131 6 -147 131 6 -147
+F wall_concrete 131 1 -11 131 5 -11
+F floor_hazard 131 6 -11 131 6 -11
+S 131 7 -11 up
+F wall_concrete 132 1 -147 132 5 -147
+F floor_hazard 132 6 -147 132 6 -147
+F wall_concrete 132 1 -11 132 5 -11
+F floor_hazard 132 6 -11 132 6 -11
+F wall_concrete 133 1 -147 133 5 -147
+F floor_hazard 133 6 -147 133 6 -147
+F wall_concrete 133 1 -11 133 5 -11
+F floor_hazard 133 6 -11 133 6 -11
+F wall_concrete 134 1 -147 134 5 -147
+F floor_hazard 134 6 -147 134 6 -147
+F wall_concrete 134 1 -11 134 5 -11
+F floor_hazard 134 6 -11 134 6 -11
+F wall_concrete 135 1 -147 135 5 -147
+F floor_hazard 135 6 -147 135 6 -147
+F wall_concrete 135 1 -11 135 5 -11
+F floor_hazard 135 6 -11 135 6 -11
+F wall_concrete 136 1 -147 136 5 -147
+F floor_hazard 136 6 -147 136 6 -147
+F wall_concrete 136 1 -11 136 5 -11
+F floor_hazard 136 6 -11 136 6 -11
+F wall_concrete 137 1 -147 137 5 -147
+F floor_hazard 137 6 -147 137 6 -147
+F wall_concrete 137 1 -11 137 5 -11
+F floor_hazard 137 6 -11 137 6 -11
+F wall_concrete 138 1 -147 138 5 -147
+F floor_hazard 138 6 -147 138 6 -147
+F wall_concrete 138 1 -11 138 5 -11
+F floor_hazard 138 6 -11 138 6 -11
+F wall_concrete 139 1 -147 139 5 -147
+F floor_hazard 139 6 -147 139 6 -147
+F wall_concrete 139 1 -11 139 5 -11
+F floor_hazard 139 6 -11 139 6 -11
+F wall_concrete 140 1 -147 140 5 -147
+F floor_hazard 140 6 -147 140 6 -147
+F wall_concrete 140 1 -11 140 5 -11
+F floor_hazard 140 6 -11 140 6 -11
+F wall_concrete 141 1 -147 141 5 -147
+F floor_hazard 141 6 -147 141 6 -147
+F wall_concrete 141 1 -11 141 5 -11
+F floor_hazard 141 6 -11 141 6 -11
+F wall_concrete 142 1 -11 142 5 -11
+F floor_hazard 142 6 -11 142 6 -11
+F wall_concrete -94 1 -146 -94 5 -146
+F floor_hazard -94 6 -146 -94 6 -146
+S -94 7 -146 up
+F wall_concrete -94 1 -145 -94 5 -145
+F floor_hazard -94 6 -145 -94 6 -145
+F wall_concrete 142 1 -145 142 5 -145
+F floor_hazard 142 6 -145 142 6 -145
+F wall_concrete -94 1 -144 -94 5 -144
+F floor_hazard -94 6 -144 -94 6 -144
+F wall_concrete 142 1 -144 142 5 -144
+F floor_hazard 142 6 -144 142 6 -144
+F wall_concrete -94 1 -143 -94 5 -143
+F floor_hazard -94 6 -143 -94 6 -143
+F wall_concrete 142 1 -143 142 5 -143
+F floor_hazard 142 6 -143 142 6 -143
+F wall_concrete -94 1 -142 -94 5 -142
+F floor_hazard -94 6 -142 -94 6 -142
+F wall_concrete 142 1 -142 142 5 -142
+F floor_hazard 142 6 -142 142 6 -142
+S 142 7 -142 up
+F wall_concrete -94 1 -141 -94 5 -141
+F floor_hazard -94 6 -141 -94 6 -141
+F wall_concrete 142 1 -141 142 5 -141
+F floor_hazard 142 6 -141 142 6 -141
+F wall_concrete -94 1 -140 -94 5 -140
+F floor_hazard -94 6 -140 -94 6 -140
+F wall_concrete 142 1 -140 142 5 -140
+F floor_hazard 142 6 -140 142 6 -140
+F wall_concrete -94 1 -139 -94 5 -139
+F floor_hazard -94 6 -139 -94 6 -139
+F wall_concrete 142 1 -139 142 5 -139
+F floor_hazard 142 6 -139 142 6 -139
+F wall_concrete -94 1 -138 -94 5 -138
+F floor_hazard -94 6 -138 -94 6 -138
+F wall_concrete 142 1 -138 142 5 -138
+F floor_hazard 142 6 -138 142 6 -138
+F wall_concrete -94 1 -137 -94 5 -137
+F floor_hazard -94 6 -137 -94 6 -137
+F wall_concrete 142 1 -137 142 5 -137
+F floor_hazard 142 6 -137 142 6 -137
+F wall_concrete -94 1 -136 -94 5 -136
+F floor_hazard -94 6 -136 -94 6 -136
+F wall_concrete 142 1 -136 142 5 -136
+F floor_hazard 142 6 -136 142 6 -136
+F wall_concrete -94 1 -135 -94 5 -135
+F floor_hazard -94 6 -135 -94 6 -135
+F wall_concrete 142 1 -135 142 5 -135
+F floor_hazard 142 6 -135 142 6 -135
+F wall_concrete -94 1 -134 -94 5 -134
+F floor_hazard -94 6 -134 -94 6 -134
+F wall_concrete 142 1 -134 142 5 -134
+F floor_hazard 142 6 -134 142 6 -134
+F wall_concrete -94 1 -133 -94 5 -133
+F floor_hazard -94 6 -133 -94 6 -133
+F wall_concrete 142 1 -133 142 5 -133
+F floor_hazard 142 6 -133 142 6 -133
+F wall_concrete -94 1 -132 -94 5 -132
+F floor_hazard -94 6 -132 -94 6 -132
+F wall_concrete 142 1 -132 142 5 -132
+F floor_hazard 142 6 -132 142 6 -132
+F wall_concrete -94 1 -131 -94 5 -131
+F floor_hazard -94 6 -131 -94 6 -131
+F wall_concrete 142 1 -131 142 5 -131
+F floor_hazard 142 6 -131 142 6 -131
+F wall_concrete -94 1 -130 -94 5 -130
+F floor_hazard -94 6 -130 -94 6 -130
+F wall_concrete 142 1 -130 142 5 -130
+F floor_hazard 142 6 -130 142 6 -130
+F wall_concrete -94 1 -129 -94 5 -129
+F floor_hazard -94 6 -129 -94 6 -129
+F wall_concrete 142 1 -129 142 5 -129
+F floor_hazard 142 6 -129 142 6 -129
+F wall_concrete -94 1 -128 -94 5 -128
+F floor_hazard -94 6 -128 -94 6 -128
+F wall_concrete 142 1 -128 142 5 -128
+F floor_hazard 142 6 -128 142 6 -128
+F wall_concrete -94 1 -127 -94 5 -127
+F floor_hazard -94 6 -127 -94 6 -127
+F wall_concrete 142 1 -127 142 5 -127
+F floor_hazard 142 6 -127 142 6 -127
+F wall_concrete -94 1 -126 -94 5 -126
+F floor_hazard -94 6 -126 -94 6 -126
+F wall_concrete 142 1 -126 142 5 -126
+F floor_hazard 142 6 -126 142 6 -126
+F wall_concrete -94 1 -125 -94 5 -125
+F floor_hazard -94 6 -125 -94 6 -125
+F wall_concrete 142 1 -125 142 5 -125
+F floor_hazard 142 6 -125 142 6 -125
+F wall_concrete -94 1 -124 -94 5 -124
+F floor_hazard -94 6 -124 -94 6 -124
+F wall_concrete 142 1 -124 142 5 -124
+F floor_hazard 142 6 -124 142 6 -124
+F wall_concrete -94 1 -123 -94 5 -123
+F floor_hazard -94 6 -123 -94 6 -123
+F wall_concrete 142 1 -123 142 5 -123
+F floor_hazard 142 6 -123 142 6 -123
+F wall_concrete -94 1 -122 -94 5 -122
+F floor_hazard -94 6 -122 -94 6 -122
+S -94 7 -122 up
+F wall_concrete 142 1 -122 142 5 -122
+F floor_hazard 142 6 -122 142 6 -122
+F wall_concrete -94 1 -121 -94 5 -121
+F floor_hazard -94 6 -121 -94 6 -121
+F wall_concrete 142 1 -121 142 5 -121
+F floor_hazard 142 6 -121 142 6 -121
+F wall_concrete -94 1 -120 -94 5 -120
+F floor_hazard -94 6 -120 -94 6 -120
+F wall_concrete 142 1 -120 142 5 -120
+F floor_hazard 142 6 -120 142 6 -120
+F wall_concrete -94 1 -119 -94 5 -119
+F floor_hazard -94 6 -119 -94 6 -119
+F wall_concrete 142 1 -119 142 5 -119
+F floor_hazard 142 6 -119 142 6 -119
+F wall_concrete -94 1 -118 -94 5 -118
+F floor_hazard -94 6 -118 -94 6 -118
+F wall_concrete 142 1 -118 142 5 -118
+F floor_hazard 142 6 -118 142 6 -118
+S 142 7 -118 up
+F wall_concrete -94 1 -117 -94 5 -117
+F floor_hazard -94 6 -117 -94 6 -117
+F wall_concrete 142 1 -117 142 5 -117
+F floor_hazard 142 6 -117 142 6 -117
+F wall_concrete -94 1 -116 -94 5 -116
+F floor_hazard -94 6 -116 -94 6 -116
+F wall_concrete 142 1 -116 142 5 -116
+F floor_hazard 142 6 -116 142 6 -116
+F wall_concrete -94 1 -115 -94 5 -115
+F floor_hazard -94 6 -115 -94 6 -115
+F wall_concrete 142 1 -115 142 5 -115
+F floor_hazard 142 6 -115 142 6 -115
+F wall_concrete -94 1 -114 -94 5 -114
+F floor_hazard -94 6 -114 -94 6 -114
+F wall_concrete 142 1 -114 142 5 -114
+F floor_hazard 142 6 -114 142 6 -114
+F wall_concrete -94 1 -113 -94 5 -113
+F floor_hazard -94 6 -113 -94 6 -113
+F wall_concrete 142 1 -113 142 5 -113
+F floor_hazard 142 6 -113 142 6 -113
+F wall_concrete -94 1 -112 -94 5 -112
+F floor_hazard -94 6 -112 -94 6 -112
+F wall_concrete 142 1 -112 142 5 -112
+F floor_hazard 142 6 -112 142 6 -112
+F wall_concrete -94 1 -111 -94 5 -111
+F floor_hazard -94 6 -111 -94 6 -111
+F wall_concrete 142 1 -111 142 5 -111
+F floor_hazard 142 6 -111 142 6 -111
+F wall_concrete -94 1 -110 -94 5 -110
+F floor_hazard -94 6 -110 -94 6 -110
+F wall_concrete 142 1 -110 142 5 -110
+F floor_hazard 142 6 -110 142 6 -110
+F wall_concrete -94 1 -109 -94 5 -109
+F floor_hazard -94 6 -109 -94 6 -109
+F wall_concrete 142 1 -109 142 5 -109
+F floor_hazard 142 6 -109 142 6 -109
+F wall_concrete -94 1 -108 -94 5 -108
+F floor_hazard -94 6 -108 -94 6 -108
+F wall_concrete 142 1 -108 142 5 -108
+F floor_hazard 142 6 -108 142 6 -108
+F wall_concrete -94 1 -107 -94 5 -107
+F floor_hazard -94 6 -107 -94 6 -107
+F wall_concrete 142 1 -107 142 5 -107
+F floor_hazard 142 6 -107 142 6 -107
+F wall_concrete -94 1 -106 -94 5 -106
+F floor_hazard -94 6 -106 -94 6 -106
+F wall_concrete 142 1 -106 142 5 -106
+F floor_hazard 142 6 -106 142 6 -106
+F wall_concrete -94 1 -105 -94 5 -105
+F floor_hazard -94 6 -105 -94 6 -105
+F wall_concrete 142 1 -105 142 5 -105
+F floor_hazard 142 6 -105 142 6 -105
+F wall_concrete -94 1 -104 -94 5 -104
+F floor_hazard -94 6 -104 -94 6 -104
+F wall_concrete 142 1 -104 142 5 -104
+F floor_hazard 142 6 -104 142 6 -104
+F wall_concrete -94 1 -103 -94 5 -103
+F floor_hazard -94 6 -103 -94 6 -103
+F wall_concrete 142 1 -103 142 5 -103
+F floor_hazard 142 6 -103 142 6 -103
+F wall_concrete -94 1 -102 -94 5 -102
+F floor_hazard -94 6 -102 -94 6 -102
+F wall_concrete 142 1 -102 142 5 -102
+F floor_hazard 142 6 -102 142 6 -102
+F wall_concrete -94 1 -101 -94 5 -101
+F floor_hazard -94 6 -101 -94 6 -101
+F wall_concrete 142 1 -101 142 5 -101
+F floor_hazard 142 6 -101 142 6 -101
+F wall_concrete -94 1 -100 -94 5 -100
+F floor_hazard -94 6 -100 -94 6 -100
+F wall_concrete 142 1 -100 142 5 -100
+F floor_hazard 142 6 -100 142 6 -100
+F wall_concrete -94 1 -99 -94 5 -99
+F floor_hazard -94 6 -99 -94 6 -99
+F wall_concrete 142 1 -99 142 5 -99
+F floor_hazard 142 6 -99 142 6 -99
+F wall_concrete -94 1 -98 -94 5 -98
+F floor_hazard -94 6 -98 -94 6 -98
+S -94 7 -98 up
+F wall_concrete 142 1 -98 142 5 -98
+F floor_hazard 142 6 -98 142 6 -98
+F wall_concrete -94 1 -97 -94 5 -97
+F floor_hazard -94 6 -97 -94 6 -97
+F wall_concrete 142 1 -97 142 5 -97
+F floor_hazard 142 6 -97 142 6 -97
+F wall_concrete -94 1 -96 -94 5 -96
+F floor_hazard -94 6 -96 -94 6 -96
+F wall_concrete 142 1 -96 142 5 -96
+F floor_hazard 142 6 -96 142 6 -96
+F wall_concrete -94 1 -95 -94 5 -95
+F floor_hazard -94 6 -95 -94 6 -95
+F wall_concrete 142 1 -95 142 5 -95
+F floor_hazard 142 6 -95 142 6 -95
+F wall_concrete -94 1 -94 -94 5 -94
+F floor_hazard -94 6 -94 -94 6 -94
+F wall_concrete 142 1 -94 142 5 -94
+F floor_hazard 142 6 -94 142 6 -94
+S 142 7 -94 up
+F wall_concrete -94 1 -93 -94 5 -93
+F floor_hazard -94 6 -93 -94 6 -93
+F wall_concrete 142 1 -93 142 5 -93
+F floor_hazard 142 6 -93 142 6 -93
+F wall_concrete -94 1 -92 -94 5 -92
+F floor_hazard -94 6 -92 -94 6 -92
+F wall_concrete 142 1 -92 142 5 -92
+F floor_hazard 142 6 -92 142 6 -92
+F wall_concrete -94 1 -91 -94 5 -91
+F floor_hazard -94 6 -91 -94 6 -91
+F wall_concrete 142 1 -91 142 5 -91
+F floor_hazard 142 6 -91 142 6 -91
+F wall_concrete -94 1 -90 -94 5 -90
+F floor_hazard -94 6 -90 -94 6 -90
+F wall_concrete 142 1 -90 142 5 -90
+F floor_hazard 142 6 -90 142 6 -90
+F wall_concrete -94 1 -89 -94 5 -89
+F floor_hazard -94 6 -89 -94 6 -89
+F wall_concrete 142 1 -89 142 5 -89
+F floor_hazard 142 6 -89 142 6 -89
+F wall_concrete -94 1 -88 -94 5 -88
+F floor_hazard -94 6 -88 -94 6 -88
+F wall_concrete 142 1 -88 142 5 -88
+F floor_hazard 142 6 -88 142 6 -88
+F wall_concrete -94 1 -87 -94 5 -87
+F floor_hazard -94 6 -87 -94 6 -87
+F wall_concrete 142 1 -87 142 5 -87
+F floor_hazard 142 6 -87 142 6 -87
+F wall_concrete -94 1 -86 -94 5 -86
+F floor_hazard -94 6 -86 -94 6 -86
+F wall_concrete 142 1 -86 142 5 -86
+F floor_hazard 142 6 -86 142 6 -86
+F wall_concrete -94 1 -85 -94 5 -85
+F floor_hazard -94 6 -85 -94 6 -85
+F wall_concrete 142 1 -85 142 5 -85
+F floor_hazard 142 6 -85 142 6 -85
+F wall_concrete -94 1 -84 -94 5 -84
+F floor_hazard -94 6 -84 -94 6 -84
+F wall_concrete 142 1 -84 142 5 -84
+F floor_hazard 142 6 -84 142 6 -84
+F wall_concrete -94 1 -83 -94 5 -83
+F floor_hazard -94 6 -83 -94 6 -83
+F wall_concrete 142 1 -83 142 5 -83
+F floor_hazard 142 6 -83 142 6 -83
+F wall_concrete -94 1 -82 -94 5 -82
+F floor_hazard -94 6 -82 -94 6 -82
+F wall_concrete 142 1 -82 142 5 -82
+F floor_hazard 142 6 -82 142 6 -82
+F wall_concrete 142 1 -81 142 5 -81
+F floor_hazard 142 6 -81 142 6 -81
+F wall_concrete -94 1 -71 -94 5 -71
+F floor_hazard -94 6 -71 -94 6 -71
+F wall_concrete -94 1 -70 -94 5 -70
+F floor_hazard -94 6 -70 -94 6 -70
+F wall_concrete 142 1 -70 142 5 -70
+F floor_hazard 142 6 -70 142 6 -70
+S 142 7 -70 up
+F wall_concrete -94 1 -69 -94 5 -69
+F floor_hazard -94 6 -69 -94 6 -69
+F wall_concrete 142 1 -69 142 5 -69
+F floor_hazard 142 6 -69 142 6 -69
+F wall_concrete -94 1 -68 -94 5 -68
+F floor_hazard -94 6 -68 -94 6 -68
+F wall_concrete 142 1 -68 142 5 -68
+F floor_hazard 142 6 -68 142 6 -68
+F wall_concrete -94 1 -67 -94 5 -67
+F floor_hazard -94 6 -67 -94 6 -67
+F wall_concrete 142 1 -67 142 5 -67
+F floor_hazard 142 6 -67 142 6 -67
+F wall_concrete -94 1 -66 -94 5 -66
+F floor_hazard -94 6 -66 -94 6 -66
+F wall_concrete 142 1 -66 142 5 -66
+F floor_hazard 142 6 -66 142 6 -66
+F wall_concrete -94 1 -65 -94 5 -65
+F floor_hazard -94 6 -65 -94 6 -65
+F wall_concrete 142 1 -65 142 5 -65
+F floor_hazard 142 6 -65 142 6 -65
+F wall_concrete -94 1 -64 -94 5 -64
+F floor_hazard -94 6 -64 -94 6 -64
+F wall_concrete 142 1 -64 142 5 -64
+F floor_hazard 142 6 -64 142 6 -64
+F wall_concrete -94 1 -63 -94 5 -63
+F floor_hazard -94 6 -63 -94 6 -63
+F wall_concrete 142 1 -63 142 5 -63
+F floor_hazard 142 6 -63 142 6 -63
+F wall_concrete -94 1 -62 -94 5 -62
+F floor_hazard -94 6 -62 -94 6 -62
+F wall_concrete 142 1 -62 142 5 -62
+F floor_hazard 142 6 -62 142 6 -62
+F wall_concrete -94 1 -61 -94 5 -61
+F floor_hazard -94 6 -61 -94 6 -61
+F wall_concrete 142 1 -61 142 5 -61
+F floor_hazard 142 6 -61 142 6 -61
+F wall_concrete -94 1 -60 -94 5 -60
+F floor_hazard -94 6 -60 -94 6 -60
+F wall_concrete 142 1 -60 142 5 -60
+F floor_hazard 142 6 -60 142 6 -60
+F wall_concrete -94 1 -59 -94 5 -59
+F floor_hazard -94 6 -59 -94 6 -59
+F wall_concrete 142 1 -59 142 5 -59
+F floor_hazard 142 6 -59 142 6 -59
+F wall_concrete -94 1 -58 -94 5 -58
+F floor_hazard -94 6 -58 -94 6 -58
+F wall_concrete 142 1 -58 142 5 -58
+F floor_hazard 142 6 -58 142 6 -58
+F wall_concrete -94 1 -57 -94 5 -57
+F floor_hazard -94 6 -57 -94 6 -57
+F wall_concrete 142 1 -57 142 5 -57
+F floor_hazard 142 6 -57 142 6 -57
+F wall_concrete -94 1 -56 -94 5 -56
+F floor_hazard -94 6 -56 -94 6 -56
+F wall_concrete 142 1 -56 142 5 -56
+F floor_hazard 142 6 -56 142 6 -56
+F wall_concrete -94 1 -55 -94 5 -55
+F floor_hazard -94 6 -55 -94 6 -55
+F wall_concrete 142 1 -55 142 5 -55
+F floor_hazard 142 6 -55 142 6 -55
+F wall_concrete -94 1 -54 -94 5 -54
+F floor_hazard -94 6 -54 -94 6 -54
+F wall_concrete 142 1 -54 142 5 -54
+F floor_hazard 142 6 -54 142 6 -54
+F wall_concrete -94 1 -53 -94 5 -53
+F floor_hazard -94 6 -53 -94 6 -53
+F wall_concrete 142 1 -53 142 5 -53
+F floor_hazard 142 6 -53 142 6 -53
+F wall_concrete -94 1 -52 -94 5 -52
+F floor_hazard -94 6 -52 -94 6 -52
+F wall_concrete 142 1 -52 142 5 -52
+F floor_hazard 142 6 -52 142 6 -52
+F wall_concrete -94 1 -51 -94 5 -51
+F floor_hazard -94 6 -51 -94 6 -51
+F wall_concrete 142 1 -51 142 5 -51
+F floor_hazard 142 6 -51 142 6 -51
+F wall_concrete -94 1 -50 -94 5 -50
+F floor_hazard -94 6 -50 -94 6 -50
+S -94 7 -50 up
+F wall_concrete 142 1 -50 142 5 -50
+F floor_hazard 142 6 -50 142 6 -50
+F wall_concrete -94 1 -49 -94 5 -49
+F floor_hazard -94 6 -49 -94 6 -49
+F wall_concrete 142 1 -49 142 5 -49
+F floor_hazard 142 6 -49 142 6 -49
+F wall_concrete -94 1 -48 -94 5 -48
+F floor_hazard -94 6 -48 -94 6 -48
+F wall_concrete 142 1 -48 142 5 -48
+F floor_hazard 142 6 -48 142 6 -48
+F wall_concrete -94 1 -47 -94 5 -47
+F floor_hazard -94 6 -47 -94 6 -47
+F wall_concrete 142 1 -47 142 5 -47
+F floor_hazard 142 6 -47 142 6 -47
+F wall_concrete -94 1 -46 -94 5 -46
+F floor_hazard -94 6 -46 -94 6 -46
+F wall_concrete 142 1 -46 142 5 -46
+F floor_hazard 142 6 -46 142 6 -46
+S 142 7 -46 up
+F wall_concrete -94 1 -45 -94 5 -45
+F floor_hazard -94 6 -45 -94 6 -45
+F wall_concrete 142 1 -45 142 5 -45
+F floor_hazard 142 6 -45 142 6 -45
+F wall_concrete -94 1 -44 -94 5 -44
+F floor_hazard -94 6 -44 -94 6 -44
+F wall_concrete 142 1 -44 142 5 -44
+F floor_hazard 142 6 -44 142 6 -44
+F wall_concrete -94 1 -43 -94 5 -43
+F floor_hazard -94 6 -43 -94 6 -43
+F wall_concrete 142 1 -43 142 5 -43
+F floor_hazard 142 6 -43 142 6 -43
+F wall_concrete -94 1 -42 -94 5 -42
+F floor_hazard -94 6 -42 -94 6 -42
+F wall_concrete 142 1 -42 142 5 -42
+F floor_hazard 142 6 -42 142 6 -42
+F wall_concrete -94 1 -41 -94 5 -41
+F floor_hazard -94 6 -41 -94 6 -41
+F wall_concrete 142 1 -41 142 5 -41
+F floor_hazard 142 6 -41 142 6 -41
+F wall_concrete -94 1 -40 -94 5 -40
+F floor_hazard -94 6 -40 -94 6 -40
+F wall_concrete 142 1 -40 142 5 -40
+F floor_hazard 142 6 -40 142 6 -40
+F wall_concrete -94 1 -39 -94 5 -39
+F floor_hazard -94 6 -39 -94 6 -39
+F wall_concrete 142 1 -39 142 5 -39
+F floor_hazard 142 6 -39 142 6 -39
+F wall_concrete -94 1 -38 -94 5 -38
+F floor_hazard -94 6 -38 -94 6 -38
+F wall_concrete 142 1 -38 142 5 -38
+F floor_hazard 142 6 -38 142 6 -38
+F wall_concrete -94 1 -37 -94 5 -37
+F floor_hazard -94 6 -37 -94 6 -37
+F wall_concrete 142 1 -37 142 5 -37
+F floor_hazard 142 6 -37 142 6 -37
+F wall_concrete -94 1 -36 -94 5 -36
+F floor_hazard -94 6 -36 -94 6 -36
+F wall_concrete 142 1 -36 142 5 -36
+F floor_hazard 142 6 -36 142 6 -36
+F wall_concrete -94 1 -35 -94 5 -35
+F floor_hazard -94 6 -35 -94 6 -35
+F wall_concrete 142 1 -35 142 5 -35
+F floor_hazard 142 6 -35 142 6 -35
+F wall_concrete -94 1 -34 -94 5 -34
+F floor_hazard -94 6 -34 -94 6 -34
+F wall_concrete 142 1 -34 142 5 -34
+F floor_hazard 142 6 -34 142 6 -34
+F wall_concrete -94 1 -33 -94 5 -33
+F floor_hazard -94 6 -33 -94 6 -33
+F wall_concrete 142 1 -33 142 5 -33
+F floor_hazard 142 6 -33 142 6 -33
+F wall_concrete -94 1 -32 -94 5 -32
+F floor_hazard -94 6 -32 -94 6 -32
+F wall_concrete 142 1 -32 142 5 -32
+F floor_hazard 142 6 -32 142 6 -32
+F wall_concrete -94 1 -31 -94 5 -31
+F floor_hazard -94 6 -31 -94 6 -31
+F wall_concrete 142 1 -31 142 5 -31
+F floor_hazard 142 6 -31 142 6 -31
+F wall_concrete -94 1 -30 -94 5 -30
+F floor_hazard -94 6 -30 -94 6 -30
+F wall_concrete 142 1 -30 142 5 -30
+F floor_hazard 142 6 -30 142 6 -30
+F wall_concrete 142 1 -29 142 5 -29
+F floor_hazard 142 6 -29 142 6 -29
+F wall_concrete 142 1 -28 142 5 -28
+F floor_hazard 142 6 -28 142 6 -28
+F wall_concrete 142 1 -27 142 5 -27
+F floor_hazard 142 6 -27 142 6 -27
+F wall_concrete 142 1 -26 142 5 -26
+F floor_hazard 142 6 -26 142 6 -26
+F wall_concrete 142 1 -25 142 5 -25
+F floor_hazard 142 6 -25 142 6 -25
+F wall_concrete -94 1 -24 -94 5 -24
+F floor_hazard -94 6 -24 -94 6 -24
+F wall_concrete 142 1 -24 142 5 -24
+F floor_hazard 142 6 -24 142 6 -24
+F wall_concrete -94 1 -23 -94 5 -23
+F floor_hazard -94 6 -23 -94 6 -23
+F wall_concrete 142 1 -23 142 5 -23
+F floor_hazard 142 6 -23 142 6 -23
+F wall_concrete -94 1 -22 -94 5 -22
+F floor_hazard -94 6 -22 -94 6 -22
+F wall_concrete 142 1 -22 142 5 -22
+F floor_hazard 142 6 -22 142 6 -22
+S 142 7 -22 up
+F wall_concrete -94 1 -21 -94 5 -21
+F floor_hazard -94 6 -21 -94 6 -21
+F wall_concrete 142 1 -21 142 5 -21
+F floor_hazard 142 6 -21 142 6 -21
+F wall_concrete -94 1 -20 -94 5 -20
+F floor_hazard -94 6 -20 -94 6 -20
+F wall_concrete 142 1 -20 142 5 -20
+F floor_hazard 142 6 -20 142 6 -20
+F wall_concrete -94 1 -19 -94 5 -19
+F floor_hazard -94 6 -19 -94 6 -19
+F wall_concrete 142 1 -19 142 5 -19
+F floor_hazard 142 6 -19 142 6 -19
+F wall_concrete -94 1 -18 -94 5 -18
+F floor_hazard -94 6 -18 -94 6 -18
+F wall_concrete 142 1 -18 142 5 -18
+F floor_hazard 142 6 -18 142 6 -18
+F wall_concrete -94 1 -17 -94 5 -17
+F floor_hazard -94 6 -17 -94 6 -17
+F wall_concrete 142 1 -17 142 5 -17
+F floor_hazard 142 6 -17 142 6 -17
+F wall_concrete -94 1 -16 -94 5 -16
+F floor_hazard -94 6 -16 -94 6 -16
+F wall_concrete 142 1 -16 142 5 -16
+F floor_hazard 142 6 -16 142 6 -16
+F wall_concrete -94 1 -15 -94 5 -15
+F floor_hazard -94 6 -15 -94 6 -15
+F wall_concrete 142 1 -15 142 5 -15
+F floor_hazard 142 6 -15 142 6 -15
+F wall_concrete -94 1 -14 -94 5 -14
+F floor_hazard -94 6 -14 -94 6 -14
+F wall_concrete 142 1 -14 142 5 -14
+F floor_hazard 142 6 -14 142 6 -14
+F wall_concrete -94 1 -13 -94 5 -13
+F floor_hazard -94 6 -13 -94 6 -13
+F wall_concrete 142 1 -13 142 5 -13
+F floor_hazard 142 6 -13 142 6 -13
+F wall_concrete -94 1 -12 -94 5 -12
+F floor_hazard -94 6 -12 -94 6 -12
+F wall_concrete 142 1 -12 142 5 -12
+F floor_hazard 142 6 -12 142 6 -12
+G south 2 0 1 -11 Ворота периметра (south)
+G north 2 0 1 -147 Ворота периметра (north)
+G west 2 -94 1 -76 Ворота периметра (west)
+G east 2 142 1 -76 Ворота периметра (east)
+F roof_plate -94 13 -129 86 13 -12
+F window_glass -88 13 -127 -87 13 -14
+F window_glass -76 13 -127 -75 13 -14
+F window_glass -64 13 -127 -63 13 -14
+F window_glass -52 13 -127 -51 13 -14
+F window_glass -40 13 -127 -39 13 -14
+F window_glass -28 13 -127 -27 13 -14
+F window_glass -16 13 -127 -15 13 -14
+F window_glass -4 13 -127 -3 13 -14
+F window_glass 8 13 -127 9 13 -14
+F window_glass 20 13 -127 21 13 -14
+F window_glass 32 13 -127 33 13 -14
+F window_glass 44 13 -127 45 13 -14
+F window_glass 56 13 -127 57 13 -14
+F window_glass 68 13 -127 69 13 -14
+F window_glass 80 13 -127 81 13 -14
+B ceiling_panel down -92 12 -126
+B ceiling_panel down -92 12 -116
+B ceiling_panel down -92 12 -106
+B ceiling_panel down -92 12 -96
+B ceiling_panel down -92 12 -86
+B ceiling_panel down -92 12 -76
+B ceiling_panel down -92 12 -66
+B ceiling_panel down -92 12 -56
+B ceiling_panel down -92 12 -46
+B ceiling_panel down -92 12 -36
+B ceiling_panel down -92 12 -26
+B ceiling_panel down -92 12 -16
+B ceiling_panel down -80 12 -126
+B ceiling_panel down -80 12 -116
+B ceiling_panel down -80 12 -106
+B ceiling_panel down -80 12 -96
+B ceiling_panel down -80 12 -86
+B ceiling_panel down -80 12 -76
+B ceiling_panel down -80 12 -66
+B ceiling_panel down -80 12 -56
+B ceiling_panel down -80 12 -46
+B ceiling_panel down -80 12 -36
+B ceiling_panel down -80 12 -26
+B ceiling_panel down -80 12 -16
+B ceiling_panel down -68 12 -126
+B ceiling_panel down -68 12 -116
+B ceiling_panel down -68 12 -106
+B ceiling_panel down -68 12 -96
+B ceiling_panel down -68 12 -86
+B ceiling_panel down -68 12 -76
+B ceiling_panel down -68 12 -66
+B ceiling_panel down -68 12 -56
+B ceiling_panel down -68 12 -46
+B ceiling_panel down -68 12 -36
+B ceiling_panel down -68 12 -26
+B ceiling_panel down -68 12 -16
+B ceiling_panel down -56 12 -126
+B ceiling_panel down -56 12 -116
+B ceiling_panel down -56 12 -106
+B ceiling_panel down -56 12 -96
+B ceiling_panel down -56 12 -86
+B ceiling_panel down -56 12 -76
+B ceiling_panel down -56 12 -66
+B ceiling_panel down -56 12 -56
+B ceiling_panel down -56 12 -46
+B ceiling_panel down -56 12 -36
+B ceiling_panel down -56 12 -26
+B ceiling_panel down -56 12 -16
+B ceiling_panel down -44 12 -126
+B ceiling_panel down -44 12 -116
+B ceiling_panel down -44 12 -106
+B ceiling_panel down -44 12 -96
+B ceiling_panel down -44 12 -86
+B ceiling_panel down -44 12 -76
+B ceiling_panel down -44 12 -66
+B ceiling_panel down -44 12 -56
+B ceiling_panel down -44 12 -46
+B ceiling_panel down -44 12 -36
+B ceiling_panel down -44 12 -26
+B ceiling_panel down -44 12 -16
+B ceiling_panel down -32 12 -126
+B ceiling_panel down -32 12 -116
+B ceiling_panel down -32 12 -106
+B ceiling_panel down -32 12 -96
+B ceiling_panel down -32 12 -86
+B ceiling_panel down -32 12 -76
+B ceiling_panel down -32 12 -66
+B ceiling_panel down -32 12 -56
+B ceiling_panel down -32 12 -46
+B ceiling_panel down -32 12 -36
+B ceiling_panel down -32 12 -26
+B ceiling_panel down -32 12 -16
+B ceiling_panel down -20 12 -126
+B ceiling_panel down -20 12 -116
+B ceiling_panel down -20 12 -106
+B ceiling_panel down -20 12 -96
+B ceiling_panel down -20 12 -86
+B ceiling_panel down -20 12 -76
+B ceiling_panel down -20 12 -66
+B ceiling_panel down -20 12 -56
+B ceiling_panel down -20 12 -46
+B ceiling_panel down -20 12 -36
+B ceiling_panel down -20 12 -26
+B ceiling_panel down -20 12 -16
+B ceiling_panel down -8 12 -126
+B ceiling_panel down -8 12 -116
+B ceiling_panel down -8 12 -106
+B ceiling_panel down -8 12 -96
+B ceiling_panel down -8 12 -86
+B ceiling_panel down -8 12 -76
+B ceiling_panel down -8 12 -66
+B ceiling_panel down -8 12 -56
+B ceiling_panel down -8 12 -46
+B ceiling_panel down -8 12 -36
+B ceiling_panel down -8 12 -26
+B ceiling_panel down -8 12 -16
+B ceiling_panel down 4 12 -126
+B ceiling_panel down 4 12 -116
+B ceiling_panel down 4 12 -106
+B ceiling_panel down 4 12 -96
+B ceiling_panel down 4 12 -86
+B ceiling_panel down 4 12 -76
+B ceiling_panel down 4 12 -66
+B ceiling_panel down 4 12 -56
+B ceiling_panel down 4 12 -46
+B ceiling_panel down 4 12 -36
+B ceiling_panel down 4 12 -26
+B ceiling_panel down 4 12 -16
+B ceiling_panel down 16 12 -126
+B ceiling_panel down 16 12 -116
+B ceiling_panel down 16 12 -106
+B ceiling_panel down 16 12 -96
+B ceiling_panel down 16 12 -86
+B ceiling_panel down 16 12 -76
+B ceiling_panel down 16 12 -66
+B ceiling_panel down 16 12 -56
+B ceiling_panel down 16 12 -46
+B ceiling_panel down 16 12 -36
+B ceiling_panel down 16 12 -26
+B ceiling_panel down 16 12 -16
+B ceiling_panel down 28 12 -126
+B ceiling_panel down 28 12 -116
+B ceiling_panel down 28 12 -106
+B ceiling_panel down 28 12 -96
+B ceiling_panel down 28 12 -86
+B ceiling_panel down 28 12 -76
+B ceiling_panel down 28 12 -66
+B ceiling_panel down 28 12 -56
+B ceiling_panel down 28 12 -46
+B ceiling_panel down 28 12 -36
+B ceiling_panel down 28 12 -26
+B ceiling_panel down 28 12 -16
+B ceiling_panel down 40 12 -126
+B ceiling_panel down 40 12 -116
+B ceiling_panel down 40 12 -106
+B ceiling_panel down 40 12 -96
+B ceiling_panel down 40 12 -86
+B ceiling_panel down 40 12 -76
+B ceiling_panel down 40 12 -66
+B ceiling_panel down 40 12 -56
+B ceiling_panel down 40 12 -46
+B ceiling_panel down 40 12 -36
+B ceiling_panel down 40 12 -26
+B ceiling_panel down 40 12 -16
+B ceiling_panel down 52 12 -126
+B ceiling_panel down 52 12 -116
+B ceiling_panel down 52 12 -106
+B ceiling_panel down 52 12 -96
+B ceiling_panel down 52 12 -86
+B ceiling_panel down 52 12 -76
+B ceiling_panel down 52 12 -66
+B ceiling_panel down 52 12 -56
+B ceiling_panel down 52 12 -46
+B ceiling_panel down 52 12 -36
+B ceiling_panel down 52 12 -26
+B ceiling_panel down 52 12 -16
+B ceiling_panel down 64 12 -126
+B ceiling_panel down 64 12 -116
+B ceiling_panel down 64 12 -106
+B ceiling_panel down 64 12 -96
+B ceiling_panel down 64 12 -86
+B ceiling_panel down 64 12 -76
+B ceiling_panel down 64 12 -66
+B ceiling_panel down 64 12 -56
+B ceiling_panel down 64 12 -46
+B ceiling_panel down 64 12 -36
+B ceiling_panel down 64 12 -26
+B ceiling_panel down 64 12 -16
+B ceiling_panel down 76 12 -126
+B ceiling_panel down 76 12 -116
+B ceiling_panel down 76 12 -106
+B ceiling_panel down 76 12 -96
+B ceiling_panel down 76 12 -86
+B ceiling_panel down 76 12 -76
+B ceiling_panel down 76 12 -66
+B ceiling_panel down 76 12 -56
+B ceiling_panel down 76 12 -46
+B ceiling_panel down 76 12 -36
+B ceiling_panel down 76 12 -26
+B ceiling_panel down 76 12 -16
+F wall_hazard -70 1 -129 -70 1 -129
+F wall_panel_dark -70 2 -129 -70 12 -129
+B floodlight south -70 5 -128
+F wall_hazard -70 1 -105 -70 1 -105
+F wall_panel_dark -70 2 -105 -70 12 -105
+B floodlight south -70 5 -104
+F wall_hazard -70 1 -81 -70 1 -81
+F wall_panel_dark -70 2 -81 -70 12 -81
+B floodlight south -70 5 -80
+F wall_hazard -72 1 -59 -72 1 -59
+F wall_panel_dark -72 2 -59 -72 12 -59
+B floodlight south -72 5 -58
+F wall_hazard -70 1 -33 -70 1 -33
+F wall_panel_dark -70 2 -33 -70 12 -33
+B floodlight south -70 5 -32
+F wall_hazard -46 1 -129 -46 1 -129
+F wall_panel_dark -46 2 -129 -46 12 -129
+B floodlight south -46 5 -128
+F wall_hazard -52 1 -99 -52 1 -99
+F wall_panel_dark -52 2 -99 -52 12 -99
+B floodlight south -52 5 -98
+F wall_hazard -53 1 -74 -53 1 -74
+F wall_panel_dark -53 2 -74 -53 12 -74
+B floodlight south -53 5 -73
+F wall_hazard -48 1 -59 -48 1 -59
+F wall_panel_dark -48 2 -59 -48 12 -59
+B floodlight south -48 5 -58
+F wall_hazard -46 1 -33 -46 1 -33
+F wall_panel_dark -46 2 -33 -46 12 -33
+B floodlight south -46 5 -32
+F wall_hazard -22 1 -129 -22 1 -129
+F wall_panel_dark -22 2 -129 -22 12 -129
+B floodlight south -22 5 -128
+F wall_hazard -22 1 -105 -22 1 -105
+F wall_panel_dark -22 2 -105 -22 12 -105
+B floodlight south -22 5 -104
+F wall_hazard -22 1 -81 -22 1 -81
+F wall_panel_dark -22 2 -81 -22 12 -81
+B floodlight south -22 5 -80
+F wall_hazard -22 1 -57 -22 1 -57
+F wall_panel_dark -22 2 -57 -22 12 -57
+B floodlight south -22 5 -56
+F wall_hazard -24 1 -35 -24 1 -35
+F wall_panel_dark -24 2 -35 -24 12 -35
+B floodlight south -24 5 -34
+F wall_hazard 9 1 -101 9 1 -101
+F wall_panel_dark 9 2 -101 9 12 -101
+B floodlight south 9 5 -100
+F wall_hazard -8 1 -71 -8 1 -71
+F wall_panel_dark -8 2 -71 -8 12 -71
+B floodlight south -8 5 -70
+F wall_hazard -6 1 -65 -6 1 -65
+F wall_panel_dark -6 2 -65 -6 12 -65
+B floodlight south -6 5 -64
+F wall_hazard 2 1 -33 2 1 -33
+F wall_panel_dark 2 2 -33 2 12 -33
+B floodlight south 2 5 -32
+F wall_hazard 26 1 -129 26 1 -129
+F wall_panel_dark 26 2 -129 26 12 -129
+B floodlight south 26 5 -128
+F wall_hazard 24 1 -107 24 1 -107
+F wall_panel_dark 24 2 -107 24 12 -107
+B floodlight south 24 5 -106
+F wall_hazard 26 1 -81 26 1 -81
+F wall_panel_dark 26 2 -81 26 12 -81
+B floodlight south 26 5 -80
+F wall_hazard 26 1 -57 26 1 -57
+F wall_panel_dark 26 2 -57 26 12 -57
+B floodlight south 26 5 -56
+F wall_hazard 26 1 -35 26 1 -35
+F wall_panel_dark 26 2 -35 26 12 -35
+B floodlight south 26 5 -34
+F wall_hazard 50 1 -129 50 1 -129
+F wall_panel_dark 50 2 -129 50 12 -129
+B floodlight south 50 5 -128
+F wall_hazard 45 1 -100 45 1 -100
+F wall_panel_dark 45 2 -100 45 12 -100
+B floodlight south 45 5 -99
+F wall_hazard 42 1 -73 42 1 -73
+F wall_panel_dark 42 2 -73 42 12 -73
+B floodlight south 42 5 -72
+F wall_hazard 48 1 -57 48 1 -57
+F wall_panel_dark 48 2 -57 48 12 -57
+B floodlight south 48 5 -56
+F wall_hazard 49 1 -34 49 1 -34
+F wall_panel_dark 49 2 -34 49 12 -34
+B floodlight south 49 5 -33
+F wall_hazard 74 1 -129 74 1 -129
+F wall_panel_dark 74 2 -129 74 12 -129
+B floodlight south 74 5 -128
+F wall_hazard 76 1 -107 76 1 -107
+F wall_panel_dark 76 2 -107 76 12 -107
+B floodlight south 76 5 -106
+F wall_hazard 66 1 -73 66 1 -73
+F wall_panel_dark 66 2 -73 66 12 -73
+B floodlight south 66 5 -72
+F wall_hazard 70 1 -61 70 1 -61
+F wall_panel_dark 70 2 -61 70 12 -61
+B floodlight south 70 5 -60
+F wall_hazard 73 1 -34 73 1 -34
+F wall_panel_dark 73 2 -34 73 12 -34
+B floodlight south 73 5 -33
+B car north 98 1 -80
+B jeep north 104 1 -80
+B car north 110 1 -80
+B jeep north 116 1 -80
+B truck north 122 1 -80
+B car north 128 1 -80
+B bus north 134 1 -80
+B jeep south 98 1 -64
+B truck south 104 1 -64
+B car south 110 1 -64
+B apc south 116 1 -64
+B car south 122 1 -64
+B car south 128 1 -64
+B jeep south 134 1 -64
+B ambulance north 70 1 -70
+B fire_truck north -55 1 -7
+B apc north 35 1 -71
+B apc north 45 1 -68
+B excavator north -88 1 -67
+B forklift north -78 1 -72
+B truck north 9 1 -151
+B jeep north -16 1 -15
+B car north -18 1 -7
+B bus north 63 1 -7
+B forklift north 66 1 -128
+B truck north -90 1 -128
+B waypoint_patrol north -93 1 -132
+B waypoint_patrol north -91 1 -75
+B waypoint_patrol north -90 1 -38
+B waypoint_patrol north -72 1 -131
+B waypoint_patrol north -70 1 -76
+B waypoint_patrol north -70 1 -38
+B waypoint_patrol north -48 1 -131
+B waypoint_patrol north -47 1 -75
+B waypoint_patrol north -46 1 -38
+B waypoint_patrol north -24 1 -131
+B waypoint_patrol north -22 1 -76
+B waypoint_patrol north -22 1 -38
+B waypoint_patrol north -2 1 -131
+B waypoint_patrol north -4 1 -72
+B waypoint_patrol north 0 1 -38
+B waypoint_patrol north 22 1 -129
+B waypoint_patrol north 22 1 -76
+B waypoint_patrol north 22 1 -38
+B waypoint_patrol north 46 1 -129
+B waypoint_patrol north 44 1 -74
+B waypoint_patrol north 46 1 -38
+B waypoint_patrol north 63 1 -131
+B waypoint_patrol north 64 1 -74
+B waypoint_patrol north 66 1 -38
+B waypoint_exit north -4 1 -5
+B waypoint_exit north -4 1 -150
+B waypoint_exit north 4 1 -5
+B waypoint_exit north 4 1 -150
+B waypoint_work north 52 1 -53
+B waypoint_work north 52 1 -69
+B waypoint_work north -86 1 -102
+B waypoint_work north -86 1 -88
+B waypoint_work north -46 1 -74
+B waypoint_work north -80 1 -21
+B waypoint_work north 63 1 -126
+N npc_class_d -56 1 -97
+N npc_class_d -54 1 -97
+N npc_class_d -52 1 -97
+N npc_class_d -50 1 -97
+N npc_class_d -48 1 -97
+N npc_class_d -46 1 -97
+N npc_class_d -44 1 -97
+N npc_class_d -42 1 -97
+N npc_guard -54 1 -95
+N npc_guard -52 1 -95
+N npc_guard -50 1 -95
+N npc_guard -48 1 -95
+N npc_guard -46 1 -95
+N npc_guard -8 1 -7
+N npc_guard -6 1 -7
+N npc_guard -4 1 -7
+N npc_scientist -18 1 -117
+N npc_scientist -16 1 -117
+N npc_scientist -14 1 -117
+N npc_scientist -12 1 -117
+N npc_scientist -10 1 -117
+N npc_scientist -8 1 -117
+N npc_scientist -6 1 -117
+N npc_mtf 38 1 -73
+N npc_mtf 40 1 -73
+N npc_mtf 40 1 -74
+N npc_mtf 44 1 -73
+N npc_mtf 46 1 -73
+N npc_mtf 48 1 -73
+N npc_medic 64 1 -73
+N npc_medic 68 1 -74
+N npc_engineer -88 1 -75
+N npc_engineer -86 1 -75
+N npc_engineer -84 1 -75
+N npc_mechanic 96 1 -55
+N npc_mechanic 98 1 -55

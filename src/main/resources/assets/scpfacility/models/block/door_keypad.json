@@ -1,0 +1,42 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "t0": "scpfacility:block/d_keypad",
+  "t1": "scpfacility:block/d_dark",
+  "particle": "scpfacility:block/d_keypad"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    4,
+    14
+   ],
+   "to": [
+    11,
+    12,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0"
+    },
+    "south": {
+     "texture": "#t1"
+    },
+    "east": {
+     "texture": "#t1"
+    },
+    "west": {
+     "texture": "#t1"
+    },
+    "up": {
+     "texture": "#t1"
+    },
+    "down": {
+     "texture": "#t1"
+    }
+   }
+  }
+ ]
+}

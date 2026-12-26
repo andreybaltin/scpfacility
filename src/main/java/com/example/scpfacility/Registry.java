@@ -7,6 +7,8 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemTier;
+import net.minecraft.item.SwordItem;
 import net.minecraft.item.TallBlockItem;
 import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.tileentity.TileEntityType;
@@ -60,8 +62,16 @@ public class Registry {
     public static final RegistryObject<Block> TRANSPORT_PLANE = block("transport_plane", new VehicleBlock("transport_plane", metal().noOcclusion()));
     public static final RegistryObject<Block> FIGHTER_JET = block("fighter_jet", new VehicleBlock("fighter_jet", metal().noOcclusion()));
     public static final RegistryObject<Block> HELICOPTER = block("helicopter", new VehicleBlock("helicopter", metal().noOcclusion()));
-    public static final RegistryObject<TileEntityType<VehicleTile>> VEHICLE_TILE = TILES.register("vehicle",
-            () -> TileEntityType.Builder.of(VehicleTile::new, TRANSPORT_PLANE.get(), FIGHTER_JET.get(), HELICOPTER.get()).build(null));
+    private static final String[] GROUND_VEHICLES = {"car", "jeep", "truck", "apc", "bus", "ambulance", "fire_truck", "excavator", "forklift"};
+    private static final java.util.List<RegistryObject<Block>> VEHICLES = new java.util.ArrayList<>();
+    static {
+        for (String name : GROUND_VEHICLES) VEHICLES.add(block(name, new VehicleBlock(name, metal().noOcclusion())));
+    }
+    public static final RegistryObject<TileEntityType<VehicleTile>> VEHICLE_TILE = TILES.register("vehicle", () -> {
+        java.util.List<Block> blocks = new java.util.ArrayList<>(java.util.Arrays.asList(TRANSPORT_PLANE.get(), FIGHTER_JET.get(), HELICOPTER.get()));
+        VEHICLES.forEach(v -> blocks.add(v.get()));
+        return TileEntityType.Builder.of(VehicleTile::new, blocks.toArray(new Block[0])).build(null);
+    });
     static {
         block("office_table", new DecorBlock(metal().noOcclusion(), 0, 0, 0, 16, 16, 16));
         block("office_chair", new DecorBlock(metal().noOcclusion(), 3, 0, 3, 13, 16, 13));
@@ -83,6 +93,57 @@ public class Registry {
     public static final RegistryObject<Item> LINKER = ITEMS.register("linker",
             () -> new LinkerItem(new Item.Properties().tab(TAB).stacksTo(1)));
 
+    public static final RegistryObject<SoundEvent> PISTOL_SOUND = sound("pistol");
+    public static final RegistryObject<SoundEvent> RIFLE_SOUND = sound("rifle");
+    public static final RegistryObject<SoundEvent> SHOTGUN_SOUND = sound("shotgun");
+    public static final RegistryObject<SoundEvent> SNIPER_SOUND = sound("sniper");
+    public static final RegistryObject<SoundEvent> TASER_SOUND = sound("taser");
+    public static final RegistryObject<SoundEvent> RELOAD_SOUND = sound("reload");
+    public static final RegistryObject<SoundEvent> GARAGE_SOUND = sound("garage");
+    public static final RegistryObject<SoundEvent> ANNOUNCE_ALARM = sound("announce_alarm");
+    public static final RegistryObject<SoundEvent> ANNOUNCE_LOCKDOWN = sound("announce_lockdown");
+    public static final RegistryObject<SoundEvent> ANNOUNCE_CLEAR = sound("announce_clear");
+
+    public static final RegistryObject<Item> AMMO_9MM = item("ammo_9mm");
+    public static final RegistryObject<Item> AMMO_RIFLE = item("ammo_rifle");
+    public static final RegistryObject<Item> AMMO_SHELL = item("ammo_shell");
+    static {
+        gun("pistol", GunItem.Gun.PISTOL, AMMO_9MM);
+        gun("smg", GunItem.Gun.SMG, AMMO_9MM);
+        gun("rifle", GunItem.Gun.RIFLE, AMMO_RIFLE);
+        gun("sniper", GunItem.Gun.SNIPER, AMMO_RIFLE);
+        gun("shotgun", GunItem.Gun.SHOTGUN, AMMO_SHELL);
+        gun("taser", GunItem.Gun.TASER, null);
+        ITEMS.register("medkit", () -> new MedkitItem(new Item.Properties().tab(TAB).durability(12)));
+        ITEMS.register("baton", () -> new SwordItem(ItemTier.IRON, 2, -2.0F, new Item.Properties().tab(TAB)));
+        ITEMS.register("wrench", () -> new SwordItem(ItemTier.STONE, 2, -2.6F, new Item.Properties().tab(TAB)));
+
+        Terrain.init();
+        Decor.init();
+        for (String kind : new String[]{"patrol", "exit", "cell", "work"}) {
+            block("waypoint_" + kind, new WaypointBlock(kind, metal().noOcclusion()));
+        }
+    }
+    public static final RegistryObject<Block> LOUDSPEAKER = block("loudspeaker", new LoudspeakerBlock(metal().noOcclusion()));
+    public static final RegistryObject<TileEntityType<CameraTile>> CAMERA_TILE = TILES.register("camera",
+            () -> TileEntityType.Builder.of(CameraTile::new, CAMERA.get()).build(null));
+    public static final RegistryObject<Block> GARAGE_DOOR = block("garage_door", new GarageDoorBlock(
+            AbstractBlock.Properties.of(Material.METAL).strength(8.0F, 1200.0F).noOcclusion()));
+    public static final RegistryObject<TileEntityType<GarageDoorTile>> GARAGE_DOOR_TILE = TILES.register("garage_door",
+            () -> TileEntityType.Builder.of(GarageDoorTile::new, GARAGE_DOOR.get()).build(null));
+
+    private static RegistryObject<SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> new SoundEvent(new ResourceLocation(ScpFacility.ID, name)));
+    }
+
+    private static RegistryObject<Item> item(String name) {
+        return ITEMS.register(name, () -> new Item(new Item.Properties().tab(TAB)));
+    }
+
+    private static void gun(String name, GunItem.Gun gun, RegistryObject<Item> ammo) {
+        ITEMS.register(name, () -> new GunItem(gun, ammo == null ? null : ammo::get, new Item.Properties().tab(TAB).stacksTo(1)));
+    }
+
     private static RegistryObject<Item> card(String name, int level) {
         return ITEMS.register(name, () -> new Cards(level, new Item.Properties().tab(TAB).stacksTo(1)));
     }
@@ -91,7 +152,7 @@ public class Registry {
         return AbstractBlock.Properties.of(Material.METAL).strength(3.0F, 8.0F);
     }
 
-    private static RegistryObject<Block> block(String name, Block instance) {
+    static RegistryObject<Block> block(String name, Block instance) {
         RegistryObject<Block> result = BLOCKS.register(name, () -> instance);
         ITEMS.register(name, () -> new BlockItem(result.get(), new Item.Properties().tab(TAB)));
         return result;

@@ -77,7 +77,7 @@ public class Network {
         return player.distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5) <= 64 && player.getLevel().hasChunkAt(at);
     }
 
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ScpFacility.ID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -97,21 +97,42 @@ public class Network {
     /** Server to client: a camera view started or ended. */
     public static class Viewing {
         final boolean on;
+        final String name;
 
-        Viewing(boolean on) {
+        Viewing(boolean on, String name) {
             this.on = on;
+            this.name = name;
         }
     }
 
-    public static void sendViewing(ServerPlayerEntity player, boolean on) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Viewing(on));
+    public static void sendViewing(ServerPlayerEntity player, boolean on, String name) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Viewing(on, name));
+    }
+
+    /** Client to server: previous or next camera. */
+    public static class Step {
+        final int direction;
+
+        Step(int direction) {
+            this.direction = direction;
+        }
     }
 
     private static void registerKeypad() {
-        CHANNEL.registerMessage(3, Viewing.class, (message, buf) -> buf.writeBoolean(message.on),
-                buf -> new Viewing(buf.readBoolean()), (message, context) -> {
-                    context.get().enqueueWork(() ->
-                            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientEvents.setWatching(message.on)));
+        CHANNEL.registerMessage(3, Viewing.class, (message, buf) -> {
+                    buf.writeBoolean(message.on);
+                    buf.writeUtf(message.name, 64);
+                }, buf -> new Viewing(buf.readBoolean(), buf.readUtf(64)), (message, context) -> {
+                    context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                            () -> () -> ClientEvents.setWatching(message.on, message.name)));
+                    context.get().setPacketHandled(true);
+                });
+        CHANNEL.registerMessage(4, Step.class, (message, buf) -> buf.writeByte(message.direction),
+                buf -> new Step(buf.readByte()), (message, context) -> {
+                    context.get().enqueueWork(() -> {
+                        ServerPlayerEntity sender = context.get().getSender();
+                        if (sender != null) CameraView.step(sender, message.direction < 0 ? -1 : 1);
+                    });
                     context.get().setPacketHandled(true);
                 });
         CHANNEL.registerMessage(2, Keypad.class, (message, buf) -> buf.writeBlockPos(message.door),

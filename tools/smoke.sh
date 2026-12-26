@@ -1,0 +1,39 @@
+#!/bin/bash
+# Starts a real Forge server with the built jar, builds the base and lets the staff and anomalies run.
+set -e
+root=$(pwd); mkdir -p /tmp/server/mods && cd /tmp/server
+curl -sSfLo installer.jar https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.5-36.2.39/forge-1.16.5-36.2.39-installer.jar
+java -jar installer.jar --installServer > installer.out
+cp "$root"/build/libs/*.jar mods/
+echo eula=true > eula.txt
+printf 'level-type=flat\nonline-mode=false\nspawn-protection=0\nmax-tick-time=-1\n' > server.properties
+mkfifo input
+java -Xmx3G -jar forge-1.16.5-36.2.39.jar nogui < input > server.log 2>&1 &
+server=$!
+exec 3> input
+wait_for() { for i in $(seq 1 $2); do grep -q "$1" server.log && return 0; kill -0 $server 2>/dev/null || break; sleep 1; done; echo "no '$1' in log"; tail -60 server.log; exit 1; }
+say() { echo "$1" >&3; sleep ${2:-1}; }
+wait_for 'Done (' 300
+say "forceload add -170 -190 -1 40"
+say "forceload add 0 -190 170 40" 5
+say "execute positioned 0 4 10 run facility build"
+wait_for 'Facility built' 600
+sleep 30
+say "execute if entity @e[type=scpfacility:npc_guard]"
+for a in quartz_crab lantern_wisp magnet_knot ink_slug spring_hopper moss_giant frost_shade; do say "summon scpfacility:$a -40 4 -95"; done
+sleep 60
+say "facility alarm on" 30
+say "facility lockdown on" 15
+say "facility lockdown off"
+say "facility doors open" 10
+say "facility doors close" 10
+say "summon tnt 0 6 -40" 20
+say "save-all" 10
+say "stop"
+wait $server || true
+echo '--- results ---'
+grep -E 'Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
+if grep -nE 'Exception|Caught error|crash-report|Encountered an unexpected|/ERROR\].*scpfacility|Could not|Unable to summon' server.log; then
+  echo 'server log has problems'; grep -n -A25 -m3 'Exception' server.log; exit 1
+fi
+grep -q 'Test passed' server.log

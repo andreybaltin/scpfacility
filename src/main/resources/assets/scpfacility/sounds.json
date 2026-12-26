@@ -1,14 +1,74 @@
 {
-  "siren": {
-    "subtitle": "subtitles.scpfacility.siren",
-    "sounds": [
-      "scpfacility:siren"
-    ]
-  },
-  "door": {
-    "subtitle": "subtitles.scpfacility.door",
-    "sounds": [
-      "scpfacility:door"
-    ]
-  }
+ "siren": {
+  "subtitle": "subtitles.scpfacility.siren",
+  "sounds": [
+   "scpfacility:siren"
+  ]
+ },
+ "door": {
+  "subtitle": "subtitles.scpfacility.door",
+  "sounds": [
+   "scpfacility:door"
+  ]
+ },
+ "pistol": {
+  "subtitle": "subtitles.scpfacility.pistol",
+  "sounds": [
+   "scpfacility:pistol"
+  ]
+ },
+ "rifle": {
+  "subtitle": "subtitles.scpfacility.rifle",
+  "sounds": [
+   "scpfacility:rifle"
+  ]
+ },
+ "shotgun": {
+  "subtitle": "subtitles.scpfacility.shotgun",
+  "sounds": [
+   "scpfacility:shotgun"
+  ]
+ },
+ "sniper": {
+  "subtitle": "subtitles.scpfacility.sniper",
+  "sounds": [
+   "scpfacility:sniper"
+  ]
+ },
+ "taser": {
+  "subtitle": "subtitles.scpfacility.taser",
+  "sounds": [
+   "scpfacility:taser"
+  ]
+ },
+ "reload": {
+  "subtitle": "subtitles.scpfacility.reload",
+  "sounds": [
+   "scpfacility:reload"
+  ]
+ },
+ "announce_alarm": {
+  "subtitle": "subtitles.scpfacility.announce_alarm",
+  "sounds": [
+   "scpfacility:announce_alarm"
+  ]
+ },
+ "announce_lockdown": {
+  "subtitle": "subtitles.scpfacility.announce_lockdown",
+  "sounds": [
+   "scpfacility:announce_lockdown"
+  ]
+ },
+ "announce_clear": {
+  "subtitle": "subtitles.scpfacility.announce_clear",
+  "sounds": [
+   "scpfacility:announce_clear"
+  ]
+ },
+ "garage": {
+  "subtitle": "subtitles.scpfacility.garage",
+  "sounds": [
+   "scpfacility:garage"
+  ]
+ }
 }

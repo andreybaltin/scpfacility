@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/chem_tank"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/chem_tank",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/chem_tank",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/chem_tank",
+   "y": 270
+  }
+ }
+}

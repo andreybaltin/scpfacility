@@ -28,6 +28,19 @@ public class FacilityEvents {
         if (event.phase == TickEvent.Phase.END && event.world instanceof ServerWorld) BaseBuilder.tick((ServerWorld) event.world);
     }
 
+    /** Remember what explosions destroy, so that engineers can put it back. */
+    @SubscribeEvent
+    public static void onExplosion(net.minecraftforge.event.world.ExplosionEvent.Detonate event) {
+        if (!(event.getWorld() instanceof ServerWorld)) return;
+        ServerWorld world = (ServerWorld) event.getWorld();
+        FacilityData data = FacilityData.get(world);
+        for (BlockPos pos : event.getAffectedBlocks()) {
+            net.minecraft.block.BlockState state = world.getBlockState(pos);
+            if (!state.isAir() && !state.hasTileEntity() && !(state.getBlock() instanceof net.minecraft.block.DoorBlock)
+                    && !(state.getBlock() instanceof net.minecraft.block.TNTBlock)) data.addDamage(pos, state);
+        }
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayerEntity) {

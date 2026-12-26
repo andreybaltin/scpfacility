@@ -19,9 +19,12 @@ public class ClientEvents {
     private static boolean watching;
     private static float zoom = 1;
 
-    public static void setWatching(boolean value) {
+    private static String cameraName = "";
+
+    public static void setWatching(boolean value, String name) {
+        if (watching != value) zoom = 1;
         watching = value;
-        zoom = 1;
+        cameraName = name;
         Minecraft mc = Minecraft.getInstance();
         if (value) mc.setScreen(null);
         if (mc.player != null) mc.player.abilities.setFlyingSpeed(value ? 0 : 0.05F);
@@ -46,6 +49,13 @@ public class ClientEvents {
     }
 
     @SubscribeEvent
+    public static void onKey(InputEvent.KeyInputEvent event) {
+        if (!watching || event.getAction() != 1 || Minecraft.getInstance().screen != null) return;
+        if (event.getKey() == 263) Network.CHANNEL.sendToServer(new Network.Step(-1));
+        if (event.getKey() == 262) Network.CHANNEL.sendToServer(new Network.Step(1));
+    }
+
+    @SubscribeEvent
     public static void onHand(RenderHandEvent event) {
         if (watching) event.setCanceled(true);
     }
@@ -58,7 +68,8 @@ public class ClientEvents {
         int width = event.getWindow().getGuiScaledWidth();
         int height = event.getWindow().getGuiScaledHeight();
         for (int line = 0; line < height; line += 4) AbstractGui.fill(event.getMatrixStack(), 0, line, width, line + 1, 0x18000000);
-        mc.font.drawShadow(event.getMatrixStack(), "REC  x" + zoom, 8, 8, 0xFF5548);
+        mc.font.drawShadow(event.getMatrixStack(), "REC  x" + zoom + "  " + cameraName, 8, 8, 0xFF5548);
+        mc.font.drawShadow(event.getMatrixStack(), "+", width / 2 - 3, height / 2 - 4, 0x80FFFFFF);
         mc.font.drawShadow(event.getMatrixStack(), new TranslationTextComponent("screen.scpfacility.camera_help"), 8, height - 14, 0xC0C8D0);
     }
 

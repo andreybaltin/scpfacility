@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/pallet_boxes"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/pallet_boxes",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/pallet_boxes",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/pallet_boxes",
+   "y": 270
+  }
+ }
+}

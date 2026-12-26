@@ -14,7 +14,7 @@ import java.util.Map;
 /** Server-side state of one facility (one per dimension), saved with the world. */
 public class FacilityData extends WorldSavedData {
     private static final String NAME = ScpFacility.ID + "_facility";
-    public static final int MAX_DOORS = 200;
+    public static final int MAX_DOORS = 500;
 
     /** Lower half of each linked door and its name, in linking order. */
     private final Map<BlockPos, String> doors = new LinkedHashMap<>();
@@ -23,6 +23,10 @@ public class FacilityData extends WorldSavedData {
     private final Map<BlockPos, Long> granted = new HashMap<>();
     /** Card level a door needs; doors not listed need level 1. */
     private final Map<BlockPos, Integer> levels = new HashMap<>();
+    /** Waypoints and vehicles, by kind. */
+    private final Map<String, java.util.Set<BlockPos>> points = new HashMap<>();
+    /** Blocks destroyed by explosions or monsters, waiting for an engineer. */
+    private final Map<BlockPos, net.minecraft.block.BlockState> damage = new LinkedHashMap<>();
     private String code = "0000";
     private boolean lights = true;
     private boolean alarm = false;
@@ -57,6 +61,33 @@ public class FacilityData extends WorldSavedData {
         code = value;
         setDirty();
         return true;
+    }
+
+    public java.util.Set<BlockPos> points(String kind) {
+        return points.getOrDefault(kind, java.util.Collections.emptySet());
+    }
+
+    public void addPoint(String kind, BlockPos pos) {
+        points.computeIfAbsent(kind, k -> new java.util.LinkedHashSet<>()).add(pos.immutable());
+        setDirty();
+    }
+
+    public void removePoint(String kind, BlockPos pos) {
+        java.util.Set<BlockPos> set = points.get(kind);
+        if (set != null && set.remove(pos)) setDirty();
+    }
+
+    public Map<BlockPos, net.minecraft.block.BlockState> damage() { return damage; }
+
+    public void addDamage(BlockPos pos, net.minecraft.block.BlockState state) {
+        if (damage.size() < 4000) {
+            damage.put(pos.immutable(), state);
+            setDirty();
+        }
+    }
+
+    public void repaired(BlockPos pos) {
+        if (damage.remove(pos) != null) setDirty();
     }
 
     public void addCamera(BlockPos pos, String name) {
@@ -143,6 +174,17 @@ public class FacilityData extends WorldSavedData {
             CompoundNBT camera = seen.getCompound(i);
             cameras.put(BlockPos.of(camera.getLong("pos")), camera.getString("name"));
         }
+        points.clear();
+        CompoundNBT kinds = tag.getCompound("points");
+        for (String kind : kinds.getAllKeys()) {
+            for (long value : kinds.getLongArray(kind)) addPoint(kind, BlockPos.of(value));
+        }
+        damage.clear();
+        ListNBT broken = tag.getList("damage", 10);
+        for (int i = 0; i < broken.size(); i++) {
+            CompoundNBT entry = broken.getCompound(i);
+            damage.put(BlockPos.of(entry.getLong("pos")), net.minecraft.nbt.NBTUtil.readBlockState(entry.getCompound("state")));
+        }
         if (tag.contains("code")) code = tag.getString("code");
         lights = tag.getBoolean("lights");
         alarm = tag.getBoolean("alarm");
@@ -168,6 +210,17 @@ public class FacilityData extends WorldSavedData {
             seen.add(camera);
         });
         tag.put("cameras", seen);
+        CompoundNBT kinds = new CompoundNBT();
+        points.forEach((kind, set) -> kinds.putLongArray(kind, set.stream().mapToLong(BlockPos::asLong).toArray()));
+        tag.put("points", kinds);
+        ListNBT broken = new ListNBT();
+        damage.forEach((pos, state) -> {
+            CompoundNBT entry = new CompoundNBT();
+            entry.putLong("pos", pos.asLong());
+            entry.put("state", net.minecraft.nbt.NBTUtil.writeBlockState(state));
+            broken.add(entry);
+        });
+        tag.put("damage", broken);
         tag.putString("code", code);
         tag.putBoolean("lights", lights);
         tag.putBoolean("alarm", alarm);

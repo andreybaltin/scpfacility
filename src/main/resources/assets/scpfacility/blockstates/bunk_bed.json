@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/bunk_bed"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/bunk_bed",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/bunk_bed",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/bunk_bed",
+   "y": 270
+  }
+ }
+}

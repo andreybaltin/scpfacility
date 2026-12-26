@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/barrel_yellow"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/barrel_yellow",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/barrel_yellow",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/barrel_yellow",
+   "y": 270
+  }
+ }
+}

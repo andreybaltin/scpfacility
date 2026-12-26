@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/vent_grate"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/vent_grate",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/vent_grate",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/vent_grate",
+   "y": 270
+  }
+ }
+}

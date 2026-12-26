@@ -1,0 +1,74 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "t0": "scpfacility:block/d_screen",
+  "t1": "scpfacility:block/d_dark",
+  "particle": "scpfacility:block/d_screen"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    2,
+    14
+   ],
+   "to": [
+    15,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0"
+    },
+    "south": {
+     "texture": "#t1"
+    },
+    "east": {
+     "texture": "#t1"
+    },
+    "west": {
+     "texture": "#t1"
+    },
+    "up": {
+     "texture": "#t1"
+    },
+    "down": {
+     "texture": "#t1"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0,
+    15
+   ],
+   "to": [
+    9,
+    2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t1"
+    },
+    "south": {
+     "texture": "#t1"
+    },
+    "east": {
+     "texture": "#t1"
+    },
+    "west": {
+     "texture": "#t1"
+    },
+    "up": {
+     "texture": "#t1"
+    },
+    "down": {
+     "texture": "#t1"
+    }
+   }
+  }
+ ]
+}

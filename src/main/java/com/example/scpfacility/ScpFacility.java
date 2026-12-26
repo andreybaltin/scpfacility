@@ -14,6 +14,8 @@ public class ScpFacility {
         Registry.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
         Registry.SOUNDS.register(FMLJavaModLoadingContext.get().getModEventBus());
         Uniform.register();
+        Creatures.init();
+        Creatures.ENTITIES.register(FMLJavaModLoadingContext.get().getModEventBus());
         Network.register();
         Registry.TILES.register(FMLJavaModLoadingContext.get().getModEventBus());
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> FacilityCommand.register(e.getDispatcher()));

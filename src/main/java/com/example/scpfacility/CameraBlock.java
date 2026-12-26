@@ -54,6 +54,45 @@ public class CameraBlock extends Block {
         super.onRemove(state, world, pos, next, moving);
     }
 
+    @Override
+    public boolean hasTileEntity(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public net.minecraft.tileentity.TileEntity createTileEntity(BlockState state, IBlockReader world) {
+        return new CameraTile();
+    }
+
+    @Override
+    public void onPlace(BlockState state, World world, BlockPos pos, BlockState old, boolean moving) {
+        if (!world.isClientSide) world.getBlockTicks().scheduleTick(pos, this, 20);
+    }
+
+    /** Motion detector: a hostile anomaly in sight raises the alarm. */
+    @Override
+    public void tick(BlockState state, ServerWorld world, BlockPos pos, java.util.Random random) {
+        world.getBlockTicks().scheduleTick(pos, this, 20);
+        FacilityData data = FacilityData.get(world);
+        if (data.alarm()) return;
+        net.minecraft.util.math.vector.Vector3d lens = net.minecraft.util.math.vector.Vector3d.atCenterOf(pos);
+        for (AnomalyEntity scp : world.getEntitiesOfClass(AnomalyEntity.class, new net.minecraft.util.math.AxisAlignedBB(pos).inflate(12),
+                e -> e.isAlive() && e.kind().hostile)) {
+            net.minecraft.util.math.vector.Vector3d target = scp.getEyePosition(1);
+            net.minecraft.util.math.vector.Vector3d from = lens.add(target.subtract(lens).normalize().scale(0.9));
+            if (world.clip(new net.minecraft.util.math.RayTraceContext(from, target,
+                    net.minecraft.util.math.RayTraceContext.BlockMode.VISUAL,
+                    net.minecraft.util.math.RayTraceContext.FluidMode.NONE, scp)).getType()
+                    != net.minecraft.util.math.RayTraceResult.Type.MISS) continue;
+            data.setAlarm(true);
+            String name = data.cameras().getOrDefault(pos, "");
+            net.minecraft.util.text.ITextComponent text = new net.minecraft.util.text.TranslationTextComponent(
+                    "message.scpfacility.motion", scp.getDisplayName(), name.isEmpty() ? pos.toShortString() : name);
+            world.players().forEach(p -> p.displayClientMessage(text, false));
+            return;
+        }
+    }
+
     /** A card of level 3 or higher opens the view right at the camera. */
     @Override
     public net.minecraft.util.ActionResultType use(BlockState state, World world, BlockPos pos,
