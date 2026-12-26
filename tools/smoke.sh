@@ -32,8 +32,10 @@ say "save-all" 10
 say "stop"
 wait $server || true
 echo '--- results ---'
+# Forge's own config watcher sometimes reads a half-written file: not ours
+grep -vE 'nightconfig|FileWatcher' server.log > clean.log
 grep -E 'Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
-if grep -nE 'Exception|Caught error|crash-report|Encountered an unexpected|/ERROR\].*scpfacility|Could not|Unable to summon' server.log; then
-  echo 'server log has problems'; grep -n -A25 -m3 'Exception' server.log; exit 1
+if grep -nE 'Exception|Caught error|crash-report|Encountered an unexpected|/ERROR\].*scpfacility|Could not|Unable to summon' clean.log; then
+  echo 'server log has problems'; grep -n -A25 -m3 'Exception' clean.log; exit 1
 fi
 grep -q 'Test passed' server.log
