@@ -147,7 +147,9 @@ public class BaseBuilder {
                 BlockState placed = named.defaultBlockState();
                 Direction facing = Direction.byName(p[2]);
                 if (placed.hasProperty(BlockStateProperties.FACING)) placed = placed.setValue(BlockStateProperties.FACING, facing);
-                else placed = placed.setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
+                else if (placed.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+                    placed = placed.setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
+                }
                 world.setBlock(at(p, 3), placed, 3);
                 break;
             }
