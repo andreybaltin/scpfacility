@@ -47,7 +47,7 @@ public class Renderers {
 
     public static class Staff extends BipedRenderer<NpcEntity, BipedModel<NpcEntity>> {
         public Staff(EntityRendererManager manager) {
-            super(manager, new BipedModel<>(0.0F, 0.0F, 64, 32), 0.5F);
+            super(manager, new BipedModel<>(0.0F), 0.5F);
             addLayer(new BipedArmorLayer<>(this, new BipedModel<>(0.5F), new BipedModel<>(1.0F)));
         }
 
