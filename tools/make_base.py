@@ -1,0 +1,193 @@
+# Writes data/scpfacility/base.txt: one building with rooms and corridors inside a walled site.
+# Origin = main gate, the base extends to -z (north), y=0 is the ground.
+OUT=[]; PLAN={}
+def F(b,x1,y1,z1,x2,y2,z2):
+    OUT.append(f'F {b} {x1} {y1} {z1} {x2} {y2} {z2}')
+    if y1<=1<=y2 or (y2==0 and b!='grass'):
+        for x in range(x1,x2+1):
+            for z in range(z1,z2+1): PLAN[(x,z)]=b if y2>0 else 'floor:'+b
+def B(n,f,x,y,z):
+    OUT.append(f'B {n} {f} {x} {y} {z}')
+    if y==1: PLAN[(x,z)]='item'
+def add(line): OUT.append(line)
+
+WX1,WX2=-80,80                       # building
+NZ,ROOMS,DEPTH,CORR=-139,5,16,5
+STEP=DEPTH+CORR+2
+SZ=NZ+ROOMS*STEP                     # south wall
+H=6                                  # wall height, roof at H+1
+XW=[-80,-61,-42,-23,-4]; XE=[4,23,42,61,80]
+
+add('A -122 -186 122 4')
+F('grass',-120,0,-184,120,0,2)
+# ---- floor, outer shell, roof
+F('floor',WX1,0,NZ,WX2,0,SZ)
+for x1,z1,x2,z2 in [(WX1,NZ,WX2,NZ),(WX1,SZ,WX2,SZ),(WX1,NZ,WX1,SZ),(WX2,NZ,WX2,SZ)]: F('wall_concrete',x1,1,z1,x2,H,z2)
+F('roof',WX1,H+1,NZ,WX2,H+1,SZ)
+
+def window_row(z,x1,x2):
+    for x in range(x1+3,x2-3,6): F('window_glass',x,3,z,x+1,3,z)
+def lights(x1,z1,x2,z2):
+    for x in range(x1+2,x2,6):
+        for z in range(z1+2,z2,6): F('lamp',x,H+1,z,x,H+1,z)
+def furnish(kind,x1,z1,x2,z2):
+    def row(names,z,facing='south',y=1,gap=3):
+        for i,x in enumerate(range(x1+1,x2,gap)): B(names[i%len(names)],facing,x,y,z)
+    if kind=='lab':
+        row(['lab_bench','centrifuge','lab_bench','chem_tank'],z1); row(['lab_bench'],z1+6,gap=4); row(['office_chair'],z1+7,'north',gap=4); row(['shelf'],z1+11,gap=5)
+    elif kind=='store':
+        for z in (z1,z1+5,z1+10): row(['shelf','shelf','crate'],z); row(['pallet_boxes','barrel_yellow'],z+2,gap=4)
+    elif kind=='control':
+        row(['monitor_wall'],z1,y=2,gap=2); row(['control_desk'],z1+4,gap=2); row(['office_chair'],z1+5,'north',gap=2); row(['server_rack'],z1+11,gap=2)
+        for dx in (-3,0,3): add(f'K {(x1+x2)//2+dx} 1 {z1+2} south')
+    elif kind=='barracks':
+        for z in (z1,z1+4,z1+8): row(['bunk_bed','locker'],z,gap=2)
+        row(['ammo_crate'],z1+12,gap=3)
+    elif kind=='med':
+        row(['medical_bed'],z1+1,gap=3); row(['medical_bed'],z1+7,gap=3); row(['filing_cabinet','sink'],z1+12,gap=4)
+    elif kind=='living':
+        for z in (z1,z1+5): row(['bunk_bed','locker','sofa'],z,gap=3)
+        row(['office_table'],z1+10,gap=4); row(['office_chair'],z1+11,'north',gap=4)
+    elif kind=='canteen':
+        for z in (z1+2,z1+6,z1+10): row(['office_table'],z,gap=3); row(['office_chair'],z+1,'north',gap=3)
+    elif kind=='office':
+        for z in (z1+1,z1+6,z1+11): row(['office_table'],z,gap=4); row(['computer'],z,y=2,gap=4); row(['office_chair'],z+1,'north',gap=4)
+        row(['filing_cabinet'],z1,gap=2)
+    elif kind=='server':
+        for z in (z1+1,z1+5,z1+9): row(['server_rack'],z,gap=2)
+    elif kind=='armory':
+        for z in (z1,z1+6): row(['locker','ammo_crate','shelf'],z,gap=2)
+    elif kind=='reactor':
+        mx,mz=(x1+x2)//2,(z1+z2)//2
+        F('floor_hazard',mx-4,0,mz-4,mx+4,0,mz+4); F('wall_hazard',mx-3,1,mz-3,mx+3,1,mz+3); F('glow',mx-1,2,mz-1,mx+1,5,mz+1)
+        for dx in (-3,3):
+            for dz in (-3,3): F('wall_panel_dark',mx+dx,2,mz+dz,mx+dx,H,mz+dz)
+        row(['control_desk'],z1,gap=5); add(f'N npc_engineer {x1+2} 1 {mz}')
+    elif kind=='power':
+        for z in (z1+2,z1+8): row(['generator'],z,gap=4)
+        row(['barrel_red'],z1+13,gap=4)
+    elif kind=='chem':
+        for z in (z1,z1+6): row(['chem_tank','barrel_yellow','barrel_red'],z,gap=3)
+    elif kind=='workshop':
+        row(['lab_bench','shelf','crate'],z1,gap=2); row(['crate','barrel_yellow','generator'],z1+6,gap=4); add(f'N npc_mechanic {x1+4} 1 {z1+10}')
+
+def door(x,z,level,name,wide):
+    if wide:
+        F('air',x-1,1,z,x+1,3,z); add(f'D south {level} {x} 1 {z} {name}')
+    else:
+        F('air',x,1,z,x,2,z); add(f'H south {level} {x} 1 {z} {name}')
+
+# rooms per row: (name, level, furniture, material). 'cells' = containment wing
+PLAN_ROWS=[
+ ['cells',('Лаборатория 1',3,'lab','wall_white'),('Лаборатория 2',3,'lab','wall_white'),('Архив',3,'office','wall_panel'),('Секретный блок',5,'lab','wall_red')],
+ [('Центр управления',4,'control','wall_panel_dark'),('Серверная',4,'server','wall_panel_dark'),('Администрация',4,'office','wall_panel'),('Офисы',2,'office','wall_panel'),
+  ('Реактор',4,'reactor','wall_hazard'),('Генераторы',3,'power','wall_hazard'),('Мастерская',2,'workshop','wall_panel'),('Склад материалов',2,'store','wall_panel')],
+ [('Казармы МОГ',4,'barracks','wall_panel_dark'),('Оружейная',4,'armory','wall_panel_dark'),('Охрана',2,'barracks','wall_panel'),('Комната отдыха',1,'living','wall_panel'),
+  ('Медблок',2,'med','wall_white'),('Изолятор',2,'med','wall_white'),('Химзона',3,'chem','wall_hazard'),('Лаборатория 3',3,'lab','wall_white')],
+ [('Жилой блок 1',1,'living','wall_panel'),('Жилой блок 2',1,'living','wall_panel'),('Столовая',1,'canteen','wall_panel'),('Учебный класс',1,'canteen','wall_panel'),
+  ('Склад A',2,'store','wall_panel'),('Склад B',2,'store','wall_panel'),('Тех. площадка',2,'power','wall_panel'),('Укрытие',1,'living','wall_concrete')],
+ [('Приёмная',1,'office','wall_panel'),('Пост охраны',2,'armory','wall_panel'),('Документы',2,'office','wall_panel'),('Раздевалка',1,'armory','wall_panel'),
+  ('Служебный блок',1,'store','wall_panel'),('Уборка',1,'store','wall_panel'),('Гараж',2,'garage','wall_concrete'),None],
+]
+cells=0
+for r,row in enumerate(PLAN_ROWS):
+    z1=NZ+1+r*STEP; z2=z1+DEPTH-1; wall=z2+1; c1=wall+1; c2=c1+CORR-1
+    F('floor_steel',WX1+1,0,c1,WX2-1,0,c2); F('floor_hazard',-3,0,wall,3,0,wall)
+    slots=[(XW[i],XW[i+1]) for i in range(4)]+[(XE[i],XE[i+1]) for i in range(4)]
+    if r==0: row=['cells',None,None,None]+row[1:]
+    if r==4: slots[6]=(42,80)
+    for i,(a,b) in enumerate(slots):
+        spec=row[i] if i<len(row) else None
+        if spec is None: continue
+        if spec=='cells':
+            for n in range(12):
+                left=-80+n*19//3 if False else -80+round(n*76/12); right=-80+round((n+1)*76/12)
+                cells+=1; mid=(left+right)//2
+                F('wall_hazard',left,1,z1,left,H,wall); F('wall_hazard',right,1,z1,right,H,wall); F('wall_hazard',left+1,1,wall,right-1,H,wall)
+                F('floor_steel',left+1,0,z1,right-1,0,z2)
+                door(mid,wall,3,f'Камера {cells}',False); F('cell_glass',mid+1,2,wall,mid+1,2,wall)
+                B('bunk_bed','south',left+1,1,z1); B('cell_toilet','south',right-1,1,z1)
+                add(f'B waypoint_cell north {mid} 1 {wall-3}'); F('lamp',mid,H+1,z1+6,mid,H+1,z1+6)
+                add(f'T {mid-1} 2 {c1} Камера {cells}|Допуск 3')
+                add(f'C {mid} {H} {z1+1} south Камера {cells}')
+            continue
+        name,level,kind,mat=spec; mid=(a+b)//2
+        for wx in (a,b): F(mat,wx,1,z1,wx,H,wall)
+        F(mat,a,1,wall,b,H,wall)
+        if r and i<len(slots): window_row(wall,a,mid-1); window_row(wall,mid+2,b)
+        if kind=='garage':
+            F('floor_steel',a+1,0,z1,b-1,0,z2); lights(a+1,z1,b-1,z2)
+            F('air',mid-5,1,wall,mid+4,5,wall); add(f'G south {level} {mid} 1 {wall} Гараж (внутренние)')
+            F('air',mid-5,1,SZ,mid+4,5,SZ); add(f'G south {level} {mid} 1 {SZ} Гараж (выезд)')
+            F('floor_steel',mid-5,0,c1,mid+4,0,c2)
+            for k,n in enumerate(('forklift','jeep','truck')): B(n,'north',a+6+k*12,1,z1+6)
+            add(f'N npc_mechanic {a+3} 1 {z1+12}')
+        else:
+            wide=kind in ('control','reactor','barracks','store','canteen')
+            door(mid,wall,level,name,wide); lights(a+1,z1,b-1,z2); furnish(kind,a+1,z1,b-1,z2)
+            add(f'C {a+2} {H} {z2} north {name}')
+        add(f'T {mid+2} 2 {c1} {name}|Допуск {level}')
+        add(f'S {a+2} 4 {z1} south')
+    # corridor equipment
+    for x in range(WX1+8,WX2-6,16):
+        if r==4 and x>40: continue
+        add(f'S {x} 4 {c1} south'); B('loudspeaker','south',x+3,4,c1); B('extinguisher','south',x+6,1,c1)
+    for x in range(WX1+5,WX2-3,10): F('lamp',x,H+1,(c1+c2)//2,x,H+1,(c1+c2)//2)
+    for x,f,n in [(WX1+1,'east','запад'),(WX2-1,'west','восток')]: add(f'C {x} {H} {(c1+c2)//2} {f} Коридор {r+1} {n}')
+    add(f'B waypoint_patrol north -40 1 {(c1+c2)//2}'); add(f'B waypoint_patrol north 40 1 {(c1+c2)//2}'); add(f'B waypoint_patrol north 0 1 {(c1+c2)//2}')
+# central corridor: open all the way from the entrance to the north
+F('floor_steel',-3,0,NZ+1,3,0,SZ-1)
+for r in range(ROOMS):
+    z1=NZ+1+r*STEP; wall=z1+DEPTH
+    F('air',-3,1,wall,3,H,wall); F('floor_steel',-3,0,wall,3,0,wall)
+    if r: F('air',-3,1,z1-1,3,H,z1-1)
+    add(f'C 0 {H} {z1+8} south Главный коридор {r+1}')
+    for z in range(z1+2,z1+DEPTH,7): F('lamp',0,H+1,z,0,H+1,z)
+door(0,SZ,2,'Главный вход',True)
+add(f'T 2 2 {SZ+1} ФОНД|Главный вход')
+for x in (-5,5): add(f'S {x} 4 {SZ+1} south'); B('floodlight','south',x*2,5,SZ+1)
+# ---- work and exit points
+for x,z in [(52,NZ+1+STEP+13),(14,NZ+1+STEP+13),(-70,NZ+1+2*STEP+13),(70,NZ+1+3*STEP+13)]: add(f'B waypoint_work north {x} 1 {z}')
+for x in (-4,4): add(f'B waypoint_exit north {x} 1 {SZ+6}'); add(f'B waypoint_exit north {x} 1 -5')
+# ---- site: roads, perimeter, towers, gates
+F('road',-5,0,SZ+1,4,0,2); F('line',0,0,SZ+2,0,0,0)
+F('road',-100,0,SZ+3,100,0,SZ+10); F('road',-100,0,-150,100,0,NZ-3); F('road',-100,0,-150,-92,0,SZ+10); F('road',92,0,-150,100,0,SZ+10)
+x1,x2,z1,z2=-118,118,-182,0
+for a,b,c,d in [(x1,z1,x2,z1),(x1,z2,x2,z2),(x1,z1,x1,z2),(x2,z1,x2,z2)]: F('wall_concrete',min(a,c),1,min(b,d),max(a,c),7,max(b,d))
+F('air',-5,1,0,4,5,0); add('G south 2 0 1 0 Ворота периметра')
+for x in (x1,-60,-14,14,60,x2):
+    for z in (z1,z2):
+        F('wall_panel_dark',x-1,1,z-1,x+1,10,z+1); add(f'S {x} 11 {z} up')
+for x in (x1,x2):
+    for z in (-135,-90,-45):
+        F('wall_panel_dark',x-1,1,z-1,x+1,10,z+1); add(f'S {x} 11 {z} up')
+for x,z,n in [(-8,-3,'Ворота'),(-95,-165,'Аэродром'),(100,-20,'Парковка')]:
+    F('wall_concrete',x,1,z-1,x,6,z-1); add(f'C {x} 5 {z} south {n}')
+# airfield
+F('black',-90,0,-176,90,0,-158)
+for x in range(-84,84,10): F('white',x,0,-167,x+4,0,-167)
+B('transport_plane','east',55,1,-167)
+for x in (-70,-55,-40): B('fighter_jet','north',x,1,-165)
+for x in (-105,105):
+    F('road',x-7,0,-177,x+7,0,-163); F('white',x-2,0,-173,x-2,0,-167); F('white',x+2,0,-173,x+2,0,-167); F('white',x-1,0,-170,x+1,0,-170); B('helicopter','north',x,1,-170)
+# parking
+F('road',-90,0,SZ+11,-20,0,-3); F('road',20,0,SZ+11,90,0,-3)
+for i,n in enumerate(['car','jeep','car','bus','truck','car','jeep']): B(n,'north',-84+i*10,1,-13)
+for i,n in enumerate(['ambulance','fire_truck','apc','apc','excavator','truck','forklift']): B(n,'north',26+i*10,1,-13)
+# ---- staff
+mid=lambda r: NZ+1+r*STEP+DEPTH+3
+for i in range(8): add(f'N npc_class_d {-72+i*3} 1 {mid(0)}')
+for i in range(5): add(f'N npc_guard {-44+i*3} 1 {mid(0)}')
+for i in range(3): add(f'N npc_guard {-6+i*6} 1 -6')
+for i in range(7): add(f'N npc_scientist {8+i*8} 1 {mid(1)}')
+for i in range(6): add(f'N npc_mtf {-70+i*3} 1 {mid(2)}')
+for i in range(2): add(f'N npc_medic {8+i*4} 1 {mid(2)}')
+for i in range(2): add(f'N npc_engineer {44+i*4} 1 {mid(1)}')
+open('src/main/resources/data/scpfacility/base.txt','w').write('\n'.join(OUT)+'\n')
+
+from PIL import Image,ImageDraw
+col={'wall_concrete':(70,72,80),'wall_panel':(40,40,48),'wall_panel_dark':(30,30,36),'wall_white':(120,140,170),'wall_red':(200,50,50),'wall_hazard':(230,180,30),'window_glass':(90,170,230),'cell_glass':(90,230,230),
+ 'air':(250,250,250),'item':(150,100,60),'glow':(255,190,60),'floor:floor':(215,215,215),'floor:floor_steel':(160,165,175),'floor:road':(90,92,96),'floor:black':(25,25,28),'floor:white':(250,250,250),'floor:line':(230,190,40),'floor:floor_hazard':(230,180,30)}
+im=Image.new('RGB',(245*5,192*5),(60,100,60)); d=ImageDraw.Draw(im)
+for (x,z),b in PLAN.items(): d.rectangle(((x+122)*5,(z+187)*5,(x+122)*5+4,(z+187)*5+4),fill=col.get(b,(250,250,250)))
+im.save('/tmp/plan.png'); print(len(OUT),'lines;',cells,'cells')

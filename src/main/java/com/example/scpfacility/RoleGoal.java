@@ -47,6 +47,14 @@ public class RoleGoal extends Goal {
         if (time % 10 == 0) doors(world, data);
         if (npc.role() == NpcEntity.Role.GUARD || npc.role() == NpcEntity.Role.MTF) combat(world);
         if (time % 20 != 0) return;
+        if (npc.role() != NpcEntity.Role.CLASS_D && inCell(npc)) {
+            // never stay in a containment cell
+            BlockPos out = nearest(data, "patrol");
+            if (out != null) {
+                go(out, 1.0);
+                return;
+            }
+        }
         switch (npc.role()) {
             case CLASS_D: prisoner(); break;
             case GUARD: guard(world, data); break;
@@ -66,7 +74,7 @@ public class RoleGoal extends Goal {
     }
 
     private void go(BlockPos pos, double speed) {
-        if (close(pos, 30)) {
+        if (close(pos, 60)) {
             npc.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, speed);
             return;
         }
@@ -99,22 +107,39 @@ public class RoleGoal extends Goal {
         return data.points(kind).stream().min(Comparator.comparingDouble(p -> p.distSqr(npc.blockPosition()))).orElse(null);
     }
 
+    private boolean inCell(LivingEntity entity) {
+        return CellZones.get((ServerWorld) npc.level).contains(entity.blockPosition());
+    }
+
+    private boolean guardNear(ServerWorld world) {
+        return !world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(8),
+                e -> e.role() == NpcEntity.Role.GUARD).isEmpty();
+    }
+
     /** Staff open doors in front of them and shut them behind; nothing opens during a lockdown. */
     private void doors(ServerWorld world, FacilityData data) {
         opened.entrySet().removeIf(entry -> {
-            if (entry.getValue() > world.getGameTime() || close(entry.getKey(), 7)) return false;
-            if (world.hasChunkAt(entry.getKey())) DoorOps.setOpen(world, entry.getKey(), false);
+            BlockPos door = entry.getKey();
+            if (entry.getValue() > world.getGameTime()) return false;
+            // cell doors shut as soon as the doorway is free, other doors once the opener has left
+            if (CellZones.isCellDoor(world, door)
+                    ? !world.getEntitiesOfClass(LivingEntity.class, new net.minecraft.util.math.AxisAlignedBB(door)).isEmpty()
+                    : close(door, 7)) return false;
+            if (world.hasChunkAt(door)) DoorOps.setOpen(world, door, false);
             return true;
         });
         if (data.lockdown() || npc.getNavigation().isDone() && !npc.horizontalCollision) return;
-        // a Class-D does not open doors without an escort
-        if (npc.role() == NpcEntity.Role.CLASS_D && world.getEntitiesOfClass(NpcEntity.class,
-                npc.getBoundingBox().inflate(8), e -> e.role() == NpcEntity.Role.GUARD).isEmpty()) return;
+        boolean prisoner = npc.role() == NpcEntity.Role.CLASS_D;
+        boolean inside = inCell(npc);
+        // a Class-D does not open doors without an escort, and never to leave the cell
+        if (prisoner && (inside || !guardNear(world))) return;
         for (BlockPos door : data.doors().keySet()) {
             if (!close(door, 4) || !world.hasChunkAt(door) || DoorOps.base(world, door) == null) continue;
+            if (CellZones.isCellDoor(world, door) && !prisoner && !inside
+                    && (escorted == null || escorted.cell() == null || escorted.cell().distSqr(door) > 18)) continue;
             if (!DoorOps.isOpen(world.getBlockState(door))) {
                 DoorOps.setOpen(world, door, true);
-                opened.put(door, world.getGameTime() + 100);
+                opened.put(door, world.getGameTime() + 60);
             }
         }
     }
@@ -158,12 +183,12 @@ public class RoleGoal extends Goal {
             else patrol(data, "patrol");
             return;
         }
-        if (escorted == null || !escorted.isAlive() || escorted.cell() != null && escorted.blockPosition().closerThan(escorted.cell(), 3)) {
+        if (escorted == null || !escorted.isAlive() || inCell(escorted)) {
             escorted = null;
             for (NpcEntity other : world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(48),
                     e -> e.role() == NpcEntity.Role.CLASS_D && e.isAlive())) {
                 if (other.cell() == null) other.setCell(freeCell(world, data));
-                if (other.cell() != null && !other.blockPosition().closerThan(other.cell(), 3)) {
+                if (other.cell() != null && !inCell(other)) {
                     escorted = other;
                     break;
                 }
@@ -214,7 +239,7 @@ public class RoleGoal extends Goal {
     private void medic(ServerWorld world, FacilityData data) {
         // whoever has three hearts or less; once treating, finish the job
         LivingEntity patient = world.getEntitiesOfClass(LivingEntity.class, npc.getBoundingBox().inflate(48),
-                e -> e != npc && e.isAlive() && (e instanceof NpcEntity || e instanceof PlayerEntity && !((PlayerEntity) e).isCreative())
+                e -> e != npc && e.isAlive() && !inCell(e) && (e instanceof NpcEntity || e instanceof PlayerEntity && !((PlayerEntity) e).isCreative())
                         && (e.getHealth() <= 6 || e.getId() == treating && e.getHealth() < e.getMaxHealth()))
                 .stream().min(Comparator.comparingDouble(npc::distanceToSqr)).orElse(null);
         if (patient == null) {

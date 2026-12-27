@@ -51,6 +51,16 @@ public class FacilityCommand {
         FacilityData d = FacilityData.get(source.getLevel());
         source.sendSuccess(new StringTextComponent("lights=" + d.lights() + " alarm=" + d.alarm()
                 + " lockdown=" + d.lockdown() + " doors=" + d.doorCount()), false);
+        java.util.Set<net.minecraft.util.math.BlockPos> cells = CellZones.get(source.getLevel());
+        int intruders = 0;
+        int prisoners = 0;
+        for (NpcEntity npc : source.getLevel().getEntitiesOfClass(NpcEntity.class,
+                new net.minecraft.util.math.AxisAlignedBB(new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250))) {
+            if (!cells.contains(npc.blockPosition())) continue;
+            if (npc.role() == NpcEntity.Role.CLASS_D) prisoners++;
+            else intruders++;
+        }
+        source.sendSuccess(new StringTextComponent("intruders=" + intruders + " prisoners_in_cells=" + prisoners), false);
         return 1;
     }
 }

@@ -53,6 +53,11 @@ public class NpcEntity extends CreatureEntity {
         }
     }
 
+    @Override
+    protected net.minecraft.pathfinding.PathNavigator createNavigation(World world) {
+        return new StaffNavigator(this, world);
+    }
+
     public Role role() {
         return Role.valueOf(getType().getRegistryName().getPath().substring(4).toUpperCase(java.util.Locale.ROOT));
     }
@@ -61,7 +66,7 @@ public class NpcEntity extends CreatureEntity {
         return CreatureEntity.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, role.health)
                 .add(Attributes.MOVEMENT_SPEED, 0.27)
-                .add(Attributes.FOLLOW_RANGE, 48);
+                .add(Attributes.FOLLOW_RANGE, 96);
     }
 
     @Nullable
