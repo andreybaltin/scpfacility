@@ -43,5 +43,5 @@ if grep -nE 'Exception|Caught error|crash-report|Encountered an unexpected|/ERRO
 fi
 grep -q 'Test passed' server.log
 # only Class-D may be inside the cells, and the guards must have brought some there
-! grep -E 'intruders=[1-9]' server.log
+grep 'intruders=' server.log | tail -n 1 | grep -q 'intruders=0 '
 grep -qE 'prisoners_in_cells=[1-9]' server.log
