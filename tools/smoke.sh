@@ -20,7 +20,7 @@ say "execute positioned 0 4 10 run facility build"
 wait_for 'Facility built' 600
 sleep 30
 say "execute if entity @e[type=scpfacility:npc_guard]"
-sleep 60
+sleep 120
 say "execute positioned 0 4 -60 run facility status" 30
 say "execute positioned 0 4 -60 run facility status" 3
 for a in quartz_crab lantern_wisp magnet_knot ink_slug spring_hopper moss_giant frost_shade; do say "summon scpfacility:$a -40 4 -95"; done
@@ -31,13 +31,14 @@ say "facility lockdown off"
 say "facility doors open" 10
 say "facility doors close" 10
 say "summon tnt 0 6 -40" 20
+say "execute positioned 0 4 -60 run facility status" 3
 say "save-all" 10
 say "stop"
 wait $server || true
 echo '--- results ---'
 # Forge's own config watcher sometimes reads a half-written file: not ours
 grep -vE 'nightconfig|FileWatcher' server.log > clean.log
-grep -E 'intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
+grep -E 'staff |intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
 if grep -nE 'Exception|Caught error|crash-report|Encountered an unexpected|/ERROR\].*scpfacility|Could not|Unable to summon' clean.log; then
   echo 'server log has problems'; grep -n -A25 -m3 'Exception' clean.log; exit 1
 fi

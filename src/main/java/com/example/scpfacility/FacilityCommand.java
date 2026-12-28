@@ -60,6 +60,15 @@ public class FacilityCommand {
             if (npc.role() == NpcEntity.Role.CLASS_D) prisoners++;
             else intruders++;
         }
+        // the server console also gets where everybody is, for finding stuck staff
+        if (source.getEntity() == null) {
+            for (NpcEntity npc : source.getLevel().getEntitiesOfClass(NpcEntity.class,
+                    new net.minecraft.util.math.AxisAlignedBB(new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250))) {
+                org.apache.logging.log4j.LogManager.getLogger(ScpFacility.ID).info("staff {} at {} station {} working {} moving {}",
+                        npc.role(), npc.blockPosition().toShortString(), npc.station == null ? "-" : npc.station.toShortString(),
+                        npc.working, !npc.getNavigation().isDone());
+            }
+        }
         source.sendSuccess(new StringTextComponent("intruders=" + intruders + " prisoners_in_cells=" + prisoners + " working=" + source.getLevel()
                 .getEntitiesOfClass(NpcEntity.class, new net.minecraft.util.math.AxisAlignedBB(
                         new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250), NpcEntity::isWorking).size()

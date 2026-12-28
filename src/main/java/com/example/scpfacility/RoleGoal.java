@@ -76,7 +76,7 @@ public class RoleGoal extends Goal {
     }
 
     private void go(BlockPos pos, double speed) {
-        if (close(pos, 60)) {
+        if (close(pos, 90)) {
             npc.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, speed);
             return;
         }
