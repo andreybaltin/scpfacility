@@ -87,7 +87,7 @@ public class CameraBlock extends Block {
             data.setAlarm(true);
             String name = data.cameras().getOrDefault(pos, "");
             net.minecraft.util.text.ITextComponent text = new net.minecraft.util.text.TranslationTextComponent(
-                    "message.scpfacility.motion", scp.getDisplayName(), name.isEmpty() ? pos.toShortString() : name);
+                    "message.scpfacility.motion", scp.getDisplayName(), name.isEmpty() ? pos.getX() + " " + pos.getY() + " " + pos.getZ() : name);
             world.players().forEach(p -> p.displayClientMessage(text, false));
             return;
         }

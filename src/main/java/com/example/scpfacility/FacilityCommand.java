@@ -65,7 +65,7 @@ public class FacilityCommand {
             for (NpcEntity npc : source.getLevel().getEntitiesOfClass(NpcEntity.class,
                     new net.minecraft.util.math.AxisAlignedBB(new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250))) {
                 org.apache.logging.log4j.LogManager.getLogger(ScpFacility.ID).info("staff {} at {} station {} working {} moving {}",
-                        npc.role(), npc.blockPosition().toShortString(), npc.station == null ? "-" : npc.station.toShortString(),
+                        npc.role(), at(npc.blockPosition()), npc.station == null ? "-" : at(npc.station),
                         npc.working, !npc.getNavigation().isDone());
             }
         }
@@ -75,5 +75,9 @@ public class FacilityCommand {
                 + " contained=" + source.getLevel().getEntitiesOfClass(AnomalyEntity.class, new net.minecraft.util.math.AxisAlignedBB(
                         new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250), e -> e.home() != null).size()), false);
         return 1;
+    }
+
+    private static String at(net.minecraft.util.math.BlockPos pos) {
+        return pos.getX() + " " + pos.getY() + " " + pos.getZ();
     }
 }

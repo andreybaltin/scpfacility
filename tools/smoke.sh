@@ -12,7 +12,7 @@ java -Xmx3G -jar forge-1.16.5-36.2.39.jar nogui < input > server.log 2>&1 &
 server=$!
 exec 3> input
 wait_for() { for i in $(seq 1 $2); do grep -q "$1" server.log && return 0; kill -0 $server 2>/dev/null || break; sleep 1; done; echo "no '$1' in log"; tail -60 server.log; exit 1; }
-say() { echo "$1" >&3; sleep ${2:-1}; }
+say() { kill -0 $server 2>/dev/null || { echo "server died"; grep -n -A30 -m3 "Exception\|Error" server.log; exit 1; }; echo "$1" >&3; sleep ${2:-1}; }
 wait_for 'Done (' 300
 say "forceload add -170 -220 -1 40"
 say "forceload add 0 -220 170 40" 5
