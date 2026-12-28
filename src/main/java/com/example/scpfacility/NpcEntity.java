@@ -43,6 +43,27 @@ public class NpcEntity extends CreatureEntity {
     @Nullable
     private BlockPos cell;
 
+    /** Place of work the role logic has chosen. */
+    BlockPos station;
+    /** True while busy at it. */
+    boolean working;
+
+    /** A name tag that says what the person is doing; null removes it. */
+    void task(@Nullable String task) {
+        if (task == null) {
+            if (hasCustomName()) setCustomName(null);
+            setCustomNameVisible(false);
+            return;
+        }
+        setCustomName(new net.minecraft.util.text.TranslationTextComponent("task.scpfacility." + task,
+                getType().getDescription()));
+        setCustomNameVisible(true);
+    }
+
+    public boolean isWorking() {
+        return working;
+    }
+
     public NpcEntity(EntityType<? extends NpcEntity> type, World world) {
         super(type, world);
         setPersistenceRequired();

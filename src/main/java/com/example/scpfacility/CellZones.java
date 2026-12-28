@@ -29,7 +29,9 @@ public class CellZones {
         if (cache.blocks == null || world.getGameTime() - cache.time >= 100) {
             cache.time = world.getGameTime();
             cache.blocks = new HashSet<>();
-            for (BlockPos point : FacilityData.get(world).points("cell")) {
+            java.util.List<BlockPos> points = new java.util.ArrayList<>(FacilityData.get(world).points("cell"));
+            points.addAll(FacilityData.get(world).points("scp"));
+            for (BlockPos point : points) {
                 for (BlockPos floor : room(world, point)) {
                     cache.blocks.add(floor);
                     cache.blocks.add(floor.above());
@@ -65,6 +67,11 @@ public class CellZones {
 
     /** A door that leads into a cell. */
     public static boolean isCellDoor(ServerWorld world, BlockPos door) {
-        return FacilityData.get(world).points("cell").stream().anyMatch(p -> p.distSqr(door) <= 18);
+        return isAnomalyDoor(world, door) || FacilityData.get(world).points("cell").stream().anyMatch(p -> p.distSqr(door) <= 18);
+    }
+
+    /** A door of an anomaly chamber: the staff never open those. */
+    public static boolean isAnomalyDoor(ServerWorld world, BlockPos door) {
+        return FacilityData.get(world).points("scp").stream().anyMatch(p -> p.distSqr(door) <= 70);
     }
 }

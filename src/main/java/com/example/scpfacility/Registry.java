@@ -43,6 +43,13 @@ public class Registry {
     public static final RegistryObject<Item> HERMETIC_DOOR_ITEM = ITEMS.register("hermetic_door",
             () -> new TallBlockItem(HERMETIC_DOOR.get(), new Item.Properties().tab(TAB)));
 
+    static {
+        block("reactor_core", new Block(metal().lightLevel(s -> 15)));
+        block("reactor_casing", new Block(metal()));
+        // too hard for anomalies to break
+        block("containment_wall", new Block(AbstractBlock.Properties.of(Material.STONE).strength(50.0F, 1200.0F)));
+    }
+
     public static final RegistryObject<Block> CAMERA = block("camera", new CameraBlock(metal().noOcclusion()));
     public static final RegistryObject<Block> BLAST_DOOR = block("blast_door", new BlastDoorBlock(
             AbstractBlock.Properties.of(Material.METAL).strength(8.0F, 1200.0F).noOcclusion()));

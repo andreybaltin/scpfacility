@@ -23,7 +23,10 @@ import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.block.BlockState;
 
-/** An anomaly of our own design. All kinds share this class and differ by Kind. */
+/**
+ * An anomaly. All kinds share this class and differ by Kind. The SCP-numbered ones are based on articles of the
+ * SCP Foundation wiki (CC BY-SA 3.0, see CREDITS.md). A contained anomaly stays calm until it leaves its chamber.
+ */
 public class AnomalyEntity extends CreatureEntity {
     public enum Kind {
         QUARTZ_CRAB(true, 40, 0.20, 5, 12, 1.2F, 0.8F),
@@ -34,7 +37,14 @@ public class AnomalyEntity extends CreatureEntity {
         MOSS_GIANT(true, 120, 0.22, 10, 6, 1.6F, 3.0F),
         FROST_SHADE(false, 30, 0.24, 4, 0, 0.7F, 1.9F),
         WARM_STONE(false, 14, 0.14, 0, 8, 0.6F, 0.6F),
-        GLASS_DEER(false, 18, 0.32, 0, 0, 0.8F, 1.8F);
+        GLASS_DEER(false, 18, 0.32, 0, 0, 0.8F, 1.8F),
+        SCP_173(true, 80, 0.5, 16, 18, 0.7F, 2.1F),
+        SCP_049(true, 60, 0.23, 6, 4, 0.6F, 2.2F),
+        SCP_096(false, 160, 0.26, 14, 6, 0.7F, 2.4F),
+        SCP_106(true, 120, 0.17, 6, 8, 0.7F, 2.0F),
+        SCP_682(true, 400, 0.24, 14, 14, 1.9F, 1.6F),
+        SCP_939(true, 60, 0.34, 8, 4, 1.2F, 1.2F),
+        SCP_999(false, 100, 0.25, 0, 4, 0.9F, 0.8F);
 
         public final boolean hostile;
         public final double health, speed, damage, armor;
@@ -53,6 +63,46 @@ public class AnomalyEntity extends CreatureEntity {
         public String id() {
             return name().toLowerCase(java.util.Locale.ROOT);
         }
+    }
+
+    /** Centre of the containment chamber, null for a free anomaly. */
+    private BlockPos home;
+    /** SCP-173 while somebody looks at it, SCP-096 is never frozen. */
+    private boolean watched;
+
+    public BlockPos home() {
+        return home;
+    }
+
+    public void contain(BlockPos pos) {
+        home = pos.immutable();
+    }
+
+    @Override
+    public void setTarget(LivingEntity target) {
+        super.setTarget(home == null ? target : null);
+    }
+
+    @Override
+    protected boolean isImmobile() {
+        return watched || super.isImmobile();
+    }
+
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundNBT tag) {
+        super.addAdditionalSaveData(tag);
+        if (home != null) tag.putLong("home", home.asLong());
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundNBT tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("home")) home = BlockPos.of(tag.getLong("home"));
+    }
+
+    private boolean looksAt(LivingEntity viewer, double sharpness) {
+        Vector3d to = position().add(0, getBbHeight() * 0.8, 0).subtract(viewer.getEyePosition(1)).normalize();
+        return viewer.getViewVector(1).dot(to) > sharpness && viewer.canSee(this);
     }
 
     public AnomalyEntity(EntityType<? extends AnomalyEntity> type, World world) {
@@ -86,6 +136,11 @@ public class AnomalyEntity extends CreatureEntity {
             return;
         }
         if (kind == Kind.WARM_STONE) return;
+        if (kind == Kind.SCP_999) {
+            goalSelector.addGoal(2, new net.minecraft.entity.ai.goal.TemptGoal(this, 1.0,
+                    net.minecraft.item.crafting.Ingredient.of(net.minecraft.item.Items.SUGAR, net.minecraft.item.Items.COOKIE), false));
+            return;
+        }
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         if (kind.hostile) {
@@ -99,6 +154,39 @@ public class AnomalyEntity extends CreatureEntity {
         super.aiStep();
         if (level.isClientSide || !isAlive()) return;
         Kind kind = kind();
+        if (home != null && blockPosition().distSqr(home) > 144) {
+            // it got out of the chamber
+            home = null;
+            FacilityData.get((ServerWorld) level).setAlarm(true);
+        }
+        if (kind == Kind.SCP_173) {
+            boolean before = watched;
+            watched = !level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(32),
+                    e -> (e instanceof PlayerEntity && !e.isSpectator() || e instanceof NpcEntity) && e.isAlive() && looksAt(e, 0.5)).isEmpty();
+            if (watched) {
+                getNavigation().stop();
+                setDeltaMovement(0, getDeltaMovement().y, 0);
+            } else if (before && home == null) {
+                playSound(net.minecraft.util.SoundEvents.GRINDSTONE_USE, 1.0F, 0.6F);
+            }
+        } else if (kind == Kind.SCP_096 && home == null && tickCount % 5 == 0 && getTarget() == null) {
+            for (PlayerEntity player : level.getEntitiesOfClass(PlayerEntity.class, getBoundingBox().inflate(32),
+                    p -> !p.isCreative() && !p.isSpectator() && looksAt(p, 0.985))) {
+                setTarget(player);
+                playSound(net.minecraft.util.SoundEvents.GHAST_SCREAM, 2.0F, 0.8F);
+                addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 600, 2));
+                break;
+            }
+        } else if (kind == Kind.SCP_682 && tickCount % 20 == 0) {
+            heal(4);
+            if (home == null && horizontalCollision) smash();
+        } else if (kind == Kind.SCP_999 && tickCount % 40 == 0) {
+            for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(4),
+                    e -> e instanceof PlayerEntity || e instanceof NpcEntity)) {
+                near.addEffect(new EffectInstance(Effects.REGENERATION, 80, 1));
+                ((ServerWorld) level).sendParticles(ParticleTypes.HEART, near.getX(), near.getY() + 2, near.getZ(), 1, 0.2, 0.1, 0.2, 0);
+            }
+        }
         LivingEntity target = getTarget();
         if (kind == Kind.LANTERN_WISP && tickCount % 40 == 0 && target != null && distanceToSqr(target) < 49) {
             target.addEffect(new EffectInstance(Effects.BLINDNESS, 50));
@@ -113,7 +201,7 @@ public class AnomalyEntity extends CreatureEntity {
         } else if (kind == Kind.MOSS_GIANT) {
             if (tickCount % 20 == 0) heal(1);
             // it smashes glass and thin walls in its way; engineers put them back
-            if (horizontalCollision && tickCount % 10 == 0) smash();
+            if (home == null && horizontalCollision && tickCount % 10 == 0) smash();
         } else if (kind == Kind.WARM_STONE && tickCount % 40 == 0) {
             for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5),
                     e -> e instanceof PlayerEntity || e instanceof NpcEntity)) {
@@ -140,10 +228,15 @@ public class AnomalyEntity extends CreatureEntity {
 
     @Override
     public boolean doHurtTarget(net.minecraft.entity.Entity target) {
+        if (watched) return false;
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity) {
             LivingEntity living = (LivingEntity) target;
             if (kind() == Kind.INK_SLUG) living.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 100, 2));
+            if (kind() == Kind.SCP_106 || kind() == Kind.SCP_049) {
+                living.addEffect(new EffectInstance(Effects.WITHER, 100, 1));
+                living.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 100, 1));
+            }
             if (kind() == Kind.FROST_SHADE) living.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 80, 3));
         }
         return hit;

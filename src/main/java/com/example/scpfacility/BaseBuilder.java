@@ -136,10 +136,12 @@ public class BaseBuilder {
                 // "N entity x y z"
                 net.minecraft.entity.EntityType<?> type = net.minecraftforge.registries.ForgeRegistries.ENTITIES.getValue(
                         new net.minecraft.util.ResourceLocation(ScpFacility.ID, p[1]));
-                type.spawn(world, (net.minecraft.item.ItemStack) null, null, at(p, 2),
+                net.minecraft.entity.Entity spawned = type.spawn(world, (net.minecraft.item.ItemStack) null, null, at(p, 2),
                         net.minecraft.entity.SpawnReason.STRUCTURE, false, false);
+                if (spawned instanceof AnomalyEntity) ((AnomalyEntity) spawned).contain(at(p, 2));
                 break;
             }
+            case "J": data.addPoint(p[1].equals("scp") ? "scp" : "job_" + p[1], at(p, 2)); break;
             case "B": {
                 // "B name facing x y z"
                 Block named = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(

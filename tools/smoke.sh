@@ -14,8 +14,8 @@ exec 3> input
 wait_for() { for i in $(seq 1 $2); do grep -q "$1" server.log && return 0; kill -0 $server 2>/dev/null || break; sleep 1; done; echo "no '$1' in log"; tail -60 server.log; exit 1; }
 say() { echo "$1" >&3; sleep ${2:-1}; }
 wait_for 'Done (' 300
-say "forceload add -170 -190 -1 40"
-say "forceload add 0 -190 170 40" 5
+say "forceload add -170 -220 -1 40"
+say "forceload add 0 -220 170 40" 5
 say "execute positioned 0 4 10 run facility build"
 wait_for 'Facility built' 600
 sleep 30
@@ -45,3 +45,6 @@ grep -q 'Test passed' server.log
 # only Class-D may be inside the cells, and the guards must have brought some there
 grep 'intruders=' server.log | tail -n 1 | grep -q 'intruders=0 '
 grep -qE 'prisoners_in_cells=[1-9]' server.log
+# the staff are at work and the anomalies are still in their chambers
+grep -qE 'working=([5-9]|[1-9][0-9])' server.log
+grep 'intruders=' server.log | tail -n 1 | grep -q 'contained=16'

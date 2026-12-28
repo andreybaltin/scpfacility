@@ -24,7 +24,8 @@ public class StaffNavigator extends GroundPathNavigator {
     protected PathFinder createPathFinder(int range) {
         nodeEvaluator = new Nodes();
         nodeEvaluator.setCanPassDoors(true);
-        return new PathFinder(nodeEvaluator, range);
+        // rooms and corridors need a longer search than open land
+        return new PathFinder(nodeEvaluator, range * 3);
     }
 
     private static class Nodes extends WalkNodeProcessor {
@@ -44,6 +45,11 @@ public class StaffNavigator extends GroundPathNavigator {
         @Override
         public PathNodeType getBlockPathType(IBlockReader reader, int x, int y, int z) {
             if (!closed.isEmpty() && closed.contains(new BlockPos(x, y, z))) return PathNodeType.BLOCKED;
+            // plan through shut facility doors: they are opened on arrival
+            net.minecraft.block.Block block = reader.getBlockState(new BlockPos(x, y, z)).getBlock();
+            if (block instanceof HermeticDoorBlock || block instanceof BlastDoorBlock || block instanceof GarageDoorBlock) {
+                return PathNodeType.WALKABLE;
+            }
             return super.getBlockPathType(reader, x, y, z);
         }
     }

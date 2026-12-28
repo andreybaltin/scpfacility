@@ -55,6 +55,8 @@ public class RoleGoal extends Goal {
                 return;
             }
         }
+        npc.working = false;
+        if (data.alarm() && npc.role() != NpcEntity.Role.CLASS_D) npc.task("alarm");
         switch (npc.role()) {
             case CLASS_D: prisoner(); break;
             case GUARD: guard(world, data); break;
@@ -134,7 +136,8 @@ public class RoleGoal extends Goal {
         // a Class-D does not open doors without an escort, and never to leave the cell
         if (prisoner && (inside || !guardNear(world))) return;
         for (BlockPos door : data.doors().keySet()) {
-            if (!close(door, 4) || !world.hasChunkAt(door) || DoorOps.base(world, door) == null) continue;
+            if (!close(door, 4) || !world.hasChunkAt(door) || DoorOps.base(world, door) == null
+                    || CellZones.isAnomalyDoor(world, door)) continue;
             if (CellZones.isCellDoor(world, door) && !prisoner && !inside
                     && (escorted == null || escorted.cell() == null || escorted.cell().distSqr(door) > 18)) continue;
             if (!DoorOps.isOpen(world.getBlockState(door))) {
@@ -150,7 +153,7 @@ public class RoleGoal extends Goal {
         if (cooldown > 0 || npc.tickCount % 5 != 0) return;
         double range = npc.role() == NpcEntity.Role.MTF ? 28 : 18;
         AnomalyEntity target = world.getEntitiesOfClass(AnomalyEntity.class, npc.getBoundingBox().inflate(range),
-                e -> e.isAlive() && (e.kind().hostile || e.getTarget() != null) && npc.canSee(e))
+                e -> e.isAlive() && e.home() == null && (e.kind().hostile || e.getTarget() != null) && npc.canSee(e))
                 .stream().min(Comparator.comparingDouble(npc::distanceToSqr)).orElse(null);
         Item held = npc.getMainHandItem().getItem();
         if (target == null || !(held instanceof GunItem)) return;
@@ -194,8 +197,12 @@ public class RoleGoal extends Goal {
                 }
             }
         }
-        if (escorted == null) patrol(data, "patrol");
-        else if (npc.distanceToSqr(escorted) > 9) go(escorted.blockPosition(), 1.0);
+        if (escorted == null) {
+            work(world, data);
+            return;
+        }
+        npc.task("escort");
+        if (npc.distanceToSqr(escorted) > 9) go(escorted.blockPosition(), 1.0);
         else go(escorted.cell(), 0.75);
     }
 
@@ -215,16 +222,16 @@ public class RoleGoal extends Goal {
     private void scientist(FacilityData data) {
         BlockPos exit = data.alarm() ? nearest(data, "exit") : null;
         if (exit != null) go(exit, 1.2);
-        else patrol(data, "patrol");
+        else work(world, data);
     }
 
     private void rescue(ServerWorld world, FacilityData data) {
         if (!data.alarm()) {
-            wander(npc.blockPosition(), 5);
+            work(world, data);
             return;
         }
         AnomalyEntity threat = world.getEntitiesOfClass(AnomalyEntity.class, npc.getBoundingBox().inflate(96),
-                e -> e.isAlive() && e.kind().hostile)
+                e -> e.isAlive() && e.home() == null && e.kind().hostile)
                 .stream().min(Comparator.comparingDouble(npc::distanceToSqr)).orElse(null);
         if (threat != null) {
             if (npc.distanceToSqr(threat) > 100 || !npc.canSee(threat)) go(threat.blockPosition(), 1.2);
@@ -244,11 +251,14 @@ public class RoleGoal extends Goal {
                 .stream().min(Comparator.comparingDouble(npc::distanceToSqr)).orElse(null);
         if (patient == null) {
             treating = -1;
-            patrol(data, "patrol");
+            if (!data.alarm()) work(world, data);
+            else patrol(data, "patrol");
         } else if (npc.distanceToSqr(patient) > 6) {
             go(patient.blockPosition(), 1.2);
         } else {
             treating = patient.getId();
+            npc.task("heal");
+            npc.working = true;
             npc.swing(Hand.MAIN_HAND);
             patient.heal(4);
             world.sendParticles(ParticleTypes.HEART, patient.getX(), patient.getY() + 1.8, patient.getZ(), 3, 0.3, 0.2, 0.3, 0);
@@ -262,7 +272,8 @@ public class RoleGoal extends Goal {
                 .filter(p -> close(p, 96)).min(Comparator.comparingDouble(p -> p.getY() * 10000 + p.distSqr(npc.blockPosition())))
                 .orElse(null);
         if (broken == null) {
-            patrol(data, "work");
+            if (!data.alarm()) work(world, data);
+            else patrol(data, "work");
             return;
         }
         double dx = broken.getX() + 0.5 - npc.getX();
@@ -272,6 +283,8 @@ public class RoleGoal extends Goal {
             return;
         }
         npc.getNavigation().stop();
+        npc.task("repair");
+        npc.working = true;
         int fixed = 0;
         for (Map.Entry<BlockPos, BlockState> entry : new ArrayList<>(data.damage().entrySet())) {
             BlockPos pos = entry.getKey();
@@ -294,16 +307,98 @@ public class RoleGoal extends Goal {
         }
         if (errand == null || !data.points("vehicle").contains(errand)) errand = pick(data, "vehicle");
         if (errand == null) {
-            wander(npc.blockPosition(), 8);
+            work(world, data);
         } else if (!close(errand, 3.5)) {
             go(errand, 0.9);
         } else {
             npc.getNavigation().stop();
             npc.getLookControl().setLookAt(errand.getX() + 0.5, errand.getY() + 0.5, errand.getZ() + 0.5);
             npc.swing(Hand.MAIN_HAND);
+            npc.task("vehicle");
+            npc.working = true;
             world.sendParticles(ParticleTypes.CRIT, errand.getX() + 0.5, errand.getY() + 1, errand.getZ() + 0.5, 12, 0.6, 0.3, 0.6, 0.1);
             world.playSound(null, errand, SoundEvents.ANVIL_USE, SoundCategory.BLOCKS, 0.3F, 1.8F);
             if (npc.getRandom().nextInt(8) == 0) errand = null;
         }
+    }
+
+    // ---- work at a station
+
+    private int busy;
+    private int walking;
+
+    /** Go to a free station of the role, do the job there for a while, then take the next one. */
+    private void work(ServerWorld world, FacilityData data) {
+        java.util.Set<BlockPos> stations = data.points("job_" + npc.role().id());
+        if (npc.station == null || !stations.contains(npc.station) || busy > 20 + npc.getId() % 20 || walking > 60) {
+            List<NpcEntity> others = world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(200),
+                    e -> e != npc && e.station != null);
+            List<BlockPos> free = new ArrayList<>();
+            for (BlockPos pos : stations) {
+                if (!pos.equals(npc.station) && close(pos, 90) && others.stream().noneMatch(e -> pos.equals(e.station))) free.add(pos);
+            }
+            npc.station = free.isEmpty() ? null : free.get(npc.getRandom().nextInt(free.size()));
+            busy = 0;
+            walking = 0;
+        }
+        if (npc.station == null) {
+            npc.task(null);
+            patrol(data, "patrol");
+            return;
+        }
+        if (!close(npc.station, 1.7)) {
+            walking++;
+            npc.task(null);
+            go(npc.station, 0.9);
+            return;
+        }
+        npc.getNavigation().stop();
+        busy++;
+        npc.working = true;
+        BlockPos thing = thing(world, npc.station);
+        String task = "post";
+        if (thing != null) {
+            npc.getLookControl().setLookAt(thing.getX() + 0.5, thing.getY() + 0.5, thing.getZ() + 0.5);
+            double dx = thing.getX() + 0.5 - npc.getX();
+            double dz = thing.getZ() + 0.5 - npc.getZ();
+            npc.yRot = npc.yBodyRot = npc.yHeadRot = (float) Math.toDegrees(Math.atan2(dz, dx)) - 90;
+            String name = world.getBlockState(thing).getBlock().getRegistryName().getPath();
+            task = TASKS.getOrDefault(name, "post");
+        }
+        npc.task(task);
+        if (!task.equals("post") && !task.equals("observe")) {
+            npc.swing(Hand.MAIN_HAND);
+            world.sendParticles(task.equals("sample") ? ParticleTypes.WITCH : ParticleTypes.HAPPY_VILLAGER,
+                    thing.getX() + 0.5, thing.getY() + 1.1, thing.getZ() + 0.5, 3, 0.25, 0.1, 0.25, 0);
+            if (busy % 3 == 0) {
+                world.playSound(null, thing, SoundEvents.UI_BUTTON_CLICK, SoundCategory.BLOCKS, 0.15F, 1.8F);
+            }
+        }
+    }
+
+    private static final Map<String, String> TASKS = new HashMap<>();
+    static {
+        String[][] table = {{"experiment", "lab_bench"}, {"sample", "centrifuge", "chem_tank"},
+                {"console", "control_desk", "console", "computer", "monitor_wall", "office_table"},
+                {"server", "server_rack"}, {"generator", "generator"}, {"reactor", "reactor_casing", "reactor_core"},
+                {"observe", "cell_glass"}, {"medbay", "medical_bed", "sink"}, {"stock", "shelf", "crate", "pallet_boxes"},
+                {"gear", "locker", "ammo_crate"}};
+        for (String[] row : table) {
+            for (int i = 1; i < row.length; i++) TASKS.put(row[i], row[0]);
+        }
+    }
+
+    /** The piece of equipment a station belongs to: the nearest one up to two blocks away. */
+    private BlockPos thing(ServerWorld world, BlockPos station) {
+        for (int distance = 1; distance <= 2; distance++) {
+            for (net.minecraft.util.Direction side : net.minecraft.util.Direction.Plane.HORIZONTAL) {
+                for (int up = 0; up <= 1; up++) {
+                    BlockPos pos = station.relative(side, distance).above(up);
+                    net.minecraft.util.ResourceLocation id = world.getBlockState(pos).getBlock().getRegistryName();
+                    if (id != null && TASKS.containsKey(id.getPath())) return pos;
+                }
+            }
+        }
+        return null;
     }
 }

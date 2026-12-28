@@ -15,6 +15,8 @@ public class Cards extends Item {
 
     /** Highest card level held in either hand, 0 without a card. */
     public static int level(PlayerEntity player) {
+        // operators in creative mode need no card
+        if (player.isCreative()) return 5;
         int best = 0;
         for (Hand hand : Hand.values()) {
             Item item = player.getItemInHand(hand).getItem();
