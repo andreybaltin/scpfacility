@@ -60,7 +60,7 @@ public class RoleGoal extends Goal {
         switch (npc.role()) {
             case CLASS_D: prisoner(); break;
             case GUARD: guard(world, data); break;
-            case SCIENTIST: scientist(data); break;
+            case SCIENTIST: scientist(world, data); break;
             case MTF: rescue(world, data); break;
             case MEDIC: medic(world, data); break;
             case ENGINEER: engineer(world, data); break;
@@ -219,7 +219,7 @@ public class RoleGoal extends Goal {
                 .stream().min(Comparator.comparingDouble(npc::distanceToSqr)).orElse(null);
     }
 
-    private void scientist(FacilityData data) {
+    private void scientist(ServerWorld world, FacilityData data) {
         BlockPos exit = data.alarm() ? nearest(data, "exit") : null;
         if (exit != null) go(exit, 1.2);
         else work(world, data);
