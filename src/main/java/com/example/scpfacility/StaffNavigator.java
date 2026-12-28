@@ -25,7 +25,7 @@ public class StaffNavigator extends GroundPathNavigator {
         nodeEvaluator = new Nodes();
         nodeEvaluator.setCanPassDoors(true);
         // rooms and corridors need a longer search than open land
-        return new PathFinder(nodeEvaluator, range * 3);
+        return new PathFinder(nodeEvaluator, range * 8);
     }
 
     private static class Nodes extends WalkNodeProcessor {

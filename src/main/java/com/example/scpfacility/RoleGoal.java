@@ -25,8 +25,7 @@ public class RoleGoal extends Goal {
     private final NpcEntity npc;
     private final Map<BlockPos, Long> opened = new HashMap<>();
     private BlockPos errand;
-    private NpcEntity escorted;
-    private int cooldown;
+        private int cooldown;
 
     public RoleGoal(NpcEntity npc) {
         this.npc = npc;
@@ -75,7 +74,12 @@ public class RoleGoal extends Goal {
         return npc.distanceToSqr(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5) <= range * range;
     }
 
+    private BlockPos heading;
+
     private void go(BlockPos pos, double speed) {
+        // searching a long way through the building is costly: keep the path while it is being walked
+        if (pos.equals(heading) && !npc.getNavigation().isDone() && npc.getRandom().nextInt(6) != 0) return;
+        heading = pos;
         if (close(pos, 90)) {
             npc.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, speed);
             return;
@@ -139,7 +143,7 @@ public class RoleGoal extends Goal {
             if (!close(door, 4) || !world.hasChunkAt(door) || DoorOps.base(world, door) == null
                     || CellZones.isAnomalyDoor(world, door)) continue;
             if (CellZones.isCellDoor(world, door) && !prisoner && !inside
-                    && (escorted == null || escorted.cell() == null || escorted.cell().distSqr(door) > 18)) continue;
+                    && (npc.escorting == null || npc.escorting.cell() == null || npc.escorting.cell().distSqr(door) > 18)) continue;
             if (!DoorOps.isOpen(world.getBlockState(door))) {
                 DoorOps.setOpen(world, door, true);
                 opened.put(door, world.getGameTime() + 60);
@@ -180,30 +184,34 @@ public class RoleGoal extends Goal {
 
     private void guard(ServerWorld world, FacilityData data) {
         if (data.alarm()) {
-            escorted = null;
+            npc.escorting = null;
             NpcEntity ward = npcs(world, 64, NpcEntity.Role.SCIENTIST);
             if (ward != null) go(ward.blockPosition(), 1.1);
             else patrol(data, "patrol");
             return;
         }
-        if (escorted == null || !escorted.isAlive() || inCell(escorted)) {
-            escorted = null;
+        if (npc.escorting == null || !npc.escorting.isAlive() || inCell(npc.escorting)) {
+            npc.escorting = null;
+            // one guard for one prisoner: a crowd would jam the narrow cell door
+            List<NpcEntity> guards = world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(200),
+                    e -> e != npc && e.role() == NpcEntity.Role.GUARD && e.isAlive());
             for (NpcEntity other : world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(48),
-                    e -> e.role() == NpcEntity.Role.CLASS_D && e.isAlive())) {
+                    e -> e.role() == NpcEntity.Role.CLASS_D && e.isAlive()
+                            && guards.stream().noneMatch(g -> g.escorting == e))) {
                 if (other.cell() == null) other.setCell(freeCell(world, data));
                 if (other.cell() != null && !inCell(other)) {
-                    escorted = other;
+                    npc.escorting = other;
                     break;
                 }
             }
         }
-        if (escorted == null) {
+        if (npc.escorting == null) {
             work(world, data);
             return;
         }
         npc.task("escort");
-        if (npc.distanceToSqr(escorted) > 9) go(escorted.blockPosition(), 1.0);
-        else go(escorted.cell(), 0.75);
+        if (npc.distanceToSqr(npc.escorting) > 9) go(npc.escorting.blockPosition(), 1.0);
+        else go(npc.escorting.cell().offset(2, 0, 5), 0.75);
     }
 
     private BlockPos freeCell(ServerWorld world, FacilityData data) {
@@ -330,14 +338,16 @@ public class RoleGoal extends Goal {
     /** Go to a free station of the role, do the job there for a while, then take the next one. */
     private void work(ServerWorld world, FacilityData data) {
         java.util.Set<BlockPos> stations = data.points("job_" + npc.role().id());
-        if (npc.station == null || !stations.contains(npc.station) || busy > 20 + npc.getId() % 20 || walking > 60) {
+        if (npc.station == null || !stations.contains(npc.station) || busy > 20 + npc.getId() % 20 || walking > 45) {
             List<NpcEntity> others = world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(200),
                     e -> e != npc && e.station != null);
             List<BlockPos> free = new ArrayList<>();
             for (BlockPos pos : stations) {
                 if (!pos.equals(npc.station) && close(pos, 90) && others.stream().noneMatch(e -> pos.equals(e.station))) free.add(pos);
             }
-            npc.station = free.isEmpty() ? null : free.get(npc.getRandom().nextInt(free.size()));
+            // one of the nearest free ones: less walking, more work
+            free.sort(Comparator.comparingDouble(p -> p.distSqr(npc.blockPosition())));
+            npc.station = free.isEmpty() ? null : free.get(npc.getRandom().nextInt(Math.min(5, free.size())));
             busy = 0;
             walking = 0;
         }
@@ -346,7 +356,7 @@ public class RoleGoal extends Goal {
             patrol(data, "patrol");
             return;
         }
-        if (!close(npc.station, 1.7)) {
+        if (!close(npc.station, 2.3)) {
             walking++;
             npc.task(null);
             go(npc.station, 0.9);

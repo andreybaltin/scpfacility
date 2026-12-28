@@ -47,6 +47,8 @@ public class NpcEntity extends CreatureEntity {
     BlockPos station;
     /** True while busy at it. */
     boolean working;
+    /** The prisoner a guard is taking to a cell. */
+    NpcEntity escorting;
 
     /** A name tag that says what the person is doing; null removes it. */
     void task(@Nullable String task) {
