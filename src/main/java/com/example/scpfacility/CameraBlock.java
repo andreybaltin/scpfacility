@@ -77,7 +77,7 @@ public class CameraBlock extends Block {
         if (data.alarm()) return;
         net.minecraft.util.math.vector.Vector3d lens = net.minecraft.util.math.vector.Vector3d.atCenterOf(pos);
         for (AnomalyEntity scp : world.getEntitiesOfClass(AnomalyEntity.class, new net.minecraft.util.math.AxisAlignedBB(pos).inflate(12),
-                e -> e.isAlive() && e.kind().hostile)) {
+                e -> e.isAlive() && e.home() == null && e.kind().hostile)) {
             net.minecraft.util.math.vector.Vector3d target = scp.getEyePosition(1);
             net.minecraft.util.math.vector.Vector3d from = lens.add(target.subtract(lens).normalize().scale(0.9));
             if (world.clip(new net.minecraft.util.math.RayTraceContext(from, target,

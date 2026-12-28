@@ -145,7 +145,10 @@ public class FacilityData extends WorldSavedData {
     }
 
     public void setDoors(ServerWorld world, boolean open) {
-        for (BlockPos pos : new ArrayList<>(doors.keySet())) setDoor(world, pos, open);
+        // "open all" never opens the anomaly chambers: those are opened one by one
+        for (BlockPos pos : new ArrayList<>(doors.keySet())) {
+            if (!open || !CellZones.isAnomalyDoor(world, pos)) setDoor(world, pos, open);
+        }
     }
 
     public void setLockdown(ServerWorld world, boolean value) {
