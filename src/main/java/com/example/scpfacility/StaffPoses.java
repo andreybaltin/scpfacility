@@ -69,6 +69,23 @@ class StaffPoses {
                 m.leftArm.xRot = -0.9F;
                 m.head.xRot += 0.3F;
                 break;
+            case "rest":
+                m.rightArm.xRot = -0.5F;
+                m.leftArm.xRot = -0.5F;
+                m.head.yRot += MathHelper.sin(t * 0.03F) * 0.5F;
+                break;
+            case "briefing":
+                m.head.xRot += MathHelper.sin(t * 0.12F) * 0.07F;
+                m.rightArm.xRot = -0.7F;
+                break;
+            case "test":
+                m.head.yRot += MathHelper.sin(t * 0.3F) * 0.6F;
+                m.rightArm.zRot = 0.2F;
+                m.leftArm.zRot = -0.2F;
+                break;
+            case "patrol":
+                m.head.yRot += MathHelper.sin(t * 0.08F) * 0.7F;
+                break;
             case "post":
                 m.head.yRot += MathHelper.sin(t * 0.04F) * 0.8F;
                 break;

@@ -30,7 +30,7 @@ public class VehicleEntity extends Entity {
         CAR(2.2F, 1.9F, 0.8F, 4, 1.0, 0, 0), JEEP(2.4F, 2.4F, 0.7F, 4, 1.4, 0, 0), TRUCK(2.8F, 3.2F, 0.55F, 2, 2.0, 1.6, 0),
         APC(3.0F, 2.8F, 0.5F, 4, 2.4, 0.5, 0), BUS(2.8F, 3.3F, 0.55F, 8, 1.8, 2.5, 0), AMBULANCE(2.6F, 3.3F, 0.7F, 4, 1.9, 1.2, 0),
         FIRE_TRUCK(2.8F, 3.1F, 0.6F, 4, 2.2, 2.0, 0), EXCAVATOR(2.8F, 3.4F, 0.25F, 1, 2.2, 0, 0), FORKLIFT(2.0F, 2.8F, 0.3F, 1, 1.1, -0.3, 0),
-        HELICOPTER(3.6F, 3.8F, 0.9F, 4, 3.4, 1.0, 1), FIGHTER_JET(4.0F, 3.2F, 1.8F, 1, 3.2, 1.0, 2), TRANSPORT_PLANE(6.0F, 6.0F, 1.3F, 8, 6.2, 4.0, 2);
+        HELICOPTER(3.6F, 3.8F, 0.9F, 4, 1.2, 1.6, 1), FIGHTER_JET(4.0F, 3.2F, 1.8F, 1, 1.4, 2.4, 2), TRANSPORT_PLANE(6.0F, 6.0F, 1.3F, 8, 4.9, 4.0, 2);
 
         public final float width, height, speed;
         public final int seats, type;
@@ -51,6 +51,8 @@ public class VehicleEntity extends Entity {
         }
     }
 
+    /** How far the wheels have turned, in degrees; only used to draw them. */
+    float wheel, wheelO;
     private float speed;
     private int lerpSteps;
     private double lerpX, lerpY, lerpZ, lerpYaw;
@@ -177,6 +179,13 @@ public class VehicleEntity extends Entity {
                 yRot += MathHelper.wrapDegrees(lerpYaw - yRot) / lerpSteps;
                 lerpSteps--;
             }
+        }
+        if (level.isClientSide) {
+            // the distance rolled since the last tick, along the way the vehicle faces
+            double yaw = Math.toRadians(yRot);
+            double rolled = -(getX() - xo) * Math.sin(yaw) + (getZ() - zo) * Math.cos(yaw);
+            wheelO = wheel;
+            wheel -= (float) Math.toDegrees(rolled / 0.5);
         }
     }
 

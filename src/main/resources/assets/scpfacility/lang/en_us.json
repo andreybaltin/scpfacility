@@ -287,5 +287,17 @@
  "entity.scpfacility.vehicle_helicopter": "Helicopter",
  "entity.scpfacility.vehicle_fighter_jet": "Fighter Jet",
  "entity.scpfacility.vehicle_transport_plane": "Transport Plane",
- "task.scpfacility.evacuate": "%s: evacuating"
+ "task.scpfacility.evacuate": "%s: evacuating",
+ "message.scpfacility.hour6": "06:00. Day shift wake-up, breakfast.",
+ "message.scpfacility.hour7": "07:00. Briefing and shift handover.",
+ "message.scpfacility.hour8": "08:00. Work and testing begin.",
+ "message.scpfacility.hour12": "12:00. Lunch break.",
+ "message.scpfacility.hour13": "13:00. Work resumes.",
+ "message.scpfacility.hour18": "18:00. Dinner, the day shift hands over.",
+ "message.scpfacility.hour19": "19:00. Night shift, prepare for briefing.",
+ "message.scpfacility.hour22": "22:00. Lights out.",
+ "task.scpfacility.rest": "%s: resting",
+ "task.scpfacility.briefing": "%s: at the briefing",
+ "task.scpfacility.test": "%s: test subject",
+ "task.scpfacility.patrol": "%s: patrolling"
 }

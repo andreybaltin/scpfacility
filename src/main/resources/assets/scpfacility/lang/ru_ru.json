@@ -287,5 +287,17 @@
  "entity.scpfacility.vehicle_helicopter": "Вертолёт",
  "entity.scpfacility.vehicle_fighter_jet": "Истребитель",
  "entity.scpfacility.vehicle_transport_plane": "Транспортный самолёт",
- "task.scpfacility.evacuate": "%s: эвакуируется"
+ "task.scpfacility.evacuate": "%s: эвакуируется",
+ "message.scpfacility.hour6": "06:00. Подъём дневной смены, завтрак.",
+ "message.scpfacility.hour7": "07:00. Инструктаж и передача смены.",
+ "message.scpfacility.hour8": "08:00. Начало работ и испытаний.",
+ "message.scpfacility.hour12": "12:00. Обеденный перерыв.",
+ "message.scpfacility.hour13": "13:00. Работы продолжаются.",
+ "message.scpfacility.hour18": "18:00. Ужин, дневная смена сдаёт посты.",
+ "message.scpfacility.hour19": "19:00. Ночная смена, приготовиться к инструктажу.",
+ "message.scpfacility.hour22": "22:00. Отбой.",
+ "task.scpfacility.rest": "%s: отдыхает",
+ "task.scpfacility.briefing": "%s: на инструктаже",
+ "task.scpfacility.test": "%s: участвует в испытании",
+ "task.scpfacility.patrol": "%s: обходит посты"
 }

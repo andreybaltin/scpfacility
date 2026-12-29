@@ -23,8 +23,8 @@ public class CameraRenderer extends TileEntityRenderer<CameraTile> {
         stack.mulPose(Vector3f.YP.rotationDegrees(180 - camera.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot()));
         stack.mulPose(Vector3f.YP.rotationDegrees(MathHelper.sin((time + partial) * 0.035F) * 40));
         stack.mulPose(Vector3f.XP.rotationDegrees(-18));
-        Boxes.draw("camera_head", stack, buffers, light, overlay, 0, 0, 0);
-        if (time % 24 < 12) Boxes.draw("camera_led", stack, buffers, 0xF000F0, overlay, 0, 0, 0);
+        Boxes.draw("camera_head", stack, buffers, light, overlay);
+        if (time % 24 < 12) Boxes.draw("camera_led", stack, buffers, 0xF000F0, overlay);
         stack.popPose();
     }
 }

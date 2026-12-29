@@ -88,6 +88,13 @@ public class NpcEntity extends CreatureEntity {
     int chat;
     NpcEntity partner;
     boolean eating;
+    /** While this game time has not come, the prisoner is wanted at the test point. */
+    long testUntil;
+    BlockPos testPoint;
+
+    boolean testing() {
+        return level.getGameTime() < testUntil;
+    }
 
     @Override
     protected void defineSynchedData() {

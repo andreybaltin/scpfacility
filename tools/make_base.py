@@ -95,13 +95,17 @@ def stations(kind,x1,z1,x2,z2):
     elif kind=='server': at('engineer',(x1+1,z1+2)); at('scientist',(x1+3,z1+6))
     elif kind=='office': seats('scientist',z1+2,range(x1+1,x2,4)); seats('scientist',z1+7,range(x1+1,x2,8))
     elif kind=='med': at('medic',(x1+2,z1+2),(x1+5,z1+8))
+    elif kind=='living':
+        for z in (z1+3,z1+8):
+            for x in range(x1+2,x2-1,3): J('rec',x,z)
     elif kind=='store': at('engineer',(x1+1,z1+1)); at('guard',(x1+4,z1+6))
     elif kind=='armory': at('mtf',(x1+1,z1+1),(x1+5,z1+7)); at('guard',(x1+3,z1+1))
     elif kind=='barracks': at('mtf',(x1+2,z1+1),(x1+6,z1+5))
     elif kind=='power': at('engineer',(x1+1,z1+3),(x1+5,z1+9))
     elif kind=='chem': at('scientist',(x1+1,z1+1),(x1+4,z1+7))
     elif kind=='canteen':
-        for z in (z1+3,z1+7,z1+11): seats('eat',z,range(x1+1,x2,3))
+        brief=x1>=-43 and x1<-23
+        for z in (z1+3,z1+7,z1+11): seats('brief' if brief else 'eat',z,range(x1+1,x2,3))
     elif kind=='workshop': at('mechanic',(x1+1,z1+1),(x1+5,z1+1)); at('engineer',(x1+3,z1+5))
 def seats(role,z,xs):
     for x in xs: J(role,x,z)
@@ -239,6 +243,8 @@ for r in range(ROOMS):
     for x in (-33,33):
         if r: B('bench','north',x,1,c2); B('trash_bin','north',x+2,1,c2)
     for x in (-5,5): B('exit_sign','south',x,5,c1)
+# places for tests with a Class-D, in the laboratories of the cell row
+for x in (14,33,71): J('test',x,NZ+1+STEP+10)
 # central corridor: open all the way from the entrance to the north
 F('floor_steel',-3,0,NZ+1,3,0,SZ-1)
 for r in range(ROOMS):

@@ -185,13 +185,24 @@ public class RoleGoal extends Goal {
     }
 
     private void prisoner() {
+        ServerWorld world = (ServerWorld) npc.level;
         BlockPos cell = npc.cell();
         if (cell == null) {
             wander(npc.blockPosition(), 4);
-        } else if (inCell(npc)) {
-            // night in the cell: sleep in the bed
-            if (cycle() >= 200) {
-                BlockPos bed = FacilityData.get((ServerWorld) npc.level).points("bed").stream()
+            return;
+        }
+        boolean escorted = !world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(8),
+                e -> e.role() == NpcEntity.Role.GUARD).isEmpty();
+        if (npc.testing()) {
+            npc.stand();
+            npc.task("test");
+            if (!close(npc.testPoint, 2) && escorted) go(npc.testPoint, 0.8);
+            return;
+        }
+        if (inCell(npc)) {
+            Schedule.Activity now = Schedule.prisoner(world);
+            if (now == Schedule.Activity.SLEEP) {
+                BlockPos bed = FacilityData.get(world).points("bed").stream()
                         .filter(p -> Math.abs(p.getX() - cell.getX()) <= 3 && Math.abs(p.getZ() - cell.getZ()) <= 14)
                         .findFirst().orElse(null);
                 if (bed != null) {
@@ -200,19 +211,50 @@ public class RoleGoal extends Goal {
                 }
             }
             npc.stand();
-            npc.task(null);
-            wander(cell, 2);
-        } else if (!npc.level.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(8),
-                e -> e.role() == NpcEntity.Role.GUARD).isEmpty()) {
+            if (now == Schedule.Activity.EAT) {
+                npc.task("eat");
+                npc.getNavigation().stop();
+                eat(world);
+            } else {
+                npc.task(null);
+                wander(cell, 2);
+            }
+        } else if (escorted) {
             // otherwise he walks only while a guard escorts him
+            npc.stand();
+            npc.task(null);
             go(cell, 0.8);
         } else {
             npc.getNavigation().stop();
         }
     }
 
+    private void eat(ServerWorld world) {
+        if (npc.getRandom().nextInt(3) != 0) return;
+        npc.swing(Hand.MAIN_HAND);
+        world.sendParticles(new net.minecraft.particles.ItemParticleData(ParticleTypes.ITEM,
+                new net.minecraft.item.ItemStack(net.minecraft.item.Items.BREAD)),
+                npc.getX(), npc.getY() + 1.1, npc.getZ(), 6, 0.15, 0.05, 0.15, 0.02);
+        world.playSound(null, npc.blockPosition(), SoundEvents.GENERIC_EAT, SoundCategory.NEUTRAL, 0.3F, 1.0F);
+    }
+
+    /** In testing hours a guard now and then takes one prisoner to a laboratory. */
+    private void startTest(ServerWorld world, FacilityData data) {
+        if (!Schedule.testingHours(world) || data.lockdown() || npc.getRandom().nextInt(25) != 0) return;
+        List<BlockPos> points = new ArrayList<>(data.points("job_test"));
+        List<NpcEntity> prisoners = world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(120),
+                e -> e.role() == NpcEntity.Role.CLASS_D && e.isAlive() && e.cell() != null);
+        if (points.isEmpty() || prisoners.isEmpty() || prisoners.stream().anyMatch(NpcEntity::testing)) return;
+        NpcEntity subject = prisoners.get(npc.getRandom().nextInt(prisoners.size()));
+        subject.testPoint = points.get(npc.getRandom().nextInt(points.size()));
+        subject.testUntil = world.getGameTime() + 20 * 90;
+        npc.escorting = subject;
+        npc.station = null;
+    }
+
     private void guard(ServerWorld world, FacilityData data) {
-        if (npc.escorting == null || !npc.escorting.isAlive() || inCell(npc.escorting)) {
+        if (npc.escorting == null) startTest(world, data);
+        if (npc.escorting == null || !npc.escorting.isAlive() || inCell(npc.escorting) && !npc.escorting.testing()) {
             npc.escorting = null;
             // one guard for one prisoner: a crowd would jam the narrow cell door
             List<NpcEntity> guards = world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(200),
@@ -233,8 +275,20 @@ public class RoleGoal extends Goal {
         }
         npc.stand();
         npc.task("escort");
-        if (npc.distanceToSqr(npc.escorting) > 9) go(npc.escorting.blockPosition(), 1.0);
-        else go(npc.escorting.cell().offset(2, 0, 5), 0.75);
+        BlockPos cell = npc.escorting.cell();
+        if (inCell(npc.escorting)) {
+            // fetching him for a test: unlock the door from the corridor
+            BlockPos door = cell.offset(0, 0, 3);
+            if (!close(door, 3.5)) go(cell.offset(0, 0, 5), 1.0);
+            else if (DoorOps.base(world, door) != null) {
+                DoorOps.setOpen(world, door, true);
+                opened.put(door, world.getGameTime() + 100);
+            }
+        } else if (npc.distanceToSqr(npc.escorting) > 9) {
+            go(npc.escorting.blockPosition(), 1.0);
+        } else {
+            go(npc.escorting.testing() ? npc.escorting.testPoint.offset(1, 0, 1) : cell.offset(2, 0, 5), 0.75);
+        }
     }
 
     private BlockPos freeCell(ServerWorld world, FacilityData data) {
@@ -337,11 +391,6 @@ public class RoleGoal extends Goal {
 
     // ---- daily life
 
-    /** Seconds within the day of this person: work, then a meal, then rest. */
-    private long cycle() {
-        return (npc.level.getGameTime() / 20 + npc.getId() * 53L) % 300;
-    }
-
     private void sleep(BlockPos bed) {
         BlockState state = npc.level.getBlockState(bed);
         if (!(state.getBlock() instanceof LongBlock)) return;
@@ -352,7 +401,7 @@ public class RoleGoal extends Goal {
     private boolean startTalk(ServerWorld world) {
         if (npc.getRandom().nextInt(12) != 0) return false;
         NpcEntity other = world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(3),
-                e -> e != npc && e.isAlive() && e.role() != NpcEntity.Role.CLASS_D && e.chat == 0 && !e.resting() && !e.working
+                e -> e != npc && e.isAlive() && e.role() != NpcEntity.Role.CLASS_D && e.chat == 0 && !e.working
                         && e.escorting == null && npc.canSee(e)).stream().findFirst().orElse(null);
         if (other == null) return false;
         npc.chat = other.chat = 7;
@@ -441,7 +490,7 @@ public class RoleGoal extends Goal {
     }
 
     private void mechanic(ServerWorld world, FacilityData data) {
-        if (cycle() >= 190) {
+        if (Schedule.staff(world, npc) != Schedule.Activity.WORK) {
             work(world, data);
             return;
         }
@@ -470,10 +519,11 @@ public class RoleGoal extends Goal {
 
     /** The ordinary day: work at a station of the role, eat in the canteen, sleep, chat on the way. */
     private void work(ServerWorld world, FacilityData data) {
-        long cycle = cycle();
-        String kind = cycle < 190 ? "job_" + npc.role().id() : cycle < 245 ? "job_eat" : "bed";
+        Schedule.Activity now = Schedule.staff(world, npc);
+        String kind = now == Schedule.Activity.EAT ? "job_eat" : now == Schedule.Activity.BRIEFING ? "job_brief"
+                : now == Schedule.Activity.REST ? "job_rec" : now == Schedule.Activity.SLEEP ? "bed" : "job_" + npc.role().id();
         java.util.Set<BlockPos> stations = data.points(kind);
-        boolean tooLong = kind.startsWith("job_") && !kind.equals("job_eat") && busy > 20 + npc.getId() % 20;
+        boolean tooLong = now == Schedule.Activity.WORK && busy > 20 + npc.getId() % 20;
         if (npc.station == null || !stations.contains(npc.station) || tooLong || walking > 90) {
             npc.stand();
             List<NpcEntity> others = world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(200),
@@ -489,7 +539,7 @@ public class RoleGoal extends Goal {
             walking = 0;
         }
         if (npc.station == null) {
-            npc.task(null);
+            npc.task(now == Schedule.Activity.WORK && npc.role() == NpcEntity.Role.GUARD ? "patrol" : null);
             if (!startTalk(world)) patrol(data, "patrol");
             return;
         }
@@ -509,16 +559,15 @@ public class RoleGoal extends Goal {
         BlockState seat = world.getBlockState(npc.station);
         boolean chair = seat.getBlock().getRegistryName().getPath().equals("office_chair");
         if (chair && !npc.resting()) npc.sit(npc.station, seat.getValue(net.minecraft.state.properties.BlockStateProperties.HORIZONTAL_FACING));
+        if (kind.equals("job_brief") || kind.equals("job_rec")) {
+            if (kind.equals("job_brief")) npc.task("briefing");
+            else if (!startTalk(world)) npc.task("rest");
+            return;
+        }
         if (kind.equals("job_eat")) {
             npc.eating = true;
             npc.task("eat");
-            if (busy % 3 == 0) {
-                npc.swing(Hand.MAIN_HAND);
-                world.sendParticles(new net.minecraft.particles.ItemParticleData(ParticleTypes.ITEM,
-                        new net.minecraft.item.ItemStack(net.minecraft.item.Items.BREAD)),
-                        npc.getX(), npc.getY() + 1.1, npc.getZ(), 6, 0.15, 0.05, 0.15, 0.02);
-                world.playSound(null, npc.blockPosition(), SoundEvents.GENERIC_EAT, SoundCategory.NEUTRAL, 0.3F, 1.0F);
-            }
+            eat(world);
             return;
         }
         npc.working = true;

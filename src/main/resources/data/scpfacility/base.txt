@@ -1570,6 +1570,16 @@ B office_chair north -21 1 -81
 B office_chair north -17 1 -81
 B office_chair north -13 1 -81
 B office_chair north -9 1 -81
+J rec -20 1 -89
+J rec -17 1 -89
+J rec -14 1 -89
+J rec -11 1 -89
+J rec -8 1 -89
+J rec -20 1 -84
+J rec -17 1 -84
+J rec -14 1 -84
+J rec -11 1 -84
+J rec -8 1 -84
 B potted_plant east -22 1 -90
 B vending_machine east -22 1 -88
 B bench east -22 1 -86
@@ -1863,6 +1873,16 @@ B office_chair north -78 1 -58
 B office_chair north -74 1 -58
 B office_chair north -70 1 -58
 B office_chair north -66 1 -58
+J rec -77 1 -66
+J rec -74 1 -66
+J rec -71 1 -66
+J rec -68 1 -66
+J rec -65 1 -66
+J rec -77 1 -61
+J rec -74 1 -61
+J rec -71 1 -61
+J rec -68 1 -61
+J rec -65 1 -61
 B potted_plant east -79 1 -67
 B vending_machine east -79 1 -65
 B bench east -79 1 -63
@@ -1916,6 +1936,16 @@ B office_chair north -59 1 -58
 B office_chair north -55 1 -58
 B office_chair north -51 1 -58
 B office_chair north -47 1 -58
+J rec -58 1 -66
+J rec -55 1 -66
+J rec -52 1 -66
+J rec -49 1 -66
+J rec -46 1 -66
+J rec -58 1 -61
+J rec -55 1 -61
+J rec -52 1 -61
+J rec -49 1 -61
+J rec -46 1 -61
 B potted_plant east -60 1 -67
 B vending_machine east -60 1 -65
 B bench east -60 1 -63
@@ -1985,24 +2015,24 @@ B office_chair north -34 1 -58
 B office_chair north -31 1 -58
 B office_chair north -28 1 -58
 B office_chair north -25 1 -58
-J eat -40 1 -66
-J eat -37 1 -66
-J eat -34 1 -66
-J eat -31 1 -66
-J eat -28 1 -66
-J eat -25 1 -66
-J eat -40 1 -62
-J eat -37 1 -62
-J eat -34 1 -62
-J eat -31 1 -62
-J eat -28 1 -62
-J eat -25 1 -62
-J eat -40 1 -58
-J eat -37 1 -58
-J eat -34 1 -58
-J eat -31 1 -58
-J eat -28 1 -58
-J eat -25 1 -58
+J brief -40 1 -66
+J brief -37 1 -66
+J brief -34 1 -66
+J brief -31 1 -66
+J brief -28 1 -66
+J brief -25 1 -66
+J brief -40 1 -62
+J brief -37 1 -62
+J brief -34 1 -62
+J brief -31 1 -62
+J brief -28 1 -62
+J brief -25 1 -62
+J brief -40 1 -58
+J brief -37 1 -58
+J brief -34 1 -58
+J brief -31 1 -58
+J brief -28 1 -58
+J brief -25 1 -58
 B vending_machine east -41 1 -67
 B vending_machine east -41 1 -65
 B fridge east -41 1 -63
@@ -2305,6 +2335,16 @@ B office_chair north 63 1 -58
 B office_chair north 67 1 -58
 B office_chair north 71 1 -58
 B office_chair north 75 1 -58
+J rec 64 1 -66
+J rec 67 1 -66
+J rec 70 1 -66
+J rec 73 1 -66
+J rec 76 1 -66
+J rec 64 1 -61
+J rec 67 1 -61
+J rec 70 1 -61
+J rec 73 1 -61
+J rec 76 1 -61
 B potted_plant east 62 1 -67
 B vending_machine east 62 1 -65
 B bench east 62 1 -63
@@ -4951,6 +4991,9 @@ B bench north 33 1 -25
 B trash_bin north 35 1 -25
 B exit_sign south -5 5 -29
 B exit_sign south 5 5 -29
+J test 14 1 -128
+J test 33 1 -128
+J test 71 1 -128
 F floor_steel -3 0 -161 3 0 -25
 F air -3 1 -145 3 6 -145
 F floor_steel -3 0 -145 3 0 -145

@@ -64,69 +64,137 @@ public class Boxes {
 
     /** How a model is posed; angles in degrees. */
     public static class Pose {
-        float swing, headYaw, headPitch, age, attack;
+        float swing, walk, amount, headYaw, headPitch, age, attack, rotor, wheel;
         boolean alive, angry;
     }
 
-    /** swing in degrees moves legs and arms, headYaw/headPitch turn the head. */
-    public static void draw(String name, MatrixStack stack, IRenderTypeBuffer buffers, int light, int overlay,
-                            float swing, float headYaw, float headPitch) {
-        Pose pose = new Pose();
-        pose.swing = swing;
-        pose.headYaw = headYaw;
-        pose.headPitch = headPitch;
-        draw(name, stack, buffers, light, overlay, pose);
+    /** A still model. */
+    public static void draw(String name, MatrixStack stack, IRenderTypeBuffer buffers, int light, int overlay) {
+        draw(name, stack, buffers, light, overlay, new Pose());
     }
 
-    /** Parts: 1/2 legs, 3/4 arms, 5 head, 7 jaw, 8 tail; 0 does not move. */
+    /**
+     * Parts: 1/2 thighs, 11/12 shins, 3/4 upper arms, 13/14 forearms, 5 head, 7 jaw, 8 tail, 15 tail tip,
+     * 6 main rotor, 9 tail rotor, 10 wheels, 17 propellers (the pivotZ field holds their x); 0 does not move.
+     */
     public static void draw(String name, MatrixStack stack, IRenderTypeBuffer buffers, int light, int overlay, Pose pose) {
-        for (Box box : CACHE.computeIfAbsent(name, Boxes::load)) {
+        List<Box> boxes = CACHE.computeIfAbsent(name, Boxes::load);
+        for (Box box : boxes) {
             IVertexBuilder out = buffers.getBuffer(RenderType.entityCutoutNoCull(
                     MATERIALS.computeIfAbsent(box.material, m -> new ResourceLocation(ScpFacility.ID, "textures/entity/mat_" + m + ".png"))));
             stack.pushPose();
-            if (box.part != 0) animate(stack, box, pose);
+            if (box.part != 0) {
+                // a shin or forearm first follows the limb it hangs from
+                int parent = box.part >= 11 && box.part <= 15 ? box.part - 10 : 0;
+                if (parent != 0) {
+                    for (Box other : boxes) {
+                        if (other.part == parent) {
+                            animate(name, stack, other, pose);
+                            break;
+                        }
+                    }
+                }
+                animate(name, stack, box, pose);
+            }
             box(stack, out, box, light, overlay);
             stack.popPose();
         }
     }
 
-    private static void animate(MatrixStack stack, Box box, Pose pose) {
-        float idle = pose.alive ? MathHelper.sin(pose.age * 0.07F) * 5 : 0;
-        float strike = MathHelper.sin(pose.attack * (float) Math.PI);
+    private static void animate(String name, MatrixStack stack, Box box, Pose pose) {
         float x = 0;
         float y = 0;
-        switch (box.part) {
+        float z = 0;
+        float age = pose.age;
+        int part = box.part;
+        float side = part == 3 || part == 13 || part == 1 || part == 11 ? 1 : -1;
+        float breath = pose.alive ? MathHelper.sin(age * 0.07F) : 0;
+        float strike = MathHelper.sin(pose.attack * (float) Math.PI);
+        switch (part) {
             case 1:
-                x = pose.swing;
-                break;
             case 2:
-                x = -pose.swing;
+                x = side * pose.swing;
+                break;
+            case 11:
+            case 12:
+                // the knee bends while the leg comes forward
+                x = -Math.max(0, -side * MathHelper.sin(pose.walk * 0.6662F)) * pose.amount * 60;
                 break;
             case 3:
             case 4:
-                float side = box.part == 3 ? 1 : -1;
-                // angry ones reach forward, otherwise the arms swing with the walk
-                x = pose.angry ? 75 + MathHelper.sin(pose.age * 0.6F + side) * 12 : -side * pose.swing + side * idle;
-                x += strike * 55;
+                x = -side * pose.swing + side * breath * 4 + strike * 55;
+                if (!pose.alive) break;
+                if (name.equals("scp_096")) {
+                    // calm: hides its face and sobs; angry: flails
+                    x = pose.angry ? -20 + MathHelper.sin(age * 0.9F + side * 1.6F) * 75 : 25 + MathHelper.sin(age * 0.8F) * 2;
+                    z = pose.angry ? side * 20 : -side * 8;
+                } else if (name.equals("scp_049")) {
+                    // now and then raises a hand, as if examining somebody
+                    float raise = part == 3 ? Math.max(0, MathHelper.sin(age * 0.025F)) : 0;
+                    x = pose.angry ? 85 + strike * 30 : 18 - side * pose.swing * 0.3F + raise * 52;
+                } else if (name.equals("scp_106")) {
+                    x = (pose.angry ? 65 : 15) + MathHelper.sin(age * 0.05F + side) * 10 + strike * 40;
+                } else if (pose.angry) {
+                    x = 75 + MathHelper.sin(age * 0.6F + side) * 12 + strike * 55;
+                }
+                break;
+            case 13:
+            case 14:
+                if (!pose.alive) break;
+                if (name.equals("scp_096")) {
+                    x = pose.angry ? 30 + MathHelper.sin(age * 1.1F + side) * 25 : 145;
+                } else if (name.equals("scp_049")) {
+                    x = pose.angry ? 10 : 50;
+                } else {
+                    x = 12 + breath * 6 + Math.abs(pose.swing) * 0.4F + strike * 25;
+                }
                 break;
             case 5:
                 y = pose.headYaw;
-                x = pose.headPitch;
-                if (pose.alive) y += pose.angry ? MathHelper.sin(pose.age * 1.5F) * 7 : MathHelper.sin(pose.age * 0.03F) * 12;
+                x = pose.headPitch + breath * 2;
+                if (!pose.alive) break;
+                if (name.equals("scp_096")) {
+                    x = pose.angry ? 22 + MathHelper.sin(age * 0.7F) * 8 : -22 + MathHelper.sin(age * 0.8F) * 3;
+                    y = pose.angry ? MathHelper.sin(age * 1.9F) * 14 : y * 0.3F;
+                } else if (name.equals("scp_939")) {
+                    // hunts by sound: sweeps its head from side to side
+                    y += MathHelper.sin(age * 0.2F) * 15;
+                    x += MathHelper.sin(age * 0.11F) * 6;
+                } else if (name.equals("scp_106")) {
+                    z = MathHelper.sin(age * 0.04F) * 14;
+                } else {
+                    y += pose.angry ? MathHelper.sin(age * 1.5F) * 7 : MathHelper.sin(age * 0.03F) * 12;
+                }
                 break;
             case 7:
-                if (pose.alive) x = -(5 + MathHelper.sin(pose.age * 0.12F) * 5) - strike * 30 - (pose.angry ? 14 : 0);
+                if (pose.alive) x = -(5 + MathHelper.sin(age * 0.12F) * 5) - strike * 30 - (pose.angry ? 14 : 0);
                 break;
             case 8:
-                if (pose.alive) y = MathHelper.sin(pose.age * (pose.angry ? 0.35F : 0.09F)) * 18;
+            case 15:
+                if (pose.alive) y = MathHelper.sin(age * (pose.angry ? 0.35F : 0.09F) - (part == 15 ? 1.2F : 0)) * 18;
+                break;
+            case 6:
+                y = pose.rotor;
+                break;
+            case 9:
+                x = pose.rotor;
+                break;
+            case 10:
+                x = pose.wheel;
+                break;
+            case 17:
+                z = pose.rotor;
                 break;
             default:
                 return;
         }
-        stack.translate(0, box.pivotY, box.pivotZ);
+        float px = part == 17 ? box.pivotZ : 0;
+        float pz = part == 17 ? 0 : box.pivotZ;
+        stack.translate(px, box.pivotY, pz);
+        if (z != 0) stack.mulPose(Vector3f.ZP.rotationDegrees(z));
         if (y != 0) stack.mulPose(Vector3f.YP.rotationDegrees(y));
         if (x != 0) stack.mulPose(Vector3f.XP.rotationDegrees(x));
-        stack.translate(0, -box.pivotY, -box.pivotZ);
+        stack.translate(-px, -box.pivotY, -pz);
     }
 
     private static void box(MatrixStack stack, IVertexBuilder out, Box box, int light, int overlay) {
@@ -147,7 +215,9 @@ public class Boxes {
         float wide = Math.abs(p[3] - p[0]) + Math.abs(p[4] - p[1]) + Math.abs(p[5] - p[2]);
         float high = Math.abs(p[9] - p[0]) + Math.abs(p[10] - p[1]) + Math.abs(p[11] - p[2]);
         for (int i = 0; i < 4; i++) {
-            out.vertex(pose, p[i * 3], p[i * 3 + 1], p[i * 3 + 2]).color(box.r, box.g, box.bl, 255)
+            float shade = ny > 0 ? 1.08F : ny < 0 ? 0.68F : i < 2 ? 1.0F : 0.78F;
+            out.vertex(pose, p[i * 3], p[i * 3 + 1], p[i * 3 + 2])
+                    .color(Math.min(255, (int) (box.r * shade)), (int) Math.min(255, box.g * shade), (int) Math.min(255, box.bl * shade), 255)
                     .uv(i == 1 || i == 2 ? wide : 0, i > 1 ? high : 0).overlayCoords(overlay).uv2(light)
                     .normal(normal, nx, ny, nz).endVertex();
         }

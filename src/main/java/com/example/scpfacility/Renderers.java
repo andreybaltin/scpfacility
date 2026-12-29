@@ -38,7 +38,9 @@ public class Renderers {
             }
             int overlay = entity.hurtTime > 0 ? OverlayTexture.pack(OverlayTexture.u(0), OverlayTexture.v(true)) : OverlayTexture.NO_OVERLAY;
             Boxes.Pose pose = new Boxes.Pose();
-            pose.swing = MathHelper.cos(walk * 0.6662F) * Math.min(amount, 1) * 45;
+            pose.walk = walk;
+            pose.amount = Math.min(amount, 1);
+            pose.swing = MathHelper.cos(walk * 0.6662F) * pose.amount * 45;
             pose.headYaw = MathHelper.clamp(body - head, -45, 45);
             pose.headPitch = -MathHelper.lerp(partial, entity.xRotO, entity.xRot);
             // SCP-173 is a statue: nothing on it ever moves
@@ -69,7 +71,8 @@ public class Renderers {
             stack.pushPose();
             stack.mulPose(Vector3f.YP.rotationDegrees(180 - yaw));
             float rotor = vehicle.getPassengers().isEmpty() ? 0 : (vehicle.tickCount + partial) * 47;
-            VehicleRenderer.drawModel(vehicle.model().id(), stack, buffers, light, OverlayTexture.NO_OVERLAY, rotor);
+            float wheel = MathHelper.lerp(partial, vehicle.wheelO, vehicle.wheel);
+            VehicleRenderer.drawModel(vehicle.model().id(), stack, buffers, light, OverlayTexture.NO_OVERLAY, rotor, wheel);
             stack.popPose();
             super.render(vehicle, yaw, partial, stack, buffers, light);
         }
