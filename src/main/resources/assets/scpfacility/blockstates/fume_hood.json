@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/fume_hood"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/fume_hood",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/fume_hood",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/fume_hood",
+   "y": 270
+  }
+ }
+}

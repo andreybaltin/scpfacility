@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/water_cooler"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/water_cooler",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/water_cooler",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/water_cooler",
+   "y": 270
+  }
+ }
+}

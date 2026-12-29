@@ -48,4 +48,6 @@ grep 'intruders=' server.log | tail -n 1 | grep -q 'intruders=0 '
 grep -qE 'prisoners_in_cells=[1-9]' server.log
 # the staff are at work and the anomalies are still in their chambers
 grep -qE 'working=([5-9]|[1-9][0-9])' server.log
+# some are asleep or sitting at a table
+grep -qE 'resting=([3-9]|[1-9][0-9])' server.log
 grep 'intruders=' server.log | tail -n 1 | grep -q 'contained=16'

@@ -87,7 +87,7 @@ public class Registry {
         block("locker", new DecorBlock(metal().noOcclusion(), 0, 0, 3, 16, 16, 16));
         block("crate", new DecorBlock(metal().noOcclusion(), 1, 0, 1, 15, 14, 15));
         block("filing_cabinet", new DecorBlock(metal().noOcclusion(), 2, 0, 2, 14, 16, 14));
-        block("medical_bed", new DecorBlock(metal().noOcclusion(), 1, 0, 0, 15, 11, 16));
+        block("medical_bed", new LongBlock(net.minecraft.block.AbstractBlock.Properties.of(net.minecraft.block.material.Material.METAL).strength(2.0F, 6.0F).noOcclusion(), 11));
         block("warning_sign", new DecorBlock(metal().noOcclusion(), 2, 2, 15, 14, 14, 16));
         block("extinguisher", new DecorBlock(metal().noOcclusion(), 5, 1, 10, 11, 15, 16));
         block("ceiling_panel", new FixtureBlock(metal().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion(), false, 7, 2));

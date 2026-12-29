@@ -1,19 +1,34 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "scpfacility:block/medical_bed"
-    },
-    "facing=east": {
-      "model": "scpfacility:block/medical_bed",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "scpfacility:block/medical_bed",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "scpfacility:block/medical_bed",
-      "y": 270
-    }
+ "variants": {
+  "facing=north,head=false": {
+   "model": "scpfacility:block/medical_bed_foot"
+  },
+  "facing=north,head=true": {
+   "model": "scpfacility:block/medical_bed_head"
+  },
+  "facing=east,head=false": {
+   "model": "scpfacility:block/medical_bed_foot",
+   "y": 90
+  },
+  "facing=east,head=true": {
+   "model": "scpfacility:block/medical_bed_head",
+   "y": 90
+  },
+  "facing=south,head=false": {
+   "model": "scpfacility:block/medical_bed_foot",
+   "y": 180
+  },
+  "facing=south,head=true": {
+   "model": "scpfacility:block/medical_bed_head",
+   "y": 180
+  },
+  "facing=west,head=false": {
+   "model": "scpfacility:block/medical_bed_foot",
+   "y": 270
+  },
+  "facing=west,head=true": {
+   "model": "scpfacility:block/medical_bed_head",
+   "y": 270
   }
+ }
 }

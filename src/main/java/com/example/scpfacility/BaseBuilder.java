@@ -152,6 +152,12 @@ public class BaseBuilder {
                 else if (placed.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                     placed = placed.setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
                 }
+                if (named instanceof LongBlock) {
+                    world.setBlock(at(p, 3), placed, 18);
+                    world.setBlock(at(p, 3).relative(facing), placed.setValue(LongBlock.HEAD, true), 18);
+                    data.addPoint(p[1].equals("bunk_bed") ? "bed" : "medbed", at(p, 3));
+                    break;
+                }
                 world.setBlock(at(p, 3), placed, 3);
                 break;
             }

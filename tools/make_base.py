@@ -41,12 +41,20 @@ def furnish(kind,x1,z1,x2,z2):
         row(['monitor_wall'],z1,y=2,gap=2); row(['control_desk'],z1+4,gap=2); row(['office_chair'],z1+5,'north',gap=2); row(['server_rack'],z1+11,gap=2)
         for dx in (-3,0,3): add(f'K {(x1+x2)//2+dx} 1 {z1+2} south')
     elif kind=='barracks':
-        for z in (z1,z1+4,z1+8): row(['bunk_bed','locker'],z,gap=2)
+        for z in (z1,z1+4,z1+8):
+            for i,x in enumerate(range(x1+1,x2,2)):
+                if i%2==0: B('bunk_bed','north',x,1,z+1)
+                else: B('locker','south',x,1,z)
         row(['ammo_crate'],z1+12,gap=3)
     elif kind=='med':
-        row(['medical_bed'],z1+1,gap=3); row(['medical_bed'],z1+7,gap=3); row(['filing_cabinet','sink'],z1+12,gap=4)
+        for z in (z1+1,z1+7):
+            for x in range(x1+1,x2,3): B('medical_bed','north',x,1,z+1)
+        row(['filing_cabinet','sink'],z1+12,gap=4)
     elif kind=='living':
-        for z in (z1,z1+5): row(['bunk_bed','locker','sofa'],z,gap=3)
+        for z in (z1,z1+5):
+            for i,x in enumerate(range(x1+1,x2,3)):
+                if i%3==0 or i%3==1: B('bunk_bed','north',x,1,z+1)
+                else: B('sofa','south',x,1,z)
         row(['office_table'],z1+10,gap=4); row(['office_chair'],z1+11,'north',gap=4)
     elif kind=='canteen':
         for z in (z1+2,z1+6,z1+10): row(['office_table'],z,gap=3); row(['office_chair'],z+1,'north',gap=3)
@@ -82,17 +90,38 @@ def stations(kind,x1,z1,x2,z2):
     mx=(x1+x2)//2
     def at(role,*cells):
         for x,z in cells: J(role,x,z)
-    if kind=='lab': at('scientist',(x1+1,z1+1),(x1+4,z1+1),(x1+7,z1+1),(x1+1,z1+5))
+    if kind=='lab': at('scientist',(x1+1,z1+1),(x1+7,z1+1)); seats('scientist',z1+7,range(x1+1,x2,4))
     elif kind=='control': at('scientist',(x1+1,z1+3),(x1+5,z1+3),(x2-4,z1+3)); at('guard',(x1+2,z1+1)); at('engineer',(x1+1,z1+12))
     elif kind=='server': at('engineer',(x1+1,z1+2)); at('scientist',(x1+3,z1+6))
-    elif kind=='office': at('scientist',(x1+1,z1+2),(x1+5,z1+7))
-    elif kind=='med': at('medic',(x1+1,z1+2),(x1+4,z1+8))
+    elif kind=='office': seats('scientist',z1+2,range(x1+1,x2,4)); seats('scientist',z1+7,range(x1+1,x2,8))
+    elif kind=='med': at('medic',(x1+2,z1+2),(x1+5,z1+8))
     elif kind=='store': at('engineer',(x1+1,z1+1)); at('guard',(x1+4,z1+6))
     elif kind=='armory': at('mtf',(x1+1,z1+1),(x1+5,z1+7)); at('guard',(x1+3,z1+1))
-    elif kind=='barracks': at('mtf',(x1+1,z1+1),(x1+5,z1+5))
+    elif kind=='barracks': at('mtf',(x1+2,z1+1),(x1+6,z1+5))
     elif kind=='power': at('engineer',(x1+1,z1+3),(x1+5,z1+9))
     elif kind=='chem': at('scientist',(x1+1,z1+1),(x1+4,z1+7))
+    elif kind=='canteen':
+        for z in (z1+3,z1+7,z1+11): seats('eat',z,range(x1+1,x2,3))
     elif kind=='workshop': at('mechanic',(x1+1,z1+1),(x1+5,z1+1)); at('engineer',(x1+3,z1+5))
+def seats(role,z,xs):
+    for x in xs: J(role,x,z)
+def side(x1,z1,x2,z2,left,right):
+    for names,x,f in ((left,x1,'east'),(right,x2,'west')):
+        for i,n in enumerate(names):
+            if n: B(n,f,x,3 if n in ('wall_clock','first_aid','whiteboard','notice_board','fire_cabinet') else 1,z1+2+i*2)
+SIDES={'lab':(['whiteboard','specimen_tank','specimen_tank','fume_hood','fume_hood','trash_bin'],['wall_clock','gas_cylinders','fridge',None,'first_aid','biohazard_barrel']),
+ 'office':(['notice_board','water_cooler','potted_plant','archive_shelf','archive_shelf','trash_bin'],['wall_clock','potted_plant','bench','whiteboard','water_cooler']),
+ 'med':(['first_aid','fridge','water_cooler',None,'trash_bin'],['wall_clock','potted_plant','bench','first_aid']),
+ 'canteen':(['vending_machine','vending_machine','fridge','fridge','water_cooler','trash_bin'],['wall_clock','potted_plant','bench','bench','potted_plant','trash_bin']),
+ 'living':(['potted_plant','vending_machine','bench','notice_board','water_cooler'],['wall_clock','bench','potted_plant','trash_bin']),
+ 'barracks':(['whiteboard','water_cooler','bench','bench','first_aid'],['wall_clock','notice_board','fire_cabinet','trash_bin']),
+ 'armory':(['fire_cabinet','bench','first_aid'],['wall_clock','road_barrier','road_barrier']),
+ 'store':(['gas_cylinders','gas_cylinders',None,'fire_cabinet'],['archive_shelf','archive_shelf','road_barrier','trash_bin']),
+ 'power':(['fire_cabinet','gas_cylinders','road_barrier','road_barrier'],['first_aid','gas_cylinders','gas_cylinders']),
+ 'chem':(['biohazard_barrel','biohazard_barrel','gas_cylinders','fume_hood','fire_cabinet'],['first_aid','specimen_tank','specimen_tank','road_barrier']),
+ 'reactor':(['fire_cabinet','road_barrier','gas_cylinders'],['first_aid','road_barrier','biohazard_barrel']),
+ 'server':(['fire_cabinet','trash_bin'],['wall_clock','water_cooler']),
+ 'workshop':(['gas_cylinders','fire_cabinet','trash_bin'],['wall_clock','archive_shelf','road_barrier'])}
 def door(x,z,level,name,wide):
     if wide:
         F('air',x-1,1,z,x+1,3,z); add(f'D south {level} {x} 1 {z} {name}')
@@ -149,7 +178,7 @@ for r,row in enumerate(PLAN_ROWS):
                 F('wall_hazard',left,1,z1,left,H,wall); F('wall_hazard',right,1,z1,right,H,wall); F('wall_hazard',left+1,1,wall,right-1,H,wall)
                 F('floor_steel',left+1,0,z1,right-1,0,z2)
                 door(mid,wall,3,f'Камера {cells}',False); F('cell_glass',mid+1,2,wall,mid+1,2,wall)
-                B('bunk_bed','south',left+1,1,z1); B('cell_toilet','south',right-1,1,z1)
+                B('bunk_bed','north',left+1,1,z1+1); B('cell_toilet','south',right-1,1,z1)
                 add(f'B waypoint_cell north {mid} 1 {wall-3}'); F('lamp',mid,H+1,z1+6,mid,H+1,z1+6)
                 add(f'T {mid-1} 2 {c1} Камера {cells}|Допуск 3')
                 add(f'C {mid} {H} {z1+1} south Камера {cells}')
@@ -164,9 +193,11 @@ for r,row in enumerate(PLAN_ROWS):
             for x in range(a+2,b-1,2): B('monitor_wall','south',x,2,z1); B('monitor_wall','south',x,3,z1)
             for z,y in ((z1+4,1),(z1+8,1)):
                 for x in range(a+4,b-3,3):
-                    B('control_desk','south',x,y,z); B('office_chair','north',x,y,z+1); J('scientist',x+1,z+1)
+                    B('control_desk','south',x,y,z); B('office_chair','north',x,y,z+1); J('scientist',x,z+1)
                 for x in (mid-6,mid,mid+6): add(f'K {x+1} 1 {z} south')
             for k in range(3): B('server_rack','east',a+1,1,z1+3+k*3); B('server_rack','west',b-1,1,z1+9+k*2)
+            for x,n in ((a+2,'water_cooler'),(a+4,'potted_plant'),(mid-7,'whiteboard'),(mid+7,'notice_board'),(b-4,'potted_plant'),(b-2,'fire_cabinet')):
+                B(n,'north',x,3 if n in ('whiteboard','notice_board','fire_cabinet') else 1,z2)
             J('guard',mid-3,z2-1); J('guard',mid+3,z2-1); J('engineer',a+2,z1+4)
             add(f'C {a+2} {H} {z2} north Пункт управления'); add(f'T {mid+3} 2 {c1} ПУНКТ|УПРАВЛЕНИЯ|Допуск 4'); add(f'S {a+2} 4 {z1+1} south')
             continue
@@ -182,7 +213,9 @@ for r,row in enumerate(PLAN_ROWS):
             add(f'N npc_mechanic {a+3} 1 {z1+12}')
         else:
             wide=kind in ('control','reactor','barracks','store','canteen')
-            door(mid,wall,level,name,wide); lights(a+1,z1,b-1,z2); furnish(kind,a+1,z1,b-1,z2); stations(kind,a+1,z1,b-1,z2)
+            door(mid,wall,level,name,wide); lights(a+1,z1,b-1,z2); furnish(kind,a+1,z1,b-1,z2); stations(kind,a+1,z1,b-1,z2); side(a+1,z1,b-1,z2,*SIDES.get(kind,((),())))
+            if level<=2 and kind in ('living','canteen','office'):
+                for x in range(a+3,b-2,3): J('shelter',x,z2-1)
             add(f'C {a+2} {H} {z2} north {name}')
         add(f'T {mid+2} 2 {c1} {name}|Допуск {level}')
         add(f'S {a+2} 4 {z1} south')
@@ -193,6 +226,19 @@ for r,row in enumerate(PLAN_ROWS):
     for x in range(WX1+5,WX2-3,10): F('lamp',x,H+1,(c1+c2)//2,x,H+1,(c1+c2)//2)
     for x,f,n in [(WX1+1,'east','запад'),(WX2-1,'west','восток')]: add(f'C {x} {H} {(c1+c2)//2} {f} Коридор {r+1} {n}')
     add(f'B waypoint_patrol north -40 1 {(c1+c2)//2}'); add(f'B waypoint_patrol north 40 1 {(c1+c2)//2}'); add(f'B waypoint_patrol north 0 1 {(c1+c2)//2}')
+# corridor dressing: pipes under the ceiling, steel columns, benches
+for r in range(ROOMS):
+    c1=NZ+1+r*STEP+DEPTH+1; c2=c1+CORR-1
+    for x in range(WX1+1,WX2):
+        if -4<=x<=4 or (r==5 and x>40): continue
+        B('ceiling_pipes','north',x,H,c1+1); B('ceiling_duct','north',x,H,c2)
+    for x in (-61,-42,-23,23,42,61):
+        if r==5 and x>40: continue
+        for y in range(1,H):
+            B('support_column','south',x,y,c1); B('support_column','north',x,y,c2)
+    for x in (-33,33):
+        if r: B('bench','north',x,1,c2); B('trash_bin','north',x+2,1,c2)
+    for x in (-5,5): B('exit_sign','south',x,5,c1)
 # central corridor: open all the way from the entrance to the north
 F('floor_steel',-3,0,NZ+1,3,0,SZ-1)
 for r in range(ROOMS):

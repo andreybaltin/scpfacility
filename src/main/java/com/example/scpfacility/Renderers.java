@@ -47,8 +47,22 @@ public class Renderers {
 
     public static class Staff extends BipedRenderer<NpcEntity, BipedModel<NpcEntity>> {
         public Staff(EntityRendererManager manager) {
-            super(manager, new BipedModel<>(0.0F), 0.5F);
+            super(manager, new BipedModel<NpcEntity>(0.0F) {
+                @Override
+                public void setupAnim(NpcEntity npc, float a, float b, float c, float d, float e) {
+                    riding = npc.sitting();
+                    super.setupAnim(npc, a, b, c, d, e);
+                }
+            }, 0.5F);
             addLayer(new BipedArmorLayer<>(this, new BipedModel<>(0.5F), new BipedModel<>(1.0F)));
+        }
+
+        @Override
+        public void render(NpcEntity npc, float yaw, float partial, MatrixStack stack, IRenderTypeBuffer buffers, int light) {
+            stack.pushPose();
+            if (npc.sitting()) stack.translate(0, -0.22, 0);
+            super.render(npc, yaw, partial, stack, buffers, light);
+            stack.popPose();
         }
 
         @Override

@@ -158,6 +158,7 @@ public class AnomalyEntity extends CreatureEntity {
             // it got out of the chamber
             home = null;
             FacilityData.get((ServerWorld) level).setAlarm(true);
+            FacilityData.get((ServerWorld) level).report(blockPosition());
         }
         if (kind == Kind.SCP_173) {
             boolean before = watched;

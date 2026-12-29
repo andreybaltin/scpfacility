@@ -11,7 +11,11 @@
    ],
    "conditions": [
     {
-     "condition": "minecraft:survives_explosion"
+     "condition": "minecraft:block_state_property",
+     "block": "scpfacility:bunk_bed",
+     "properties": {
+      "head": "false"
+     }
     }
    ]
   }

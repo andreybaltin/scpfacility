@@ -325,7 +325,7 @@ F floor_steel -79 0 -138 -75 0 -123
 F air -77 1 -122 -77 2 -122
 H south 3 -77 1 -122 Камера 1
 F cell_glass -76 2 -122 -76 2 -122
-B bunk_bed south -79 1 -138
+B bunk_bed north -79 1 -137
 B cell_toilet south -75 1 -138
 B waypoint_cell north -77 1 -125
 F lamp -77 7 -132 -77 7 -132
@@ -339,7 +339,7 @@ F floor_steel -73 0 -138 -68 0 -123
 F air -71 1 -122 -71 2 -122
 H south 3 -71 1 -122 Камера 2
 F cell_glass -70 2 -122 -70 2 -122
-B bunk_bed south -73 1 -138
+B bunk_bed north -73 1 -137
 B cell_toilet south -68 1 -138
 B waypoint_cell north -71 1 -125
 F lamp -71 7 -132 -71 7 -132
@@ -353,7 +353,7 @@ F floor_steel -66 0 -138 -62 0 -123
 F air -64 1 -122 -64 2 -122
 H south 3 -64 1 -122 Камера 3
 F cell_glass -63 2 -122 -63 2 -122
-B bunk_bed south -66 1 -138
+B bunk_bed north -66 1 -137
 B cell_toilet south -62 1 -138
 B waypoint_cell north -64 1 -125
 F lamp -64 7 -132 -64 7 -132
@@ -367,7 +367,7 @@ F floor_steel -60 0 -138 -56 0 -123
 F air -58 1 -122 -58 2 -122
 H south 3 -58 1 -122 Камера 4
 F cell_glass -57 2 -122 -57 2 -122
-B bunk_bed south -60 1 -138
+B bunk_bed north -60 1 -137
 B cell_toilet south -56 1 -138
 B waypoint_cell north -58 1 -125
 F lamp -58 7 -132 -58 7 -132
@@ -381,7 +381,7 @@ F floor_steel -54 0 -138 -49 0 -123
 F air -52 1 -122 -52 2 -122
 H south 3 -52 1 -122 Камера 5
 F cell_glass -51 2 -122 -51 2 -122
-B bunk_bed south -54 1 -138
+B bunk_bed north -54 1 -137
 B cell_toilet south -49 1 -138
 B waypoint_cell north -52 1 -125
 F lamp -52 7 -132 -52 7 -132
@@ -395,7 +395,7 @@ F floor_steel -47 0 -138 -43 0 -123
 F air -45 1 -122 -45 2 -122
 H south 3 -45 1 -122 Камера 6
 F cell_glass -44 2 -122 -44 2 -122
-B bunk_bed south -47 1 -138
+B bunk_bed north -47 1 -137
 B cell_toilet south -43 1 -138
 B waypoint_cell north -45 1 -125
 F lamp -45 7 -132 -45 7 -132
@@ -409,7 +409,7 @@ F floor_steel -41 0 -138 -37 0 -123
 F air -39 1 -122 -39 2 -122
 H south 3 -39 1 -122 Камера 7
 F cell_glass -38 2 -122 -38 2 -122
-B bunk_bed south -41 1 -138
+B bunk_bed north -41 1 -137
 B cell_toilet south -37 1 -138
 B waypoint_cell north -39 1 -125
 F lamp -39 7 -132 -39 7 -132
@@ -423,7 +423,7 @@ F floor_steel -35 0 -138 -30 0 -123
 F air -33 1 -122 -33 2 -122
 H south 3 -33 1 -122 Камера 8
 F cell_glass -32 2 -122 -32 2 -122
-B bunk_bed south -35 1 -138
+B bunk_bed north -35 1 -137
 B cell_toilet south -30 1 -138
 B waypoint_cell north -33 1 -125
 F lamp -33 7 -132 -33 7 -132
@@ -437,7 +437,7 @@ F floor_steel -28 0 -138 -24 0 -123
 F air -26 1 -122 -26 2 -122
 H south 3 -26 1 -122 Камера 9
 F cell_glass -25 2 -122 -25 2 -122
-B bunk_bed south -28 1 -138
+B bunk_bed north -28 1 -137
 B cell_toilet south -24 1 -138
 B waypoint_cell north -26 1 -125
 F lamp -26 7 -132 -26 7 -132
@@ -451,7 +451,7 @@ F floor_steel -22 0 -138 -18 0 -123
 F air -20 1 -122 -20 2 -122
 H south 3 -20 1 -122 Камера 10
 F cell_glass -19 2 -122 -19 2 -122
-B bunk_bed south -22 1 -138
+B bunk_bed north -22 1 -137
 B cell_toilet south -18 1 -138
 B waypoint_cell north -20 1 -125
 F lamp -20 7 -132 -20 7 -132
@@ -465,7 +465,7 @@ F floor_steel -16 0 -138 -11 0 -123
 F air -14 1 -122 -14 2 -122
 H south 3 -14 1 -122 Камера 11
 F cell_glass -13 2 -122 -13 2 -122
-B bunk_bed south -16 1 -138
+B bunk_bed north -16 1 -137
 B cell_toilet south -11 1 -138
 B waypoint_cell north -14 1 -125
 F lamp -14 7 -132 -14 7 -132
@@ -479,7 +479,7 @@ F floor_steel -9 0 -138 -5 0 -123
 F air -7 1 -122 -7 2 -122
 H south 3 -7 1 -122 Камера 12
 F cell_glass -6 2 -122 -6 2 -122
-B bunk_bed south -9 1 -138
+B bunk_bed north -9 1 -137
 B cell_toilet south -5 1 -138
 B waypoint_cell north -7 1 -125
 F lamp -7 7 -132 -7 7 -132
@@ -521,9 +521,22 @@ B shelf south 11 1 -127
 B shelf south 16 1 -127
 B shelf south 21 1 -127
 J scientist 6 1 -137
-J scientist 9 1 -137
 J scientist 12 1 -137
-J scientist 6 1 -133
+J scientist 6 1 -131
+J scientist 10 1 -131
+J scientist 14 1 -131
+J scientist 18 1 -131
+B whiteboard east 5 3 -136
+B specimen_tank east 5 1 -134
+B specimen_tank east 5 1 -132
+B fume_hood east 5 1 -130
+B fume_hood east 5 1 -128
+B trash_bin east 5 1 -126
+B wall_clock west 22 3 -136
+B gas_cylinders west 22 1 -134
+B fridge west 22 1 -132
+B first_aid west 22 3 -128
+B biohazard_barrel west 22 1 -126
 C 6 6 -123 north Лаборатория 1
 T 15 2 -121 Лаборатория 1|Допуск 3
 S 6 4 -138 south
@@ -562,9 +575,22 @@ B shelf south 30 1 -127
 B shelf south 35 1 -127
 B shelf south 40 1 -127
 J scientist 25 1 -137
-J scientist 28 1 -137
 J scientist 31 1 -137
-J scientist 25 1 -133
+J scientist 25 1 -131
+J scientist 29 1 -131
+J scientist 33 1 -131
+J scientist 37 1 -131
+B whiteboard east 24 3 -136
+B specimen_tank east 24 1 -134
+B specimen_tank east 24 1 -132
+B fume_hood east 24 1 -130
+B fume_hood east 24 1 -128
+B trash_bin east 24 1 -126
+B wall_clock west 41 3 -136
+B gas_cylinders west 41 1 -134
+B fridge west 41 1 -132
+B first_aid west 41 3 -128
+B biohazard_barrel west 41 1 -126
 C 25 6 -123 north Лаборатория 2
 T 34 2 -121 Лаборатория 2|Допуск 3
 S 25 4 -138 south
@@ -629,7 +655,22 @@ B filing_cabinet south 54 1 -138
 B filing_cabinet south 56 1 -138
 B filing_cabinet south 58 1 -138
 J scientist 44 1 -136
-J scientist 48 1 -131
+J scientist 48 1 -136
+J scientist 52 1 -136
+J scientist 56 1 -136
+J scientist 44 1 -131
+J scientist 52 1 -131
+B notice_board east 43 3 -136
+B water_cooler east 43 1 -134
+B potted_plant east 43 1 -132
+B archive_shelf east 43 1 -130
+B archive_shelf east 43 1 -128
+B trash_bin east 43 1 -126
+B wall_clock west 60 3 -136
+B potted_plant west 60 1 -134
+B bench west 60 1 -132
+B whiteboard west 60 3 -130
+B water_cooler west 60 1 -128
 C 44 6 -123 north Архив
 T 53 2 -121 Архив|Допуск 3
 S 44 4 -138 south
@@ -668,9 +709,22 @@ B shelf south 68 1 -127
 B shelf south 73 1 -127
 B shelf south 78 1 -127
 J scientist 63 1 -137
-J scientist 66 1 -137
 J scientist 69 1 -137
-J scientist 63 1 -133
+J scientist 63 1 -131
+J scientist 67 1 -131
+J scientist 71 1 -131
+J scientist 75 1 -131
+B whiteboard east 62 3 -136
+B specimen_tank east 62 1 -134
+B specimen_tank east 62 1 -132
+B fume_hood east 62 1 -130
+B fume_hood east 62 1 -128
+B trash_bin east 62 1 -126
+B wall_clock west 79 3 -136
+B gas_cylinders west 79 1 -134
+B fridge west 79 1 -132
+B first_aid west 79 3 -128
+B biohazard_barrel west 79 1 -126
 C 63 6 -123 north Секретный блок
 T 72 2 -121 Секретный блок|Допуск 5
 S 63 4 -138 south
@@ -829,6 +883,10 @@ B server_rack south -47 1 -106
 B server_rack south -45 1 -106
 J engineer -59 1 -113
 J scientist -57 1 -109
+B fire_cabinet east -60 3 -113
+B trash_bin east -60 1 -111
+B wall_clock west -43 3 -113
+B water_cooler west -43 1 -111
 C -59 6 -100 north Серверная
 T -50 2 -98 Серверная|Допуск 4
 S -59 4 -115 south
@@ -893,7 +951,22 @@ B filing_cabinet south -30 1 -115
 B filing_cabinet south -28 1 -115
 B filing_cabinet south -26 1 -115
 J scientist -40 1 -113
-J scientist -36 1 -108
+J scientist -36 1 -113
+J scientist -32 1 -113
+J scientist -28 1 -113
+J scientist -40 1 -108
+J scientist -32 1 -108
+B notice_board east -41 3 -113
+B water_cooler east -41 1 -111
+B potted_plant east -41 1 -109
+B archive_shelf east -41 1 -107
+B archive_shelf east -41 1 -105
+B trash_bin east -41 1 -103
+B wall_clock west -24 3 -113
+B potted_plant west -24 1 -111
+B bench west -24 1 -109
+B whiteboard west -24 3 -107
+B water_cooler west -24 1 -105
 C -40 6 -100 north Администрация
 T -31 2 -98 Администрация|Допуск 4
 S -40 4 -115 south
@@ -958,7 +1031,27 @@ B filing_cabinet south -11 1 -115
 B filing_cabinet south -9 1 -115
 B filing_cabinet south -7 1 -115
 J scientist -21 1 -113
-J scientist -17 1 -108
+J scientist -17 1 -113
+J scientist -13 1 -113
+J scientist -9 1 -113
+J scientist -21 1 -108
+J scientist -13 1 -108
+B notice_board east -22 3 -113
+B water_cooler east -22 1 -111
+B potted_plant east -22 1 -109
+B archive_shelf east -22 1 -107
+B archive_shelf east -22 1 -105
+B trash_bin east -22 1 -103
+B wall_clock west -5 3 -113
+B potted_plant west -5 1 -111
+B bench west -5 1 -109
+B whiteboard west -5 3 -107
+B water_cooler west -5 1 -105
+J shelter -20 1 -101
+J shelter -17 1 -101
+J shelter -14 1 -101
+J shelter -11 1 -101
+J shelter -8 1 -101
 C -21 6 -100 north Офисы
 T -12 2 -98 Офисы|Допуск 2
 S -21 4 -115 south
@@ -1075,6 +1168,12 @@ J engineer 13 1 -103
 J engineer 13 1 -113
 J scientist 6 1 -114
 J scientist 12 1 -114
+B fire_cabinet east 5 3 -113
+B road_barrier east 5 1 -111
+B gas_cylinders east 5 1 -109
+B first_aid west 22 3 -113
+B road_barrier west 22 1 -111
+B biohazard_barrel west 22 1 -109
 C 6 6 -100 north Реактор
 T 15 2 -98 Реактор|Допуск 4
 S 6 4 -115 south
@@ -1108,6 +1207,13 @@ B barrel_red south 33 1 -102
 B barrel_red south 37 1 -102
 J engineer 25 1 -112
 J engineer 29 1 -106
+B fire_cabinet east 24 3 -113
+B gas_cylinders east 24 1 -111
+B road_barrier east 24 1 -109
+B road_barrier east 24 1 -107
+B first_aid west 41 3 -113
+B gas_cylinders west 41 1 -111
+B gas_cylinders west 41 1 -109
 C 25 6 -100 north Генераторы
 T 34 2 -98 Генераторы|Допуск 3
 S 25 4 -115 south
@@ -1143,6 +1249,12 @@ N npc_mechanic 47 1 -105
 J mechanic 44 1 -114
 J mechanic 48 1 -114
 J engineer 46 1 -110
+B gas_cylinders east 43 1 -113
+B fire_cabinet east 43 3 -111
+B trash_bin east 43 1 -109
+B wall_clock west 60 3 -113
+B archive_shelf west 60 1 -111
+B road_barrier west 60 1 -109
 C 44 6 -100 north Мастерская
 T 53 2 -98 Мастерская|Допуск 2
 S 44 4 -115 south
@@ -1194,6 +1306,13 @@ B pallet_boxes south 71 1 -103
 B barrel_yellow south 75 1 -103
 J engineer 63 1 -114
 J guard 66 1 -109
+B gas_cylinders east 62 1 -113
+B gas_cylinders east 62 1 -111
+B fire_cabinet east 62 3 -107
+B archive_shelf west 79 1 -113
+B archive_shelf west 79 1 -111
+B road_barrier west 79 1 -109
+B trash_bin west 79 1 -107
 C 63 6 -100 north Склад материалов
 T 72 2 -98 Склад материалов|Допуск 2
 S 63 4 -115 south
@@ -1267,29 +1386,29 @@ F lamp -71 7 -78 -71 7 -78
 F lamp -65 7 -90 -65 7 -90
 F lamp -65 7 -84 -65 7 -84
 F lamp -65 7 -78 -65 7 -78
-B bunk_bed south -78 1 -92
+B bunk_bed north -78 1 -91
 B locker south -76 1 -92
-B bunk_bed south -74 1 -92
+B bunk_bed north -74 1 -91
 B locker south -72 1 -92
-B bunk_bed south -70 1 -92
+B bunk_bed north -70 1 -91
 B locker south -68 1 -92
-B bunk_bed south -66 1 -92
+B bunk_bed north -66 1 -91
 B locker south -64 1 -92
-B bunk_bed south -78 1 -88
+B bunk_bed north -78 1 -87
 B locker south -76 1 -88
-B bunk_bed south -74 1 -88
+B bunk_bed north -74 1 -87
 B locker south -72 1 -88
-B bunk_bed south -70 1 -88
+B bunk_bed north -70 1 -87
 B locker south -68 1 -88
-B bunk_bed south -66 1 -88
+B bunk_bed north -66 1 -87
 B locker south -64 1 -88
-B bunk_bed south -78 1 -84
+B bunk_bed north -78 1 -83
 B locker south -76 1 -84
-B bunk_bed south -74 1 -84
+B bunk_bed north -74 1 -83
 B locker south -72 1 -84
-B bunk_bed south -70 1 -84
+B bunk_bed north -70 1 -83
 B locker south -68 1 -84
-B bunk_bed south -66 1 -84
+B bunk_bed north -66 1 -83
 B locker south -64 1 -84
 B ammo_crate south -78 1 -80
 B ammo_crate south -75 1 -80
@@ -1297,8 +1416,17 @@ B ammo_crate south -72 1 -80
 B ammo_crate south -69 1 -80
 B ammo_crate south -66 1 -80
 B ammo_crate south -63 1 -80
-J mtf -78 1 -91
-J mtf -74 1 -87
+J mtf -77 1 -91
+J mtf -73 1 -87
+B whiteboard east -79 3 -90
+B water_cooler east -79 1 -88
+B bench east -79 1 -86
+B bench east -79 1 -84
+B first_aid east -79 3 -82
+B wall_clock west -62 3 -90
+B notice_board west -62 3 -88
+B fire_cabinet west -62 3 -86
+B trash_bin west -62 1 -84
 C -78 6 -77 north Казармы МОГ
 T -69 2 -75 Казармы МОГ|Допуск 4
 S -78 4 -92 south
@@ -1337,6 +1465,12 @@ B ammo_crate south -45 1 -86
 J mtf -59 1 -91
 J mtf -55 1 -85
 J guard -57 1 -91
+B fire_cabinet east -60 3 -90
+B bench east -60 1 -88
+B first_aid east -60 3 -86
+B wall_clock west -43 3 -90
+B road_barrier west -43 1 -88
+B road_barrier west -43 1 -86
 C -59 6 -77 north Оружейная
 T -50 2 -75 Оружейная|Допуск 4
 S -59 4 -92 south
@@ -1356,29 +1490,29 @@ F lamp -33 7 -78 -33 7 -78
 F lamp -27 7 -90 -27 7 -90
 F lamp -27 7 -84 -27 7 -84
 F lamp -27 7 -78 -27 7 -78
-B bunk_bed south -40 1 -92
+B bunk_bed north -40 1 -91
 B locker south -38 1 -92
-B bunk_bed south -36 1 -92
+B bunk_bed north -36 1 -91
 B locker south -34 1 -92
-B bunk_bed south -32 1 -92
+B bunk_bed north -32 1 -91
 B locker south -30 1 -92
-B bunk_bed south -28 1 -92
+B bunk_bed north -28 1 -91
 B locker south -26 1 -92
-B bunk_bed south -40 1 -88
+B bunk_bed north -40 1 -87
 B locker south -38 1 -88
-B bunk_bed south -36 1 -88
+B bunk_bed north -36 1 -87
 B locker south -34 1 -88
-B bunk_bed south -32 1 -88
+B bunk_bed north -32 1 -87
 B locker south -30 1 -88
-B bunk_bed south -28 1 -88
+B bunk_bed north -28 1 -87
 B locker south -26 1 -88
-B bunk_bed south -40 1 -84
+B bunk_bed north -40 1 -83
 B locker south -38 1 -84
-B bunk_bed south -36 1 -84
+B bunk_bed north -36 1 -83
 B locker south -34 1 -84
-B bunk_bed south -32 1 -84
+B bunk_bed north -32 1 -83
 B locker south -30 1 -84
-B bunk_bed south -28 1 -84
+B bunk_bed north -28 1 -83
 B locker south -26 1 -84
 B ammo_crate south -40 1 -80
 B ammo_crate south -37 1 -80
@@ -1386,8 +1520,17 @@ B ammo_crate south -34 1 -80
 B ammo_crate south -31 1 -80
 B ammo_crate south -28 1 -80
 B ammo_crate south -25 1 -80
-J mtf -40 1 -91
-J mtf -36 1 -87
+J mtf -39 1 -91
+J mtf -35 1 -87
+B whiteboard east -41 3 -90
+B water_cooler east -41 1 -88
+B bench east -41 1 -86
+B bench east -41 1 -84
+B first_aid east -41 3 -82
+B wall_clock west -24 3 -90
+B notice_board west -24 3 -88
+B fire_cabinet west -24 3 -86
+B trash_bin west -24 1 -84
 C -40 6 -77 north Охрана
 T -31 2 -75 Охрана|Допуск 2
 S -40 4 -92 south
@@ -1407,17 +1550,17 @@ F lamp -14 7 -78 -14 7 -78
 F lamp -8 7 -90 -8 7 -90
 F lamp -8 7 -84 -8 7 -84
 F lamp -8 7 -78 -8 7 -78
-B bunk_bed south -21 1 -92
-B locker south -18 1 -92
+B bunk_bed north -21 1 -91
+B bunk_bed north -18 1 -91
 B sofa south -15 1 -92
-B bunk_bed south -12 1 -92
-B locker south -9 1 -92
+B bunk_bed north -12 1 -91
+B bunk_bed north -9 1 -91
 B sofa south -6 1 -92
-B bunk_bed south -21 1 -87
-B locker south -18 1 -87
+B bunk_bed north -21 1 -86
+B bunk_bed north -18 1 -86
 B sofa south -15 1 -87
-B bunk_bed south -12 1 -87
-B locker south -9 1 -87
+B bunk_bed north -12 1 -86
+B bunk_bed north -9 1 -86
 B sofa south -6 1 -87
 B office_table south -21 1 -82
 B office_table south -17 1 -82
@@ -1427,6 +1570,20 @@ B office_chair north -21 1 -81
 B office_chair north -17 1 -81
 B office_chair north -13 1 -81
 B office_chair north -9 1 -81
+B potted_plant east -22 1 -90
+B vending_machine east -22 1 -88
+B bench east -22 1 -86
+B notice_board east -22 3 -84
+B water_cooler east -22 1 -82
+B wall_clock west -5 3 -90
+B bench west -5 1 -88
+B potted_plant west -5 1 -86
+B trash_bin west -5 1 -84
+J shelter -20 1 -78
+J shelter -17 1 -78
+J shelter -14 1 -78
+J shelter -11 1 -78
+J shelter -8 1 -78
 C -21 6 -77 north Комната отдыха
 T -12 2 -75 Комната отдыха|Допуск 1
 S -21 4 -92 south
@@ -1446,24 +1603,32 @@ F lamp 13 7 -78 13 7 -78
 F lamp 19 7 -90 19 7 -90
 F lamp 19 7 -84 19 7 -84
 F lamp 19 7 -78 19 7 -78
-B medical_bed south 6 1 -91
-B medical_bed south 9 1 -91
-B medical_bed south 12 1 -91
-B medical_bed south 15 1 -91
-B medical_bed south 18 1 -91
-B medical_bed south 21 1 -91
-B medical_bed south 6 1 -85
-B medical_bed south 9 1 -85
-B medical_bed south 12 1 -85
-B medical_bed south 15 1 -85
-B medical_bed south 18 1 -85
-B medical_bed south 21 1 -85
+B medical_bed north 6 1 -90
+B medical_bed north 9 1 -90
+B medical_bed north 12 1 -90
+B medical_bed north 15 1 -90
+B medical_bed north 18 1 -90
+B medical_bed north 21 1 -90
+B medical_bed north 6 1 -84
+B medical_bed north 9 1 -84
+B medical_bed north 12 1 -84
+B medical_bed north 15 1 -84
+B medical_bed north 18 1 -84
+B medical_bed north 21 1 -84
 B filing_cabinet south 6 1 -80
 B sink south 10 1 -80
 B filing_cabinet south 14 1 -80
 B sink south 18 1 -80
-J medic 6 1 -90
-J medic 9 1 -84
+J medic 7 1 -90
+J medic 10 1 -84
+B first_aid east 5 3 -90
+B fridge east 5 1 -88
+B water_cooler east 5 1 -86
+B trash_bin east 5 1 -82
+B wall_clock west 22 3 -90
+B potted_plant west 22 1 -88
+B bench west 22 1 -86
+B first_aid west 22 3 -84
 C 6 6 -77 north Медблок
 T 15 2 -75 Медблок|Допуск 2
 S 6 4 -92 south
@@ -1483,24 +1648,32 @@ F lamp 32 7 -78 32 7 -78
 F lamp 38 7 -90 38 7 -90
 F lamp 38 7 -84 38 7 -84
 F lamp 38 7 -78 38 7 -78
-B medical_bed south 25 1 -91
-B medical_bed south 28 1 -91
-B medical_bed south 31 1 -91
-B medical_bed south 34 1 -91
-B medical_bed south 37 1 -91
-B medical_bed south 40 1 -91
-B medical_bed south 25 1 -85
-B medical_bed south 28 1 -85
-B medical_bed south 31 1 -85
-B medical_bed south 34 1 -85
-B medical_bed south 37 1 -85
-B medical_bed south 40 1 -85
+B medical_bed north 25 1 -90
+B medical_bed north 28 1 -90
+B medical_bed north 31 1 -90
+B medical_bed north 34 1 -90
+B medical_bed north 37 1 -90
+B medical_bed north 40 1 -90
+B medical_bed north 25 1 -84
+B medical_bed north 28 1 -84
+B medical_bed north 31 1 -84
+B medical_bed north 34 1 -84
+B medical_bed north 37 1 -84
+B medical_bed north 40 1 -84
 B filing_cabinet south 25 1 -80
 B sink south 29 1 -80
 B filing_cabinet south 33 1 -80
 B sink south 37 1 -80
-J medic 25 1 -90
-J medic 28 1 -84
+J medic 26 1 -90
+J medic 29 1 -84
+B first_aid east 24 3 -90
+B fridge east 24 1 -88
+B water_cooler east 24 1 -86
+B trash_bin east 24 1 -82
+B wall_clock west 41 3 -90
+B potted_plant west 41 1 -88
+B bench west 41 1 -86
+B first_aid west 41 3 -84
 C 25 6 -77 north Изолятор
 T 34 2 -75 Изолятор|Допуск 2
 S 25 4 -92 south
@@ -1534,6 +1707,15 @@ B barrel_yellow south 56 1 -86
 B barrel_red south 59 1 -86
 J scientist 44 1 -91
 J scientist 47 1 -85
+B biohazard_barrel east 43 1 -90
+B biohazard_barrel east 43 1 -88
+B gas_cylinders east 43 1 -86
+B fume_hood east 43 1 -84
+B fire_cabinet east 43 3 -82
+B first_aid west 60 3 -90
+B specimen_tank west 60 1 -88
+B specimen_tank west 60 1 -86
+B road_barrier west 60 1 -84
 C 44 6 -77 north Химзона
 T 53 2 -75 Химзона|Допуск 3
 S 44 4 -92 south
@@ -1572,9 +1754,22 @@ B shelf south 68 1 -81
 B shelf south 73 1 -81
 B shelf south 78 1 -81
 J scientist 63 1 -91
-J scientist 66 1 -91
 J scientist 69 1 -91
-J scientist 63 1 -87
+J scientist 63 1 -85
+J scientist 67 1 -85
+J scientist 71 1 -85
+J scientist 75 1 -85
+B whiteboard east 62 3 -90
+B specimen_tank east 62 1 -88
+B specimen_tank east 62 1 -86
+B fume_hood east 62 1 -84
+B fume_hood east 62 1 -82
+B trash_bin east 62 1 -80
+B wall_clock west 79 3 -90
+B gas_cylinders west 79 1 -88
+B fridge west 79 1 -86
+B first_aid west 79 3 -82
+B biohazard_barrel west 79 1 -80
 C 63 6 -77 north Лаборатория 3
 T 72 2 -75 Лаборатория 3|Допуск 3
 S 63 4 -92 south
@@ -1648,17 +1843,17 @@ F lamp -71 7 -55 -71 7 -55
 F lamp -65 7 -67 -65 7 -67
 F lamp -65 7 -61 -65 7 -61
 F lamp -65 7 -55 -65 7 -55
-B bunk_bed south -78 1 -69
-B locker south -75 1 -69
+B bunk_bed north -78 1 -68
+B bunk_bed north -75 1 -68
 B sofa south -72 1 -69
-B bunk_bed south -69 1 -69
-B locker south -66 1 -69
+B bunk_bed north -69 1 -68
+B bunk_bed north -66 1 -68
 B sofa south -63 1 -69
-B bunk_bed south -78 1 -64
-B locker south -75 1 -64
+B bunk_bed north -78 1 -63
+B bunk_bed north -75 1 -63
 B sofa south -72 1 -64
-B bunk_bed south -69 1 -64
-B locker south -66 1 -64
+B bunk_bed north -69 1 -63
+B bunk_bed north -66 1 -63
 B sofa south -63 1 -64
 B office_table south -78 1 -59
 B office_table south -74 1 -59
@@ -1668,6 +1863,20 @@ B office_chair north -78 1 -58
 B office_chair north -74 1 -58
 B office_chair north -70 1 -58
 B office_chair north -66 1 -58
+B potted_plant east -79 1 -67
+B vending_machine east -79 1 -65
+B bench east -79 1 -63
+B notice_board east -79 3 -61
+B water_cooler east -79 1 -59
+B wall_clock west -62 3 -67
+B bench west -62 1 -65
+B potted_plant west -62 1 -63
+B trash_bin west -62 1 -61
+J shelter -77 1 -55
+J shelter -74 1 -55
+J shelter -71 1 -55
+J shelter -68 1 -55
+J shelter -65 1 -55
 C -78 6 -54 north Жилой блок 1
 T -69 2 -52 Жилой блок 1|Допуск 1
 S -78 4 -69 south
@@ -1687,17 +1896,17 @@ F lamp -52 7 -55 -52 7 -55
 F lamp -46 7 -67 -46 7 -67
 F lamp -46 7 -61 -46 7 -61
 F lamp -46 7 -55 -46 7 -55
-B bunk_bed south -59 1 -69
-B locker south -56 1 -69
+B bunk_bed north -59 1 -68
+B bunk_bed north -56 1 -68
 B sofa south -53 1 -69
-B bunk_bed south -50 1 -69
-B locker south -47 1 -69
+B bunk_bed north -50 1 -68
+B bunk_bed north -47 1 -68
 B sofa south -44 1 -69
-B bunk_bed south -59 1 -64
-B locker south -56 1 -64
+B bunk_bed north -59 1 -63
+B bunk_bed north -56 1 -63
 B sofa south -53 1 -64
-B bunk_bed south -50 1 -64
-B locker south -47 1 -64
+B bunk_bed north -50 1 -63
+B bunk_bed north -47 1 -63
 B sofa south -44 1 -64
 B office_table south -59 1 -59
 B office_table south -55 1 -59
@@ -1707,6 +1916,20 @@ B office_chair north -59 1 -58
 B office_chair north -55 1 -58
 B office_chair north -51 1 -58
 B office_chair north -47 1 -58
+B potted_plant east -60 1 -67
+B vending_machine east -60 1 -65
+B bench east -60 1 -63
+B notice_board east -60 3 -61
+B water_cooler east -60 1 -59
+B wall_clock west -43 3 -67
+B bench west -43 1 -65
+B potted_plant west -43 1 -63
+B trash_bin west -43 1 -61
+J shelter -58 1 -55
+J shelter -55 1 -55
+J shelter -52 1 -55
+J shelter -49 1 -55
+J shelter -46 1 -55
 C -59 6 -54 north Жилой блок 2
 T -50 2 -52 Жилой блок 2|Допуск 1
 S -59 4 -69 south
@@ -1762,6 +1985,41 @@ B office_chair north -34 1 -58
 B office_chair north -31 1 -58
 B office_chair north -28 1 -58
 B office_chair north -25 1 -58
+J eat -40 1 -66
+J eat -37 1 -66
+J eat -34 1 -66
+J eat -31 1 -66
+J eat -28 1 -66
+J eat -25 1 -66
+J eat -40 1 -62
+J eat -37 1 -62
+J eat -34 1 -62
+J eat -31 1 -62
+J eat -28 1 -62
+J eat -25 1 -62
+J eat -40 1 -58
+J eat -37 1 -58
+J eat -34 1 -58
+J eat -31 1 -58
+J eat -28 1 -58
+J eat -25 1 -58
+B vending_machine east -41 1 -67
+B vending_machine east -41 1 -65
+B fridge east -41 1 -63
+B fridge east -41 1 -61
+B water_cooler east -41 1 -59
+B trash_bin east -41 1 -57
+B wall_clock west -24 3 -67
+B potted_plant west -24 1 -65
+B bench west -24 1 -63
+B bench west -24 1 -61
+B potted_plant west -24 1 -59
+B trash_bin west -24 1 -57
+J shelter -39 1 -55
+J shelter -36 1 -55
+J shelter -33 1 -55
+J shelter -30 1 -55
+J shelter -27 1 -55
 C -40 6 -54 north Столовая
 T -31 2 -52 Столовая|Допуск 1
 S -40 4 -69 south
@@ -1817,6 +2075,41 @@ B office_chair north -15 1 -58
 B office_chair north -12 1 -58
 B office_chair north -9 1 -58
 B office_chair north -6 1 -58
+J eat -21 1 -66
+J eat -18 1 -66
+J eat -15 1 -66
+J eat -12 1 -66
+J eat -9 1 -66
+J eat -6 1 -66
+J eat -21 1 -62
+J eat -18 1 -62
+J eat -15 1 -62
+J eat -12 1 -62
+J eat -9 1 -62
+J eat -6 1 -62
+J eat -21 1 -58
+J eat -18 1 -58
+J eat -15 1 -58
+J eat -12 1 -58
+J eat -9 1 -58
+J eat -6 1 -58
+B vending_machine east -22 1 -67
+B vending_machine east -22 1 -65
+B fridge east -22 1 -63
+B fridge east -22 1 -61
+B water_cooler east -22 1 -59
+B trash_bin east -22 1 -57
+B wall_clock west -5 3 -67
+B potted_plant west -5 1 -65
+B bench west -5 1 -63
+B bench west -5 1 -61
+B potted_plant west -5 1 -59
+B trash_bin west -5 1 -57
+J shelter -20 1 -55
+J shelter -17 1 -55
+J shelter -14 1 -55
+J shelter -11 1 -55
+J shelter -8 1 -55
 C -21 6 -54 north Учебный класс
 T -12 2 -52 Учебный класс|Допуск 1
 S -21 4 -69 south
@@ -1868,6 +2161,13 @@ B pallet_boxes south 14 1 -57
 B barrel_yellow south 18 1 -57
 J engineer 6 1 -68
 J guard 9 1 -63
+B gas_cylinders east 5 1 -67
+B gas_cylinders east 5 1 -65
+B fire_cabinet east 5 3 -61
+B archive_shelf west 22 1 -67
+B archive_shelf west 22 1 -65
+B road_barrier west 22 1 -63
+B trash_bin west 22 1 -61
 C 6 6 -54 north Склад A
 T 15 2 -52 Склад A|Допуск 2
 S 6 4 -69 south
@@ -1919,6 +2219,13 @@ B pallet_boxes south 33 1 -57
 B barrel_yellow south 37 1 -57
 J engineer 25 1 -68
 J guard 28 1 -63
+B gas_cylinders east 24 1 -67
+B gas_cylinders east 24 1 -65
+B fire_cabinet east 24 3 -61
+B archive_shelf west 41 1 -67
+B archive_shelf west 41 1 -65
+B road_barrier west 41 1 -63
+B trash_bin west 41 1 -61
 C 25 6 -54 north Склад B
 T 34 2 -52 Склад B|Допуск 2
 S 25 4 -69 south
@@ -1952,6 +2259,13 @@ B barrel_red south 52 1 -56
 B barrel_red south 56 1 -56
 J engineer 44 1 -66
 J engineer 48 1 -60
+B fire_cabinet east 43 3 -67
+B gas_cylinders east 43 1 -65
+B road_barrier east 43 1 -63
+B road_barrier east 43 1 -61
+B first_aid west 60 3 -67
+B gas_cylinders west 60 1 -65
+B gas_cylinders west 60 1 -63
 C 44 6 -54 north Тех. площадка
 T 53 2 -52 Тех. площадка|Допуск 2
 S 44 4 -69 south
@@ -1971,17 +2285,17 @@ F lamp 70 7 -55 70 7 -55
 F lamp 76 7 -67 76 7 -67
 F lamp 76 7 -61 76 7 -61
 F lamp 76 7 -55 76 7 -55
-B bunk_bed south 63 1 -69
-B locker south 66 1 -69
+B bunk_bed north 63 1 -68
+B bunk_bed north 66 1 -68
 B sofa south 69 1 -69
-B bunk_bed south 72 1 -69
-B locker south 75 1 -69
+B bunk_bed north 72 1 -68
+B bunk_bed north 75 1 -68
 B sofa south 78 1 -69
-B bunk_bed south 63 1 -64
-B locker south 66 1 -64
+B bunk_bed north 63 1 -63
+B bunk_bed north 66 1 -63
 B sofa south 69 1 -64
-B bunk_bed south 72 1 -64
-B locker south 75 1 -64
+B bunk_bed north 72 1 -63
+B bunk_bed north 75 1 -63
 B sofa south 78 1 -64
 B office_table south 63 1 -59
 B office_table south 67 1 -59
@@ -1991,6 +2305,20 @@ B office_chair north 63 1 -58
 B office_chair north 67 1 -58
 B office_chair north 71 1 -58
 B office_chair north 75 1 -58
+B potted_plant east 62 1 -67
+B vending_machine east 62 1 -65
+B bench east 62 1 -63
+B notice_board east 62 3 -61
+B water_cooler east 62 1 -59
+B wall_clock west 79 3 -67
+B bench west 79 1 -65
+B potted_plant west 79 1 -63
+B trash_bin west 79 1 -61
+J shelter 64 1 -55
+J shelter 67 1 -55
+J shelter 70 1 -55
+J shelter 73 1 -55
+J shelter 76 1 -55
 C 63 6 -54 north Укрытие
 T 72 2 -52 Укрытие|Допуск 1
 S 63 4 -69 south
@@ -2109,7 +2437,27 @@ B filing_cabinet south -68 1 -46
 B filing_cabinet south -66 1 -46
 B filing_cabinet south -64 1 -46
 J scientist -78 1 -44
-J scientist -74 1 -39
+J scientist -74 1 -44
+J scientist -70 1 -44
+J scientist -66 1 -44
+J scientist -78 1 -39
+J scientist -70 1 -39
+B notice_board east -79 3 -44
+B water_cooler east -79 1 -42
+B potted_plant east -79 1 -40
+B archive_shelf east -79 1 -38
+B archive_shelf east -79 1 -36
+B trash_bin east -79 1 -34
+B wall_clock west -62 3 -44
+B potted_plant west -62 1 -42
+B bench west -62 1 -40
+B whiteboard west -62 3 -38
+B water_cooler west -62 1 -36
+J shelter -77 1 -32
+J shelter -74 1 -32
+J shelter -71 1 -32
+J shelter -68 1 -32
+J shelter -65 1 -32
 C -78 6 -31 north Приёмная
 T -69 2 -29 Приёмная|Допуск 1
 S -78 4 -46 south
@@ -2148,6 +2496,12 @@ B ammo_crate south -45 1 -40
 J mtf -59 1 -45
 J mtf -55 1 -39
 J guard -57 1 -45
+B fire_cabinet east -60 3 -44
+B bench east -60 1 -42
+B first_aid east -60 3 -40
+B wall_clock west -43 3 -44
+B road_barrier west -43 1 -42
+B road_barrier west -43 1 -40
 C -59 6 -31 north Пост охраны
 T -50 2 -29 Пост охраны|Допуск 2
 S -59 4 -46 south
@@ -2217,73 +2571,73 @@ B monitor_wall south -6 2 -46
 B monitor_wall south -6 3 -46
 B control_desk south -38 1 -42
 B office_chair north -38 1 -41
-J scientist -37 1 -41
+J scientist -38 1 -41
 B control_desk south -35 1 -42
 B office_chair north -35 1 -41
-J scientist -34 1 -41
+J scientist -35 1 -41
 B control_desk south -32 1 -42
 B office_chair north -32 1 -41
-J scientist -31 1 -41
+J scientist -32 1 -41
 B control_desk south -29 1 -42
 B office_chair north -29 1 -41
-J scientist -28 1 -41
+J scientist -29 1 -41
 B control_desk south -26 1 -42
 B office_chair north -26 1 -41
-J scientist -25 1 -41
+J scientist -26 1 -41
 B control_desk south -23 1 -42
 B office_chair north -23 1 -41
-J scientist -22 1 -41
+J scientist -23 1 -41
 B control_desk south -20 1 -42
 B office_chair north -20 1 -41
-J scientist -19 1 -41
+J scientist -20 1 -41
 B control_desk south -17 1 -42
 B office_chair north -17 1 -41
-J scientist -16 1 -41
+J scientist -17 1 -41
 B control_desk south -14 1 -42
 B office_chair north -14 1 -41
-J scientist -13 1 -41
+J scientist -14 1 -41
 B control_desk south -11 1 -42
 B office_chair north -11 1 -41
-J scientist -10 1 -41
+J scientist -11 1 -41
 B control_desk south -8 1 -42
 B office_chair north -8 1 -41
-J scientist -7 1 -41
+J scientist -8 1 -41
 K -28 1 -42 south
 K -22 1 -42 south
 K -16 1 -42 south
 B control_desk south -38 1 -38
 B office_chair north -38 1 -37
-J scientist -37 1 -37
+J scientist -38 1 -37
 B control_desk south -35 1 -38
 B office_chair north -35 1 -37
-J scientist -34 1 -37
+J scientist -35 1 -37
 B control_desk south -32 1 -38
 B office_chair north -32 1 -37
-J scientist -31 1 -37
+J scientist -32 1 -37
 B control_desk south -29 1 -38
 B office_chair north -29 1 -37
-J scientist -28 1 -37
+J scientist -29 1 -37
 B control_desk south -26 1 -38
 B office_chair north -26 1 -37
-J scientist -25 1 -37
+J scientist -26 1 -37
 B control_desk south -23 1 -38
 B office_chair north -23 1 -37
-J scientist -22 1 -37
+J scientist -23 1 -37
 B control_desk south -20 1 -38
 B office_chair north -20 1 -37
-J scientist -19 1 -37
+J scientist -20 1 -37
 B control_desk south -17 1 -38
 B office_chair north -17 1 -37
-J scientist -16 1 -37
+J scientist -17 1 -37
 B control_desk south -14 1 -38
 B office_chair north -14 1 -37
-J scientist -13 1 -37
+J scientist -14 1 -37
 B control_desk south -11 1 -38
 B office_chair north -11 1 -37
-J scientist -10 1 -37
+J scientist -11 1 -37
 B control_desk south -8 1 -38
 B office_chair north -8 1 -37
-J scientist -7 1 -37
+J scientist -8 1 -37
 K -28 1 -38 south
 K -22 1 -38 south
 K -16 1 -38 south
@@ -2293,6 +2647,12 @@ B server_rack east -41 1 -40
 B server_rack west -5 1 -35
 B server_rack east -41 1 -37
 B server_rack west -5 1 -33
+B water_cooler north -40 1 -31
+B potted_plant north -38 1 -31
+B whiteboard north -30 3 -31
+B notice_board north -16 3 -31
+B potted_plant north -8 1 -31
+B fire_cabinet north -6 3 -31
 J guard -26 1 -32
 J guard -20 1 -32
 J engineer -40 1 -42
@@ -2347,6 +2707,13 @@ B pallet_boxes south 14 1 -34
 B barrel_yellow south 18 1 -34
 J engineer 6 1 -45
 J guard 9 1 -40
+B gas_cylinders east 5 1 -44
+B gas_cylinders east 5 1 -42
+B fire_cabinet east 5 3 -38
+B archive_shelf west 22 1 -44
+B archive_shelf west 22 1 -42
+B road_barrier west 22 1 -40
+B trash_bin west 22 1 -38
 C 6 6 -31 north Служебный блок
 T 15 2 -29 Служебный блок|Допуск 1
 S 6 4 -46 south
@@ -2398,6 +2765,13 @@ B pallet_boxes south 33 1 -34
 B barrel_yellow south 37 1 -34
 J engineer 25 1 -45
 J guard 28 1 -40
+B gas_cylinders east 24 1 -44
+B gas_cylinders east 24 1 -42
+B fire_cabinet east 24 3 -38
+B archive_shelf west 41 1 -44
+B archive_shelf west 41 1 -42
+B road_barrier west 41 1 -40
+B trash_bin west 41 1 -38
 C 25 6 -31 north Уборка
 T 34 2 -29 Уборка|Допуск 1
 S 25 4 -46 south
@@ -2483,6 +2857,2100 @@ C 79 6 -27 west Коридор 6 восток
 B waypoint_patrol north -40 1 -27
 B waypoint_patrol north 40 1 -27
 B waypoint_patrol north 0 1 -27
+B ceiling_pipes north -79 6 -143
+B ceiling_duct north -79 6 -140
+B ceiling_pipes north -78 6 -143
+B ceiling_duct north -78 6 -140
+B ceiling_pipes north -77 6 -143
+B ceiling_duct north -77 6 -140
+B ceiling_pipes north -76 6 -143
+B ceiling_duct north -76 6 -140
+B ceiling_pipes north -75 6 -143
+B ceiling_duct north -75 6 -140
+B ceiling_pipes north -74 6 -143
+B ceiling_duct north -74 6 -140
+B ceiling_pipes north -73 6 -143
+B ceiling_duct north -73 6 -140
+B ceiling_pipes north -72 6 -143
+B ceiling_duct north -72 6 -140
+B ceiling_pipes north -71 6 -143
+B ceiling_duct north -71 6 -140
+B ceiling_pipes north -70 6 -143
+B ceiling_duct north -70 6 -140
+B ceiling_pipes north -69 6 -143
+B ceiling_duct north -69 6 -140
+B ceiling_pipes north -68 6 -143
+B ceiling_duct north -68 6 -140
+B ceiling_pipes north -67 6 -143
+B ceiling_duct north -67 6 -140
+B ceiling_pipes north -66 6 -143
+B ceiling_duct north -66 6 -140
+B ceiling_pipes north -65 6 -143
+B ceiling_duct north -65 6 -140
+B ceiling_pipes north -64 6 -143
+B ceiling_duct north -64 6 -140
+B ceiling_pipes north -63 6 -143
+B ceiling_duct north -63 6 -140
+B ceiling_pipes north -62 6 -143
+B ceiling_duct north -62 6 -140
+B ceiling_pipes north -61 6 -143
+B ceiling_duct north -61 6 -140
+B ceiling_pipes north -60 6 -143
+B ceiling_duct north -60 6 -140
+B ceiling_pipes north -59 6 -143
+B ceiling_duct north -59 6 -140
+B ceiling_pipes north -58 6 -143
+B ceiling_duct north -58 6 -140
+B ceiling_pipes north -57 6 -143
+B ceiling_duct north -57 6 -140
+B ceiling_pipes north -56 6 -143
+B ceiling_duct north -56 6 -140
+B ceiling_pipes north -55 6 -143
+B ceiling_duct north -55 6 -140
+B ceiling_pipes north -54 6 -143
+B ceiling_duct north -54 6 -140
+B ceiling_pipes north -53 6 -143
+B ceiling_duct north -53 6 -140
+B ceiling_pipes north -52 6 -143
+B ceiling_duct north -52 6 -140
+B ceiling_pipes north -51 6 -143
+B ceiling_duct north -51 6 -140
+B ceiling_pipes north -50 6 -143
+B ceiling_duct north -50 6 -140
+B ceiling_pipes north -49 6 -143
+B ceiling_duct north -49 6 -140
+B ceiling_pipes north -48 6 -143
+B ceiling_duct north -48 6 -140
+B ceiling_pipes north -47 6 -143
+B ceiling_duct north -47 6 -140
+B ceiling_pipes north -46 6 -143
+B ceiling_duct north -46 6 -140
+B ceiling_pipes north -45 6 -143
+B ceiling_duct north -45 6 -140
+B ceiling_pipes north -44 6 -143
+B ceiling_duct north -44 6 -140
+B ceiling_pipes north -43 6 -143
+B ceiling_duct north -43 6 -140
+B ceiling_pipes north -42 6 -143
+B ceiling_duct north -42 6 -140
+B ceiling_pipes north -41 6 -143
+B ceiling_duct north -41 6 -140
+B ceiling_pipes north -40 6 -143
+B ceiling_duct north -40 6 -140
+B ceiling_pipes north -39 6 -143
+B ceiling_duct north -39 6 -140
+B ceiling_pipes north -38 6 -143
+B ceiling_duct north -38 6 -140
+B ceiling_pipes north -37 6 -143
+B ceiling_duct north -37 6 -140
+B ceiling_pipes north -36 6 -143
+B ceiling_duct north -36 6 -140
+B ceiling_pipes north -35 6 -143
+B ceiling_duct north -35 6 -140
+B ceiling_pipes north -34 6 -143
+B ceiling_duct north -34 6 -140
+B ceiling_pipes north -33 6 -143
+B ceiling_duct north -33 6 -140
+B ceiling_pipes north -32 6 -143
+B ceiling_duct north -32 6 -140
+B ceiling_pipes north -31 6 -143
+B ceiling_duct north -31 6 -140
+B ceiling_pipes north -30 6 -143
+B ceiling_duct north -30 6 -140
+B ceiling_pipes north -29 6 -143
+B ceiling_duct north -29 6 -140
+B ceiling_pipes north -28 6 -143
+B ceiling_duct north -28 6 -140
+B ceiling_pipes north -27 6 -143
+B ceiling_duct north -27 6 -140
+B ceiling_pipes north -26 6 -143
+B ceiling_duct north -26 6 -140
+B ceiling_pipes north -25 6 -143
+B ceiling_duct north -25 6 -140
+B ceiling_pipes north -24 6 -143
+B ceiling_duct north -24 6 -140
+B ceiling_pipes north -23 6 -143
+B ceiling_duct north -23 6 -140
+B ceiling_pipes north -22 6 -143
+B ceiling_duct north -22 6 -140
+B ceiling_pipes north -21 6 -143
+B ceiling_duct north -21 6 -140
+B ceiling_pipes north -20 6 -143
+B ceiling_duct north -20 6 -140
+B ceiling_pipes north -19 6 -143
+B ceiling_duct north -19 6 -140
+B ceiling_pipes north -18 6 -143
+B ceiling_duct north -18 6 -140
+B ceiling_pipes north -17 6 -143
+B ceiling_duct north -17 6 -140
+B ceiling_pipes north -16 6 -143
+B ceiling_duct north -16 6 -140
+B ceiling_pipes north -15 6 -143
+B ceiling_duct north -15 6 -140
+B ceiling_pipes north -14 6 -143
+B ceiling_duct north -14 6 -140
+B ceiling_pipes north -13 6 -143
+B ceiling_duct north -13 6 -140
+B ceiling_pipes north -12 6 -143
+B ceiling_duct north -12 6 -140
+B ceiling_pipes north -11 6 -143
+B ceiling_duct north -11 6 -140
+B ceiling_pipes north -10 6 -143
+B ceiling_duct north -10 6 -140
+B ceiling_pipes north -9 6 -143
+B ceiling_duct north -9 6 -140
+B ceiling_pipes north -8 6 -143
+B ceiling_duct north -8 6 -140
+B ceiling_pipes north -7 6 -143
+B ceiling_duct north -7 6 -140
+B ceiling_pipes north -6 6 -143
+B ceiling_duct north -6 6 -140
+B ceiling_pipes north -5 6 -143
+B ceiling_duct north -5 6 -140
+B ceiling_pipes north 5 6 -143
+B ceiling_duct north 5 6 -140
+B ceiling_pipes north 6 6 -143
+B ceiling_duct north 6 6 -140
+B ceiling_pipes north 7 6 -143
+B ceiling_duct north 7 6 -140
+B ceiling_pipes north 8 6 -143
+B ceiling_duct north 8 6 -140
+B ceiling_pipes north 9 6 -143
+B ceiling_duct north 9 6 -140
+B ceiling_pipes north 10 6 -143
+B ceiling_duct north 10 6 -140
+B ceiling_pipes north 11 6 -143
+B ceiling_duct north 11 6 -140
+B ceiling_pipes north 12 6 -143
+B ceiling_duct north 12 6 -140
+B ceiling_pipes north 13 6 -143
+B ceiling_duct north 13 6 -140
+B ceiling_pipes north 14 6 -143
+B ceiling_duct north 14 6 -140
+B ceiling_pipes north 15 6 -143
+B ceiling_duct north 15 6 -140
+B ceiling_pipes north 16 6 -143
+B ceiling_duct north 16 6 -140
+B ceiling_pipes north 17 6 -143
+B ceiling_duct north 17 6 -140
+B ceiling_pipes north 18 6 -143
+B ceiling_duct north 18 6 -140
+B ceiling_pipes north 19 6 -143
+B ceiling_duct north 19 6 -140
+B ceiling_pipes north 20 6 -143
+B ceiling_duct north 20 6 -140
+B ceiling_pipes north 21 6 -143
+B ceiling_duct north 21 6 -140
+B ceiling_pipes north 22 6 -143
+B ceiling_duct north 22 6 -140
+B ceiling_pipes north 23 6 -143
+B ceiling_duct north 23 6 -140
+B ceiling_pipes north 24 6 -143
+B ceiling_duct north 24 6 -140
+B ceiling_pipes north 25 6 -143
+B ceiling_duct north 25 6 -140
+B ceiling_pipes north 26 6 -143
+B ceiling_duct north 26 6 -140
+B ceiling_pipes north 27 6 -143
+B ceiling_duct north 27 6 -140
+B ceiling_pipes north 28 6 -143
+B ceiling_duct north 28 6 -140
+B ceiling_pipes north 29 6 -143
+B ceiling_duct north 29 6 -140
+B ceiling_pipes north 30 6 -143
+B ceiling_duct north 30 6 -140
+B ceiling_pipes north 31 6 -143
+B ceiling_duct north 31 6 -140
+B ceiling_pipes north 32 6 -143
+B ceiling_duct north 32 6 -140
+B ceiling_pipes north 33 6 -143
+B ceiling_duct north 33 6 -140
+B ceiling_pipes north 34 6 -143
+B ceiling_duct north 34 6 -140
+B ceiling_pipes north 35 6 -143
+B ceiling_duct north 35 6 -140
+B ceiling_pipes north 36 6 -143
+B ceiling_duct north 36 6 -140
+B ceiling_pipes north 37 6 -143
+B ceiling_duct north 37 6 -140
+B ceiling_pipes north 38 6 -143
+B ceiling_duct north 38 6 -140
+B ceiling_pipes north 39 6 -143
+B ceiling_duct north 39 6 -140
+B ceiling_pipes north 40 6 -143
+B ceiling_duct north 40 6 -140
+B ceiling_pipes north 41 6 -143
+B ceiling_duct north 41 6 -140
+B ceiling_pipes north 42 6 -143
+B ceiling_duct north 42 6 -140
+B ceiling_pipes north 43 6 -143
+B ceiling_duct north 43 6 -140
+B ceiling_pipes north 44 6 -143
+B ceiling_duct north 44 6 -140
+B ceiling_pipes north 45 6 -143
+B ceiling_duct north 45 6 -140
+B ceiling_pipes north 46 6 -143
+B ceiling_duct north 46 6 -140
+B ceiling_pipes north 47 6 -143
+B ceiling_duct north 47 6 -140
+B ceiling_pipes north 48 6 -143
+B ceiling_duct north 48 6 -140
+B ceiling_pipes north 49 6 -143
+B ceiling_duct north 49 6 -140
+B ceiling_pipes north 50 6 -143
+B ceiling_duct north 50 6 -140
+B ceiling_pipes north 51 6 -143
+B ceiling_duct north 51 6 -140
+B ceiling_pipes north 52 6 -143
+B ceiling_duct north 52 6 -140
+B ceiling_pipes north 53 6 -143
+B ceiling_duct north 53 6 -140
+B ceiling_pipes north 54 6 -143
+B ceiling_duct north 54 6 -140
+B ceiling_pipes north 55 6 -143
+B ceiling_duct north 55 6 -140
+B ceiling_pipes north 56 6 -143
+B ceiling_duct north 56 6 -140
+B ceiling_pipes north 57 6 -143
+B ceiling_duct north 57 6 -140
+B ceiling_pipes north 58 6 -143
+B ceiling_duct north 58 6 -140
+B ceiling_pipes north 59 6 -143
+B ceiling_duct north 59 6 -140
+B ceiling_pipes north 60 6 -143
+B ceiling_duct north 60 6 -140
+B ceiling_pipes north 61 6 -143
+B ceiling_duct north 61 6 -140
+B ceiling_pipes north 62 6 -143
+B ceiling_duct north 62 6 -140
+B ceiling_pipes north 63 6 -143
+B ceiling_duct north 63 6 -140
+B ceiling_pipes north 64 6 -143
+B ceiling_duct north 64 6 -140
+B ceiling_pipes north 65 6 -143
+B ceiling_duct north 65 6 -140
+B ceiling_pipes north 66 6 -143
+B ceiling_duct north 66 6 -140
+B ceiling_pipes north 67 6 -143
+B ceiling_duct north 67 6 -140
+B ceiling_pipes north 68 6 -143
+B ceiling_duct north 68 6 -140
+B ceiling_pipes north 69 6 -143
+B ceiling_duct north 69 6 -140
+B ceiling_pipes north 70 6 -143
+B ceiling_duct north 70 6 -140
+B ceiling_pipes north 71 6 -143
+B ceiling_duct north 71 6 -140
+B ceiling_pipes north 72 6 -143
+B ceiling_duct north 72 6 -140
+B ceiling_pipes north 73 6 -143
+B ceiling_duct north 73 6 -140
+B ceiling_pipes north 74 6 -143
+B ceiling_duct north 74 6 -140
+B ceiling_pipes north 75 6 -143
+B ceiling_duct north 75 6 -140
+B ceiling_pipes north 76 6 -143
+B ceiling_duct north 76 6 -140
+B ceiling_pipes north 77 6 -143
+B ceiling_duct north 77 6 -140
+B ceiling_pipes north 78 6 -143
+B ceiling_duct north 78 6 -140
+B ceiling_pipes north 79 6 -143
+B ceiling_duct north 79 6 -140
+B support_column south -61 1 -144
+B support_column north -61 1 -140
+B support_column south -61 2 -144
+B support_column north -61 2 -140
+B support_column south -61 3 -144
+B support_column north -61 3 -140
+B support_column south -61 4 -144
+B support_column north -61 4 -140
+B support_column south -61 5 -144
+B support_column north -61 5 -140
+B support_column south -42 1 -144
+B support_column north -42 1 -140
+B support_column south -42 2 -144
+B support_column north -42 2 -140
+B support_column south -42 3 -144
+B support_column north -42 3 -140
+B support_column south -42 4 -144
+B support_column north -42 4 -140
+B support_column south -42 5 -144
+B support_column north -42 5 -140
+B support_column south -23 1 -144
+B support_column north -23 1 -140
+B support_column south -23 2 -144
+B support_column north -23 2 -140
+B support_column south -23 3 -144
+B support_column north -23 3 -140
+B support_column south -23 4 -144
+B support_column north -23 4 -140
+B support_column south -23 5 -144
+B support_column north -23 5 -140
+B support_column south 23 1 -144
+B support_column north 23 1 -140
+B support_column south 23 2 -144
+B support_column north 23 2 -140
+B support_column south 23 3 -144
+B support_column north 23 3 -140
+B support_column south 23 4 -144
+B support_column north 23 4 -140
+B support_column south 23 5 -144
+B support_column north 23 5 -140
+B support_column south 42 1 -144
+B support_column north 42 1 -140
+B support_column south 42 2 -144
+B support_column north 42 2 -140
+B support_column south 42 3 -144
+B support_column north 42 3 -140
+B support_column south 42 4 -144
+B support_column north 42 4 -140
+B support_column south 42 5 -144
+B support_column north 42 5 -140
+B support_column south 61 1 -144
+B support_column north 61 1 -140
+B support_column south 61 2 -144
+B support_column north 61 2 -140
+B support_column south 61 3 -144
+B support_column north 61 3 -140
+B support_column south 61 4 -144
+B support_column north 61 4 -140
+B support_column south 61 5 -144
+B support_column north 61 5 -140
+B exit_sign south -5 5 -144
+B exit_sign south 5 5 -144
+B ceiling_pipes north -79 6 -120
+B ceiling_duct north -79 6 -117
+B ceiling_pipes north -78 6 -120
+B ceiling_duct north -78 6 -117
+B ceiling_pipes north -77 6 -120
+B ceiling_duct north -77 6 -117
+B ceiling_pipes north -76 6 -120
+B ceiling_duct north -76 6 -117
+B ceiling_pipes north -75 6 -120
+B ceiling_duct north -75 6 -117
+B ceiling_pipes north -74 6 -120
+B ceiling_duct north -74 6 -117
+B ceiling_pipes north -73 6 -120
+B ceiling_duct north -73 6 -117
+B ceiling_pipes north -72 6 -120
+B ceiling_duct north -72 6 -117
+B ceiling_pipes north -71 6 -120
+B ceiling_duct north -71 6 -117
+B ceiling_pipes north -70 6 -120
+B ceiling_duct north -70 6 -117
+B ceiling_pipes north -69 6 -120
+B ceiling_duct north -69 6 -117
+B ceiling_pipes north -68 6 -120
+B ceiling_duct north -68 6 -117
+B ceiling_pipes north -67 6 -120
+B ceiling_duct north -67 6 -117
+B ceiling_pipes north -66 6 -120
+B ceiling_duct north -66 6 -117
+B ceiling_pipes north -65 6 -120
+B ceiling_duct north -65 6 -117
+B ceiling_pipes north -64 6 -120
+B ceiling_duct north -64 6 -117
+B ceiling_pipes north -63 6 -120
+B ceiling_duct north -63 6 -117
+B ceiling_pipes north -62 6 -120
+B ceiling_duct north -62 6 -117
+B ceiling_pipes north -61 6 -120
+B ceiling_duct north -61 6 -117
+B ceiling_pipes north -60 6 -120
+B ceiling_duct north -60 6 -117
+B ceiling_pipes north -59 6 -120
+B ceiling_duct north -59 6 -117
+B ceiling_pipes north -58 6 -120
+B ceiling_duct north -58 6 -117
+B ceiling_pipes north -57 6 -120
+B ceiling_duct north -57 6 -117
+B ceiling_pipes north -56 6 -120
+B ceiling_duct north -56 6 -117
+B ceiling_pipes north -55 6 -120
+B ceiling_duct north -55 6 -117
+B ceiling_pipes north -54 6 -120
+B ceiling_duct north -54 6 -117
+B ceiling_pipes north -53 6 -120
+B ceiling_duct north -53 6 -117
+B ceiling_pipes north -52 6 -120
+B ceiling_duct north -52 6 -117
+B ceiling_pipes north -51 6 -120
+B ceiling_duct north -51 6 -117
+B ceiling_pipes north -50 6 -120
+B ceiling_duct north -50 6 -117
+B ceiling_pipes north -49 6 -120
+B ceiling_duct north -49 6 -117
+B ceiling_pipes north -48 6 -120
+B ceiling_duct north -48 6 -117
+B ceiling_pipes north -47 6 -120
+B ceiling_duct north -47 6 -117
+B ceiling_pipes north -46 6 -120
+B ceiling_duct north -46 6 -117
+B ceiling_pipes north -45 6 -120
+B ceiling_duct north -45 6 -117
+B ceiling_pipes north -44 6 -120
+B ceiling_duct north -44 6 -117
+B ceiling_pipes north -43 6 -120
+B ceiling_duct north -43 6 -117
+B ceiling_pipes north -42 6 -120
+B ceiling_duct north -42 6 -117
+B ceiling_pipes north -41 6 -120
+B ceiling_duct north -41 6 -117
+B ceiling_pipes north -40 6 -120
+B ceiling_duct north -40 6 -117
+B ceiling_pipes north -39 6 -120
+B ceiling_duct north -39 6 -117
+B ceiling_pipes north -38 6 -120
+B ceiling_duct north -38 6 -117
+B ceiling_pipes north -37 6 -120
+B ceiling_duct north -37 6 -117
+B ceiling_pipes north -36 6 -120
+B ceiling_duct north -36 6 -117
+B ceiling_pipes north -35 6 -120
+B ceiling_duct north -35 6 -117
+B ceiling_pipes north -34 6 -120
+B ceiling_duct north -34 6 -117
+B ceiling_pipes north -33 6 -120
+B ceiling_duct north -33 6 -117
+B ceiling_pipes north -32 6 -120
+B ceiling_duct north -32 6 -117
+B ceiling_pipes north -31 6 -120
+B ceiling_duct north -31 6 -117
+B ceiling_pipes north -30 6 -120
+B ceiling_duct north -30 6 -117
+B ceiling_pipes north -29 6 -120
+B ceiling_duct north -29 6 -117
+B ceiling_pipes north -28 6 -120
+B ceiling_duct north -28 6 -117
+B ceiling_pipes north -27 6 -120
+B ceiling_duct north -27 6 -117
+B ceiling_pipes north -26 6 -120
+B ceiling_duct north -26 6 -117
+B ceiling_pipes north -25 6 -120
+B ceiling_duct north -25 6 -117
+B ceiling_pipes north -24 6 -120
+B ceiling_duct north -24 6 -117
+B ceiling_pipes north -23 6 -120
+B ceiling_duct north -23 6 -117
+B ceiling_pipes north -22 6 -120
+B ceiling_duct north -22 6 -117
+B ceiling_pipes north -21 6 -120
+B ceiling_duct north -21 6 -117
+B ceiling_pipes north -20 6 -120
+B ceiling_duct north -20 6 -117
+B ceiling_pipes north -19 6 -120
+B ceiling_duct north -19 6 -117
+B ceiling_pipes north -18 6 -120
+B ceiling_duct north -18 6 -117
+B ceiling_pipes north -17 6 -120
+B ceiling_duct north -17 6 -117
+B ceiling_pipes north -16 6 -120
+B ceiling_duct north -16 6 -117
+B ceiling_pipes north -15 6 -120
+B ceiling_duct north -15 6 -117
+B ceiling_pipes north -14 6 -120
+B ceiling_duct north -14 6 -117
+B ceiling_pipes north -13 6 -120
+B ceiling_duct north -13 6 -117
+B ceiling_pipes north -12 6 -120
+B ceiling_duct north -12 6 -117
+B ceiling_pipes north -11 6 -120
+B ceiling_duct north -11 6 -117
+B ceiling_pipes north -10 6 -120
+B ceiling_duct north -10 6 -117
+B ceiling_pipes north -9 6 -120
+B ceiling_duct north -9 6 -117
+B ceiling_pipes north -8 6 -120
+B ceiling_duct north -8 6 -117
+B ceiling_pipes north -7 6 -120
+B ceiling_duct north -7 6 -117
+B ceiling_pipes north -6 6 -120
+B ceiling_duct north -6 6 -117
+B ceiling_pipes north -5 6 -120
+B ceiling_duct north -5 6 -117
+B ceiling_pipes north 5 6 -120
+B ceiling_duct north 5 6 -117
+B ceiling_pipes north 6 6 -120
+B ceiling_duct north 6 6 -117
+B ceiling_pipes north 7 6 -120
+B ceiling_duct north 7 6 -117
+B ceiling_pipes north 8 6 -120
+B ceiling_duct north 8 6 -117
+B ceiling_pipes north 9 6 -120
+B ceiling_duct north 9 6 -117
+B ceiling_pipes north 10 6 -120
+B ceiling_duct north 10 6 -117
+B ceiling_pipes north 11 6 -120
+B ceiling_duct north 11 6 -117
+B ceiling_pipes north 12 6 -120
+B ceiling_duct north 12 6 -117
+B ceiling_pipes north 13 6 -120
+B ceiling_duct north 13 6 -117
+B ceiling_pipes north 14 6 -120
+B ceiling_duct north 14 6 -117
+B ceiling_pipes north 15 6 -120
+B ceiling_duct north 15 6 -117
+B ceiling_pipes north 16 6 -120
+B ceiling_duct north 16 6 -117
+B ceiling_pipes north 17 6 -120
+B ceiling_duct north 17 6 -117
+B ceiling_pipes north 18 6 -120
+B ceiling_duct north 18 6 -117
+B ceiling_pipes north 19 6 -120
+B ceiling_duct north 19 6 -117
+B ceiling_pipes north 20 6 -120
+B ceiling_duct north 20 6 -117
+B ceiling_pipes north 21 6 -120
+B ceiling_duct north 21 6 -117
+B ceiling_pipes north 22 6 -120
+B ceiling_duct north 22 6 -117
+B ceiling_pipes north 23 6 -120
+B ceiling_duct north 23 6 -117
+B ceiling_pipes north 24 6 -120
+B ceiling_duct north 24 6 -117
+B ceiling_pipes north 25 6 -120
+B ceiling_duct north 25 6 -117
+B ceiling_pipes north 26 6 -120
+B ceiling_duct north 26 6 -117
+B ceiling_pipes north 27 6 -120
+B ceiling_duct north 27 6 -117
+B ceiling_pipes north 28 6 -120
+B ceiling_duct north 28 6 -117
+B ceiling_pipes north 29 6 -120
+B ceiling_duct north 29 6 -117
+B ceiling_pipes north 30 6 -120
+B ceiling_duct north 30 6 -117
+B ceiling_pipes north 31 6 -120
+B ceiling_duct north 31 6 -117
+B ceiling_pipes north 32 6 -120
+B ceiling_duct north 32 6 -117
+B ceiling_pipes north 33 6 -120
+B ceiling_duct north 33 6 -117
+B ceiling_pipes north 34 6 -120
+B ceiling_duct north 34 6 -117
+B ceiling_pipes north 35 6 -120
+B ceiling_duct north 35 6 -117
+B ceiling_pipes north 36 6 -120
+B ceiling_duct north 36 6 -117
+B ceiling_pipes north 37 6 -120
+B ceiling_duct north 37 6 -117
+B ceiling_pipes north 38 6 -120
+B ceiling_duct north 38 6 -117
+B ceiling_pipes north 39 6 -120
+B ceiling_duct north 39 6 -117
+B ceiling_pipes north 40 6 -120
+B ceiling_duct north 40 6 -117
+B ceiling_pipes north 41 6 -120
+B ceiling_duct north 41 6 -117
+B ceiling_pipes north 42 6 -120
+B ceiling_duct north 42 6 -117
+B ceiling_pipes north 43 6 -120
+B ceiling_duct north 43 6 -117
+B ceiling_pipes north 44 6 -120
+B ceiling_duct north 44 6 -117
+B ceiling_pipes north 45 6 -120
+B ceiling_duct north 45 6 -117
+B ceiling_pipes north 46 6 -120
+B ceiling_duct north 46 6 -117
+B ceiling_pipes north 47 6 -120
+B ceiling_duct north 47 6 -117
+B ceiling_pipes north 48 6 -120
+B ceiling_duct north 48 6 -117
+B ceiling_pipes north 49 6 -120
+B ceiling_duct north 49 6 -117
+B ceiling_pipes north 50 6 -120
+B ceiling_duct north 50 6 -117
+B ceiling_pipes north 51 6 -120
+B ceiling_duct north 51 6 -117
+B ceiling_pipes north 52 6 -120
+B ceiling_duct north 52 6 -117
+B ceiling_pipes north 53 6 -120
+B ceiling_duct north 53 6 -117
+B ceiling_pipes north 54 6 -120
+B ceiling_duct north 54 6 -117
+B ceiling_pipes north 55 6 -120
+B ceiling_duct north 55 6 -117
+B ceiling_pipes north 56 6 -120
+B ceiling_duct north 56 6 -117
+B ceiling_pipes north 57 6 -120
+B ceiling_duct north 57 6 -117
+B ceiling_pipes north 58 6 -120
+B ceiling_duct north 58 6 -117
+B ceiling_pipes north 59 6 -120
+B ceiling_duct north 59 6 -117
+B ceiling_pipes north 60 6 -120
+B ceiling_duct north 60 6 -117
+B ceiling_pipes north 61 6 -120
+B ceiling_duct north 61 6 -117
+B ceiling_pipes north 62 6 -120
+B ceiling_duct north 62 6 -117
+B ceiling_pipes north 63 6 -120
+B ceiling_duct north 63 6 -117
+B ceiling_pipes north 64 6 -120
+B ceiling_duct north 64 6 -117
+B ceiling_pipes north 65 6 -120
+B ceiling_duct north 65 6 -117
+B ceiling_pipes north 66 6 -120
+B ceiling_duct north 66 6 -117
+B ceiling_pipes north 67 6 -120
+B ceiling_duct north 67 6 -117
+B ceiling_pipes north 68 6 -120
+B ceiling_duct north 68 6 -117
+B ceiling_pipes north 69 6 -120
+B ceiling_duct north 69 6 -117
+B ceiling_pipes north 70 6 -120
+B ceiling_duct north 70 6 -117
+B ceiling_pipes north 71 6 -120
+B ceiling_duct north 71 6 -117
+B ceiling_pipes north 72 6 -120
+B ceiling_duct north 72 6 -117
+B ceiling_pipes north 73 6 -120
+B ceiling_duct north 73 6 -117
+B ceiling_pipes north 74 6 -120
+B ceiling_duct north 74 6 -117
+B ceiling_pipes north 75 6 -120
+B ceiling_duct north 75 6 -117
+B ceiling_pipes north 76 6 -120
+B ceiling_duct north 76 6 -117
+B ceiling_pipes north 77 6 -120
+B ceiling_duct north 77 6 -117
+B ceiling_pipes north 78 6 -120
+B ceiling_duct north 78 6 -117
+B ceiling_pipes north 79 6 -120
+B ceiling_duct north 79 6 -117
+B support_column south -61 1 -121
+B support_column north -61 1 -117
+B support_column south -61 2 -121
+B support_column north -61 2 -117
+B support_column south -61 3 -121
+B support_column north -61 3 -117
+B support_column south -61 4 -121
+B support_column north -61 4 -117
+B support_column south -61 5 -121
+B support_column north -61 5 -117
+B support_column south -42 1 -121
+B support_column north -42 1 -117
+B support_column south -42 2 -121
+B support_column north -42 2 -117
+B support_column south -42 3 -121
+B support_column north -42 3 -117
+B support_column south -42 4 -121
+B support_column north -42 4 -117
+B support_column south -42 5 -121
+B support_column north -42 5 -117
+B support_column south -23 1 -121
+B support_column north -23 1 -117
+B support_column south -23 2 -121
+B support_column north -23 2 -117
+B support_column south -23 3 -121
+B support_column north -23 3 -117
+B support_column south -23 4 -121
+B support_column north -23 4 -117
+B support_column south -23 5 -121
+B support_column north -23 5 -117
+B support_column south 23 1 -121
+B support_column north 23 1 -117
+B support_column south 23 2 -121
+B support_column north 23 2 -117
+B support_column south 23 3 -121
+B support_column north 23 3 -117
+B support_column south 23 4 -121
+B support_column north 23 4 -117
+B support_column south 23 5 -121
+B support_column north 23 5 -117
+B support_column south 42 1 -121
+B support_column north 42 1 -117
+B support_column south 42 2 -121
+B support_column north 42 2 -117
+B support_column south 42 3 -121
+B support_column north 42 3 -117
+B support_column south 42 4 -121
+B support_column north 42 4 -117
+B support_column south 42 5 -121
+B support_column north 42 5 -117
+B support_column south 61 1 -121
+B support_column north 61 1 -117
+B support_column south 61 2 -121
+B support_column north 61 2 -117
+B support_column south 61 3 -121
+B support_column north 61 3 -117
+B support_column south 61 4 -121
+B support_column north 61 4 -117
+B support_column south 61 5 -121
+B support_column north 61 5 -117
+B bench north -33 1 -117
+B trash_bin north -31 1 -117
+B bench north 33 1 -117
+B trash_bin north 35 1 -117
+B exit_sign south -5 5 -121
+B exit_sign south 5 5 -121
+B ceiling_pipes north -79 6 -97
+B ceiling_duct north -79 6 -94
+B ceiling_pipes north -78 6 -97
+B ceiling_duct north -78 6 -94
+B ceiling_pipes north -77 6 -97
+B ceiling_duct north -77 6 -94
+B ceiling_pipes north -76 6 -97
+B ceiling_duct north -76 6 -94
+B ceiling_pipes north -75 6 -97
+B ceiling_duct north -75 6 -94
+B ceiling_pipes north -74 6 -97
+B ceiling_duct north -74 6 -94
+B ceiling_pipes north -73 6 -97
+B ceiling_duct north -73 6 -94
+B ceiling_pipes north -72 6 -97
+B ceiling_duct north -72 6 -94
+B ceiling_pipes north -71 6 -97
+B ceiling_duct north -71 6 -94
+B ceiling_pipes north -70 6 -97
+B ceiling_duct north -70 6 -94
+B ceiling_pipes north -69 6 -97
+B ceiling_duct north -69 6 -94
+B ceiling_pipes north -68 6 -97
+B ceiling_duct north -68 6 -94
+B ceiling_pipes north -67 6 -97
+B ceiling_duct north -67 6 -94
+B ceiling_pipes north -66 6 -97
+B ceiling_duct north -66 6 -94
+B ceiling_pipes north -65 6 -97
+B ceiling_duct north -65 6 -94
+B ceiling_pipes north -64 6 -97
+B ceiling_duct north -64 6 -94
+B ceiling_pipes north -63 6 -97
+B ceiling_duct north -63 6 -94
+B ceiling_pipes north -62 6 -97
+B ceiling_duct north -62 6 -94
+B ceiling_pipes north -61 6 -97
+B ceiling_duct north -61 6 -94
+B ceiling_pipes north -60 6 -97
+B ceiling_duct north -60 6 -94
+B ceiling_pipes north -59 6 -97
+B ceiling_duct north -59 6 -94
+B ceiling_pipes north -58 6 -97
+B ceiling_duct north -58 6 -94
+B ceiling_pipes north -57 6 -97
+B ceiling_duct north -57 6 -94
+B ceiling_pipes north -56 6 -97
+B ceiling_duct north -56 6 -94
+B ceiling_pipes north -55 6 -97
+B ceiling_duct north -55 6 -94
+B ceiling_pipes north -54 6 -97
+B ceiling_duct north -54 6 -94
+B ceiling_pipes north -53 6 -97
+B ceiling_duct north -53 6 -94
+B ceiling_pipes north -52 6 -97
+B ceiling_duct north -52 6 -94
+B ceiling_pipes north -51 6 -97
+B ceiling_duct north -51 6 -94
+B ceiling_pipes north -50 6 -97
+B ceiling_duct north -50 6 -94
+B ceiling_pipes north -49 6 -97
+B ceiling_duct north -49 6 -94
+B ceiling_pipes north -48 6 -97
+B ceiling_duct north -48 6 -94
+B ceiling_pipes north -47 6 -97
+B ceiling_duct north -47 6 -94
+B ceiling_pipes north -46 6 -97
+B ceiling_duct north -46 6 -94
+B ceiling_pipes north -45 6 -97
+B ceiling_duct north -45 6 -94
+B ceiling_pipes north -44 6 -97
+B ceiling_duct north -44 6 -94
+B ceiling_pipes north -43 6 -97
+B ceiling_duct north -43 6 -94
+B ceiling_pipes north -42 6 -97
+B ceiling_duct north -42 6 -94
+B ceiling_pipes north -41 6 -97
+B ceiling_duct north -41 6 -94
+B ceiling_pipes north -40 6 -97
+B ceiling_duct north -40 6 -94
+B ceiling_pipes north -39 6 -97
+B ceiling_duct north -39 6 -94
+B ceiling_pipes north -38 6 -97
+B ceiling_duct north -38 6 -94
+B ceiling_pipes north -37 6 -97
+B ceiling_duct north -37 6 -94
+B ceiling_pipes north -36 6 -97
+B ceiling_duct north -36 6 -94
+B ceiling_pipes north -35 6 -97
+B ceiling_duct north -35 6 -94
+B ceiling_pipes north -34 6 -97
+B ceiling_duct north -34 6 -94
+B ceiling_pipes north -33 6 -97
+B ceiling_duct north -33 6 -94
+B ceiling_pipes north -32 6 -97
+B ceiling_duct north -32 6 -94
+B ceiling_pipes north -31 6 -97
+B ceiling_duct north -31 6 -94
+B ceiling_pipes north -30 6 -97
+B ceiling_duct north -30 6 -94
+B ceiling_pipes north -29 6 -97
+B ceiling_duct north -29 6 -94
+B ceiling_pipes north -28 6 -97
+B ceiling_duct north -28 6 -94
+B ceiling_pipes north -27 6 -97
+B ceiling_duct north -27 6 -94
+B ceiling_pipes north -26 6 -97
+B ceiling_duct north -26 6 -94
+B ceiling_pipes north -25 6 -97
+B ceiling_duct north -25 6 -94
+B ceiling_pipes north -24 6 -97
+B ceiling_duct north -24 6 -94
+B ceiling_pipes north -23 6 -97
+B ceiling_duct north -23 6 -94
+B ceiling_pipes north -22 6 -97
+B ceiling_duct north -22 6 -94
+B ceiling_pipes north -21 6 -97
+B ceiling_duct north -21 6 -94
+B ceiling_pipes north -20 6 -97
+B ceiling_duct north -20 6 -94
+B ceiling_pipes north -19 6 -97
+B ceiling_duct north -19 6 -94
+B ceiling_pipes north -18 6 -97
+B ceiling_duct north -18 6 -94
+B ceiling_pipes north -17 6 -97
+B ceiling_duct north -17 6 -94
+B ceiling_pipes north -16 6 -97
+B ceiling_duct north -16 6 -94
+B ceiling_pipes north -15 6 -97
+B ceiling_duct north -15 6 -94
+B ceiling_pipes north -14 6 -97
+B ceiling_duct north -14 6 -94
+B ceiling_pipes north -13 6 -97
+B ceiling_duct north -13 6 -94
+B ceiling_pipes north -12 6 -97
+B ceiling_duct north -12 6 -94
+B ceiling_pipes north -11 6 -97
+B ceiling_duct north -11 6 -94
+B ceiling_pipes north -10 6 -97
+B ceiling_duct north -10 6 -94
+B ceiling_pipes north -9 6 -97
+B ceiling_duct north -9 6 -94
+B ceiling_pipes north -8 6 -97
+B ceiling_duct north -8 6 -94
+B ceiling_pipes north -7 6 -97
+B ceiling_duct north -7 6 -94
+B ceiling_pipes north -6 6 -97
+B ceiling_duct north -6 6 -94
+B ceiling_pipes north -5 6 -97
+B ceiling_duct north -5 6 -94
+B ceiling_pipes north 5 6 -97
+B ceiling_duct north 5 6 -94
+B ceiling_pipes north 6 6 -97
+B ceiling_duct north 6 6 -94
+B ceiling_pipes north 7 6 -97
+B ceiling_duct north 7 6 -94
+B ceiling_pipes north 8 6 -97
+B ceiling_duct north 8 6 -94
+B ceiling_pipes north 9 6 -97
+B ceiling_duct north 9 6 -94
+B ceiling_pipes north 10 6 -97
+B ceiling_duct north 10 6 -94
+B ceiling_pipes north 11 6 -97
+B ceiling_duct north 11 6 -94
+B ceiling_pipes north 12 6 -97
+B ceiling_duct north 12 6 -94
+B ceiling_pipes north 13 6 -97
+B ceiling_duct north 13 6 -94
+B ceiling_pipes north 14 6 -97
+B ceiling_duct north 14 6 -94
+B ceiling_pipes north 15 6 -97
+B ceiling_duct north 15 6 -94
+B ceiling_pipes north 16 6 -97
+B ceiling_duct north 16 6 -94
+B ceiling_pipes north 17 6 -97
+B ceiling_duct north 17 6 -94
+B ceiling_pipes north 18 6 -97
+B ceiling_duct north 18 6 -94
+B ceiling_pipes north 19 6 -97
+B ceiling_duct north 19 6 -94
+B ceiling_pipes north 20 6 -97
+B ceiling_duct north 20 6 -94
+B ceiling_pipes north 21 6 -97
+B ceiling_duct north 21 6 -94
+B ceiling_pipes north 22 6 -97
+B ceiling_duct north 22 6 -94
+B ceiling_pipes north 23 6 -97
+B ceiling_duct north 23 6 -94
+B ceiling_pipes north 24 6 -97
+B ceiling_duct north 24 6 -94
+B ceiling_pipes north 25 6 -97
+B ceiling_duct north 25 6 -94
+B ceiling_pipes north 26 6 -97
+B ceiling_duct north 26 6 -94
+B ceiling_pipes north 27 6 -97
+B ceiling_duct north 27 6 -94
+B ceiling_pipes north 28 6 -97
+B ceiling_duct north 28 6 -94
+B ceiling_pipes north 29 6 -97
+B ceiling_duct north 29 6 -94
+B ceiling_pipes north 30 6 -97
+B ceiling_duct north 30 6 -94
+B ceiling_pipes north 31 6 -97
+B ceiling_duct north 31 6 -94
+B ceiling_pipes north 32 6 -97
+B ceiling_duct north 32 6 -94
+B ceiling_pipes north 33 6 -97
+B ceiling_duct north 33 6 -94
+B ceiling_pipes north 34 6 -97
+B ceiling_duct north 34 6 -94
+B ceiling_pipes north 35 6 -97
+B ceiling_duct north 35 6 -94
+B ceiling_pipes north 36 6 -97
+B ceiling_duct north 36 6 -94
+B ceiling_pipes north 37 6 -97
+B ceiling_duct north 37 6 -94
+B ceiling_pipes north 38 6 -97
+B ceiling_duct north 38 6 -94
+B ceiling_pipes north 39 6 -97
+B ceiling_duct north 39 6 -94
+B ceiling_pipes north 40 6 -97
+B ceiling_duct north 40 6 -94
+B ceiling_pipes north 41 6 -97
+B ceiling_duct north 41 6 -94
+B ceiling_pipes north 42 6 -97
+B ceiling_duct north 42 6 -94
+B ceiling_pipes north 43 6 -97
+B ceiling_duct north 43 6 -94
+B ceiling_pipes north 44 6 -97
+B ceiling_duct north 44 6 -94
+B ceiling_pipes north 45 6 -97
+B ceiling_duct north 45 6 -94
+B ceiling_pipes north 46 6 -97
+B ceiling_duct north 46 6 -94
+B ceiling_pipes north 47 6 -97
+B ceiling_duct north 47 6 -94
+B ceiling_pipes north 48 6 -97
+B ceiling_duct north 48 6 -94
+B ceiling_pipes north 49 6 -97
+B ceiling_duct north 49 6 -94
+B ceiling_pipes north 50 6 -97
+B ceiling_duct north 50 6 -94
+B ceiling_pipes north 51 6 -97
+B ceiling_duct north 51 6 -94
+B ceiling_pipes north 52 6 -97
+B ceiling_duct north 52 6 -94
+B ceiling_pipes north 53 6 -97
+B ceiling_duct north 53 6 -94
+B ceiling_pipes north 54 6 -97
+B ceiling_duct north 54 6 -94
+B ceiling_pipes north 55 6 -97
+B ceiling_duct north 55 6 -94
+B ceiling_pipes north 56 6 -97
+B ceiling_duct north 56 6 -94
+B ceiling_pipes north 57 6 -97
+B ceiling_duct north 57 6 -94
+B ceiling_pipes north 58 6 -97
+B ceiling_duct north 58 6 -94
+B ceiling_pipes north 59 6 -97
+B ceiling_duct north 59 6 -94
+B ceiling_pipes north 60 6 -97
+B ceiling_duct north 60 6 -94
+B ceiling_pipes north 61 6 -97
+B ceiling_duct north 61 6 -94
+B ceiling_pipes north 62 6 -97
+B ceiling_duct north 62 6 -94
+B ceiling_pipes north 63 6 -97
+B ceiling_duct north 63 6 -94
+B ceiling_pipes north 64 6 -97
+B ceiling_duct north 64 6 -94
+B ceiling_pipes north 65 6 -97
+B ceiling_duct north 65 6 -94
+B ceiling_pipes north 66 6 -97
+B ceiling_duct north 66 6 -94
+B ceiling_pipes north 67 6 -97
+B ceiling_duct north 67 6 -94
+B ceiling_pipes north 68 6 -97
+B ceiling_duct north 68 6 -94
+B ceiling_pipes north 69 6 -97
+B ceiling_duct north 69 6 -94
+B ceiling_pipes north 70 6 -97
+B ceiling_duct north 70 6 -94
+B ceiling_pipes north 71 6 -97
+B ceiling_duct north 71 6 -94
+B ceiling_pipes north 72 6 -97
+B ceiling_duct north 72 6 -94
+B ceiling_pipes north 73 6 -97
+B ceiling_duct north 73 6 -94
+B ceiling_pipes north 74 6 -97
+B ceiling_duct north 74 6 -94
+B ceiling_pipes north 75 6 -97
+B ceiling_duct north 75 6 -94
+B ceiling_pipes north 76 6 -97
+B ceiling_duct north 76 6 -94
+B ceiling_pipes north 77 6 -97
+B ceiling_duct north 77 6 -94
+B ceiling_pipes north 78 6 -97
+B ceiling_duct north 78 6 -94
+B ceiling_pipes north 79 6 -97
+B ceiling_duct north 79 6 -94
+B support_column south -61 1 -98
+B support_column north -61 1 -94
+B support_column south -61 2 -98
+B support_column north -61 2 -94
+B support_column south -61 3 -98
+B support_column north -61 3 -94
+B support_column south -61 4 -98
+B support_column north -61 4 -94
+B support_column south -61 5 -98
+B support_column north -61 5 -94
+B support_column south -42 1 -98
+B support_column north -42 1 -94
+B support_column south -42 2 -98
+B support_column north -42 2 -94
+B support_column south -42 3 -98
+B support_column north -42 3 -94
+B support_column south -42 4 -98
+B support_column north -42 4 -94
+B support_column south -42 5 -98
+B support_column north -42 5 -94
+B support_column south -23 1 -98
+B support_column north -23 1 -94
+B support_column south -23 2 -98
+B support_column north -23 2 -94
+B support_column south -23 3 -98
+B support_column north -23 3 -94
+B support_column south -23 4 -98
+B support_column north -23 4 -94
+B support_column south -23 5 -98
+B support_column north -23 5 -94
+B support_column south 23 1 -98
+B support_column north 23 1 -94
+B support_column south 23 2 -98
+B support_column north 23 2 -94
+B support_column south 23 3 -98
+B support_column north 23 3 -94
+B support_column south 23 4 -98
+B support_column north 23 4 -94
+B support_column south 23 5 -98
+B support_column north 23 5 -94
+B support_column south 42 1 -98
+B support_column north 42 1 -94
+B support_column south 42 2 -98
+B support_column north 42 2 -94
+B support_column south 42 3 -98
+B support_column north 42 3 -94
+B support_column south 42 4 -98
+B support_column north 42 4 -94
+B support_column south 42 5 -98
+B support_column north 42 5 -94
+B support_column south 61 1 -98
+B support_column north 61 1 -94
+B support_column south 61 2 -98
+B support_column north 61 2 -94
+B support_column south 61 3 -98
+B support_column north 61 3 -94
+B support_column south 61 4 -98
+B support_column north 61 4 -94
+B support_column south 61 5 -98
+B support_column north 61 5 -94
+B bench north -33 1 -94
+B trash_bin north -31 1 -94
+B bench north 33 1 -94
+B trash_bin north 35 1 -94
+B exit_sign south -5 5 -98
+B exit_sign south 5 5 -98
+B ceiling_pipes north -79 6 -74
+B ceiling_duct north -79 6 -71
+B ceiling_pipes north -78 6 -74
+B ceiling_duct north -78 6 -71
+B ceiling_pipes north -77 6 -74
+B ceiling_duct north -77 6 -71
+B ceiling_pipes north -76 6 -74
+B ceiling_duct north -76 6 -71
+B ceiling_pipes north -75 6 -74
+B ceiling_duct north -75 6 -71
+B ceiling_pipes north -74 6 -74
+B ceiling_duct north -74 6 -71
+B ceiling_pipes north -73 6 -74
+B ceiling_duct north -73 6 -71
+B ceiling_pipes north -72 6 -74
+B ceiling_duct north -72 6 -71
+B ceiling_pipes north -71 6 -74
+B ceiling_duct north -71 6 -71
+B ceiling_pipes north -70 6 -74
+B ceiling_duct north -70 6 -71
+B ceiling_pipes north -69 6 -74
+B ceiling_duct north -69 6 -71
+B ceiling_pipes north -68 6 -74
+B ceiling_duct north -68 6 -71
+B ceiling_pipes north -67 6 -74
+B ceiling_duct north -67 6 -71
+B ceiling_pipes north -66 6 -74
+B ceiling_duct north -66 6 -71
+B ceiling_pipes north -65 6 -74
+B ceiling_duct north -65 6 -71
+B ceiling_pipes north -64 6 -74
+B ceiling_duct north -64 6 -71
+B ceiling_pipes north -63 6 -74
+B ceiling_duct north -63 6 -71
+B ceiling_pipes north -62 6 -74
+B ceiling_duct north -62 6 -71
+B ceiling_pipes north -61 6 -74
+B ceiling_duct north -61 6 -71
+B ceiling_pipes north -60 6 -74
+B ceiling_duct north -60 6 -71
+B ceiling_pipes north -59 6 -74
+B ceiling_duct north -59 6 -71
+B ceiling_pipes north -58 6 -74
+B ceiling_duct north -58 6 -71
+B ceiling_pipes north -57 6 -74
+B ceiling_duct north -57 6 -71
+B ceiling_pipes north -56 6 -74
+B ceiling_duct north -56 6 -71
+B ceiling_pipes north -55 6 -74
+B ceiling_duct north -55 6 -71
+B ceiling_pipes north -54 6 -74
+B ceiling_duct north -54 6 -71
+B ceiling_pipes north -53 6 -74
+B ceiling_duct north -53 6 -71
+B ceiling_pipes north -52 6 -74
+B ceiling_duct north -52 6 -71
+B ceiling_pipes north -51 6 -74
+B ceiling_duct north -51 6 -71
+B ceiling_pipes north -50 6 -74
+B ceiling_duct north -50 6 -71
+B ceiling_pipes north -49 6 -74
+B ceiling_duct north -49 6 -71
+B ceiling_pipes north -48 6 -74
+B ceiling_duct north -48 6 -71
+B ceiling_pipes north -47 6 -74
+B ceiling_duct north -47 6 -71
+B ceiling_pipes north -46 6 -74
+B ceiling_duct north -46 6 -71
+B ceiling_pipes north -45 6 -74
+B ceiling_duct north -45 6 -71
+B ceiling_pipes north -44 6 -74
+B ceiling_duct north -44 6 -71
+B ceiling_pipes north -43 6 -74
+B ceiling_duct north -43 6 -71
+B ceiling_pipes north -42 6 -74
+B ceiling_duct north -42 6 -71
+B ceiling_pipes north -41 6 -74
+B ceiling_duct north -41 6 -71
+B ceiling_pipes north -40 6 -74
+B ceiling_duct north -40 6 -71
+B ceiling_pipes north -39 6 -74
+B ceiling_duct north -39 6 -71
+B ceiling_pipes north -38 6 -74
+B ceiling_duct north -38 6 -71
+B ceiling_pipes north -37 6 -74
+B ceiling_duct north -37 6 -71
+B ceiling_pipes north -36 6 -74
+B ceiling_duct north -36 6 -71
+B ceiling_pipes north -35 6 -74
+B ceiling_duct north -35 6 -71
+B ceiling_pipes north -34 6 -74
+B ceiling_duct north -34 6 -71
+B ceiling_pipes north -33 6 -74
+B ceiling_duct north -33 6 -71
+B ceiling_pipes north -32 6 -74
+B ceiling_duct north -32 6 -71
+B ceiling_pipes north -31 6 -74
+B ceiling_duct north -31 6 -71
+B ceiling_pipes north -30 6 -74
+B ceiling_duct north -30 6 -71
+B ceiling_pipes north -29 6 -74
+B ceiling_duct north -29 6 -71
+B ceiling_pipes north -28 6 -74
+B ceiling_duct north -28 6 -71
+B ceiling_pipes north -27 6 -74
+B ceiling_duct north -27 6 -71
+B ceiling_pipes north -26 6 -74
+B ceiling_duct north -26 6 -71
+B ceiling_pipes north -25 6 -74
+B ceiling_duct north -25 6 -71
+B ceiling_pipes north -24 6 -74
+B ceiling_duct north -24 6 -71
+B ceiling_pipes north -23 6 -74
+B ceiling_duct north -23 6 -71
+B ceiling_pipes north -22 6 -74
+B ceiling_duct north -22 6 -71
+B ceiling_pipes north -21 6 -74
+B ceiling_duct north -21 6 -71
+B ceiling_pipes north -20 6 -74
+B ceiling_duct north -20 6 -71
+B ceiling_pipes north -19 6 -74
+B ceiling_duct north -19 6 -71
+B ceiling_pipes north -18 6 -74
+B ceiling_duct north -18 6 -71
+B ceiling_pipes north -17 6 -74
+B ceiling_duct north -17 6 -71
+B ceiling_pipes north -16 6 -74
+B ceiling_duct north -16 6 -71
+B ceiling_pipes north -15 6 -74
+B ceiling_duct north -15 6 -71
+B ceiling_pipes north -14 6 -74
+B ceiling_duct north -14 6 -71
+B ceiling_pipes north -13 6 -74
+B ceiling_duct north -13 6 -71
+B ceiling_pipes north -12 6 -74
+B ceiling_duct north -12 6 -71
+B ceiling_pipes north -11 6 -74
+B ceiling_duct north -11 6 -71
+B ceiling_pipes north -10 6 -74
+B ceiling_duct north -10 6 -71
+B ceiling_pipes north -9 6 -74
+B ceiling_duct north -9 6 -71
+B ceiling_pipes north -8 6 -74
+B ceiling_duct north -8 6 -71
+B ceiling_pipes north -7 6 -74
+B ceiling_duct north -7 6 -71
+B ceiling_pipes north -6 6 -74
+B ceiling_duct north -6 6 -71
+B ceiling_pipes north -5 6 -74
+B ceiling_duct north -5 6 -71
+B ceiling_pipes north 5 6 -74
+B ceiling_duct north 5 6 -71
+B ceiling_pipes north 6 6 -74
+B ceiling_duct north 6 6 -71
+B ceiling_pipes north 7 6 -74
+B ceiling_duct north 7 6 -71
+B ceiling_pipes north 8 6 -74
+B ceiling_duct north 8 6 -71
+B ceiling_pipes north 9 6 -74
+B ceiling_duct north 9 6 -71
+B ceiling_pipes north 10 6 -74
+B ceiling_duct north 10 6 -71
+B ceiling_pipes north 11 6 -74
+B ceiling_duct north 11 6 -71
+B ceiling_pipes north 12 6 -74
+B ceiling_duct north 12 6 -71
+B ceiling_pipes north 13 6 -74
+B ceiling_duct north 13 6 -71
+B ceiling_pipes north 14 6 -74
+B ceiling_duct north 14 6 -71
+B ceiling_pipes north 15 6 -74
+B ceiling_duct north 15 6 -71
+B ceiling_pipes north 16 6 -74
+B ceiling_duct north 16 6 -71
+B ceiling_pipes north 17 6 -74
+B ceiling_duct north 17 6 -71
+B ceiling_pipes north 18 6 -74
+B ceiling_duct north 18 6 -71
+B ceiling_pipes north 19 6 -74
+B ceiling_duct north 19 6 -71
+B ceiling_pipes north 20 6 -74
+B ceiling_duct north 20 6 -71
+B ceiling_pipes north 21 6 -74
+B ceiling_duct north 21 6 -71
+B ceiling_pipes north 22 6 -74
+B ceiling_duct north 22 6 -71
+B ceiling_pipes north 23 6 -74
+B ceiling_duct north 23 6 -71
+B ceiling_pipes north 24 6 -74
+B ceiling_duct north 24 6 -71
+B ceiling_pipes north 25 6 -74
+B ceiling_duct north 25 6 -71
+B ceiling_pipes north 26 6 -74
+B ceiling_duct north 26 6 -71
+B ceiling_pipes north 27 6 -74
+B ceiling_duct north 27 6 -71
+B ceiling_pipes north 28 6 -74
+B ceiling_duct north 28 6 -71
+B ceiling_pipes north 29 6 -74
+B ceiling_duct north 29 6 -71
+B ceiling_pipes north 30 6 -74
+B ceiling_duct north 30 6 -71
+B ceiling_pipes north 31 6 -74
+B ceiling_duct north 31 6 -71
+B ceiling_pipes north 32 6 -74
+B ceiling_duct north 32 6 -71
+B ceiling_pipes north 33 6 -74
+B ceiling_duct north 33 6 -71
+B ceiling_pipes north 34 6 -74
+B ceiling_duct north 34 6 -71
+B ceiling_pipes north 35 6 -74
+B ceiling_duct north 35 6 -71
+B ceiling_pipes north 36 6 -74
+B ceiling_duct north 36 6 -71
+B ceiling_pipes north 37 6 -74
+B ceiling_duct north 37 6 -71
+B ceiling_pipes north 38 6 -74
+B ceiling_duct north 38 6 -71
+B ceiling_pipes north 39 6 -74
+B ceiling_duct north 39 6 -71
+B ceiling_pipes north 40 6 -74
+B ceiling_duct north 40 6 -71
+B ceiling_pipes north 41 6 -74
+B ceiling_duct north 41 6 -71
+B ceiling_pipes north 42 6 -74
+B ceiling_duct north 42 6 -71
+B ceiling_pipes north 43 6 -74
+B ceiling_duct north 43 6 -71
+B ceiling_pipes north 44 6 -74
+B ceiling_duct north 44 6 -71
+B ceiling_pipes north 45 6 -74
+B ceiling_duct north 45 6 -71
+B ceiling_pipes north 46 6 -74
+B ceiling_duct north 46 6 -71
+B ceiling_pipes north 47 6 -74
+B ceiling_duct north 47 6 -71
+B ceiling_pipes north 48 6 -74
+B ceiling_duct north 48 6 -71
+B ceiling_pipes north 49 6 -74
+B ceiling_duct north 49 6 -71
+B ceiling_pipes north 50 6 -74
+B ceiling_duct north 50 6 -71
+B ceiling_pipes north 51 6 -74
+B ceiling_duct north 51 6 -71
+B ceiling_pipes north 52 6 -74
+B ceiling_duct north 52 6 -71
+B ceiling_pipes north 53 6 -74
+B ceiling_duct north 53 6 -71
+B ceiling_pipes north 54 6 -74
+B ceiling_duct north 54 6 -71
+B ceiling_pipes north 55 6 -74
+B ceiling_duct north 55 6 -71
+B ceiling_pipes north 56 6 -74
+B ceiling_duct north 56 6 -71
+B ceiling_pipes north 57 6 -74
+B ceiling_duct north 57 6 -71
+B ceiling_pipes north 58 6 -74
+B ceiling_duct north 58 6 -71
+B ceiling_pipes north 59 6 -74
+B ceiling_duct north 59 6 -71
+B ceiling_pipes north 60 6 -74
+B ceiling_duct north 60 6 -71
+B ceiling_pipes north 61 6 -74
+B ceiling_duct north 61 6 -71
+B ceiling_pipes north 62 6 -74
+B ceiling_duct north 62 6 -71
+B ceiling_pipes north 63 6 -74
+B ceiling_duct north 63 6 -71
+B ceiling_pipes north 64 6 -74
+B ceiling_duct north 64 6 -71
+B ceiling_pipes north 65 6 -74
+B ceiling_duct north 65 6 -71
+B ceiling_pipes north 66 6 -74
+B ceiling_duct north 66 6 -71
+B ceiling_pipes north 67 6 -74
+B ceiling_duct north 67 6 -71
+B ceiling_pipes north 68 6 -74
+B ceiling_duct north 68 6 -71
+B ceiling_pipes north 69 6 -74
+B ceiling_duct north 69 6 -71
+B ceiling_pipes north 70 6 -74
+B ceiling_duct north 70 6 -71
+B ceiling_pipes north 71 6 -74
+B ceiling_duct north 71 6 -71
+B ceiling_pipes north 72 6 -74
+B ceiling_duct north 72 6 -71
+B ceiling_pipes north 73 6 -74
+B ceiling_duct north 73 6 -71
+B ceiling_pipes north 74 6 -74
+B ceiling_duct north 74 6 -71
+B ceiling_pipes north 75 6 -74
+B ceiling_duct north 75 6 -71
+B ceiling_pipes north 76 6 -74
+B ceiling_duct north 76 6 -71
+B ceiling_pipes north 77 6 -74
+B ceiling_duct north 77 6 -71
+B ceiling_pipes north 78 6 -74
+B ceiling_duct north 78 6 -71
+B ceiling_pipes north 79 6 -74
+B ceiling_duct north 79 6 -71
+B support_column south -61 1 -75
+B support_column north -61 1 -71
+B support_column south -61 2 -75
+B support_column north -61 2 -71
+B support_column south -61 3 -75
+B support_column north -61 3 -71
+B support_column south -61 4 -75
+B support_column north -61 4 -71
+B support_column south -61 5 -75
+B support_column north -61 5 -71
+B support_column south -42 1 -75
+B support_column north -42 1 -71
+B support_column south -42 2 -75
+B support_column north -42 2 -71
+B support_column south -42 3 -75
+B support_column north -42 3 -71
+B support_column south -42 4 -75
+B support_column north -42 4 -71
+B support_column south -42 5 -75
+B support_column north -42 5 -71
+B support_column south -23 1 -75
+B support_column north -23 1 -71
+B support_column south -23 2 -75
+B support_column north -23 2 -71
+B support_column south -23 3 -75
+B support_column north -23 3 -71
+B support_column south -23 4 -75
+B support_column north -23 4 -71
+B support_column south -23 5 -75
+B support_column north -23 5 -71
+B support_column south 23 1 -75
+B support_column north 23 1 -71
+B support_column south 23 2 -75
+B support_column north 23 2 -71
+B support_column south 23 3 -75
+B support_column north 23 3 -71
+B support_column south 23 4 -75
+B support_column north 23 4 -71
+B support_column south 23 5 -75
+B support_column north 23 5 -71
+B support_column south 42 1 -75
+B support_column north 42 1 -71
+B support_column south 42 2 -75
+B support_column north 42 2 -71
+B support_column south 42 3 -75
+B support_column north 42 3 -71
+B support_column south 42 4 -75
+B support_column north 42 4 -71
+B support_column south 42 5 -75
+B support_column north 42 5 -71
+B support_column south 61 1 -75
+B support_column north 61 1 -71
+B support_column south 61 2 -75
+B support_column north 61 2 -71
+B support_column south 61 3 -75
+B support_column north 61 3 -71
+B support_column south 61 4 -75
+B support_column north 61 4 -71
+B support_column south 61 5 -75
+B support_column north 61 5 -71
+B bench north -33 1 -71
+B trash_bin north -31 1 -71
+B bench north 33 1 -71
+B trash_bin north 35 1 -71
+B exit_sign south -5 5 -75
+B exit_sign south 5 5 -75
+B ceiling_pipes north -79 6 -51
+B ceiling_duct north -79 6 -48
+B ceiling_pipes north -78 6 -51
+B ceiling_duct north -78 6 -48
+B ceiling_pipes north -77 6 -51
+B ceiling_duct north -77 6 -48
+B ceiling_pipes north -76 6 -51
+B ceiling_duct north -76 6 -48
+B ceiling_pipes north -75 6 -51
+B ceiling_duct north -75 6 -48
+B ceiling_pipes north -74 6 -51
+B ceiling_duct north -74 6 -48
+B ceiling_pipes north -73 6 -51
+B ceiling_duct north -73 6 -48
+B ceiling_pipes north -72 6 -51
+B ceiling_duct north -72 6 -48
+B ceiling_pipes north -71 6 -51
+B ceiling_duct north -71 6 -48
+B ceiling_pipes north -70 6 -51
+B ceiling_duct north -70 6 -48
+B ceiling_pipes north -69 6 -51
+B ceiling_duct north -69 6 -48
+B ceiling_pipes north -68 6 -51
+B ceiling_duct north -68 6 -48
+B ceiling_pipes north -67 6 -51
+B ceiling_duct north -67 6 -48
+B ceiling_pipes north -66 6 -51
+B ceiling_duct north -66 6 -48
+B ceiling_pipes north -65 6 -51
+B ceiling_duct north -65 6 -48
+B ceiling_pipes north -64 6 -51
+B ceiling_duct north -64 6 -48
+B ceiling_pipes north -63 6 -51
+B ceiling_duct north -63 6 -48
+B ceiling_pipes north -62 6 -51
+B ceiling_duct north -62 6 -48
+B ceiling_pipes north -61 6 -51
+B ceiling_duct north -61 6 -48
+B ceiling_pipes north -60 6 -51
+B ceiling_duct north -60 6 -48
+B ceiling_pipes north -59 6 -51
+B ceiling_duct north -59 6 -48
+B ceiling_pipes north -58 6 -51
+B ceiling_duct north -58 6 -48
+B ceiling_pipes north -57 6 -51
+B ceiling_duct north -57 6 -48
+B ceiling_pipes north -56 6 -51
+B ceiling_duct north -56 6 -48
+B ceiling_pipes north -55 6 -51
+B ceiling_duct north -55 6 -48
+B ceiling_pipes north -54 6 -51
+B ceiling_duct north -54 6 -48
+B ceiling_pipes north -53 6 -51
+B ceiling_duct north -53 6 -48
+B ceiling_pipes north -52 6 -51
+B ceiling_duct north -52 6 -48
+B ceiling_pipes north -51 6 -51
+B ceiling_duct north -51 6 -48
+B ceiling_pipes north -50 6 -51
+B ceiling_duct north -50 6 -48
+B ceiling_pipes north -49 6 -51
+B ceiling_duct north -49 6 -48
+B ceiling_pipes north -48 6 -51
+B ceiling_duct north -48 6 -48
+B ceiling_pipes north -47 6 -51
+B ceiling_duct north -47 6 -48
+B ceiling_pipes north -46 6 -51
+B ceiling_duct north -46 6 -48
+B ceiling_pipes north -45 6 -51
+B ceiling_duct north -45 6 -48
+B ceiling_pipes north -44 6 -51
+B ceiling_duct north -44 6 -48
+B ceiling_pipes north -43 6 -51
+B ceiling_duct north -43 6 -48
+B ceiling_pipes north -42 6 -51
+B ceiling_duct north -42 6 -48
+B ceiling_pipes north -41 6 -51
+B ceiling_duct north -41 6 -48
+B ceiling_pipes north -40 6 -51
+B ceiling_duct north -40 6 -48
+B ceiling_pipes north -39 6 -51
+B ceiling_duct north -39 6 -48
+B ceiling_pipes north -38 6 -51
+B ceiling_duct north -38 6 -48
+B ceiling_pipes north -37 6 -51
+B ceiling_duct north -37 6 -48
+B ceiling_pipes north -36 6 -51
+B ceiling_duct north -36 6 -48
+B ceiling_pipes north -35 6 -51
+B ceiling_duct north -35 6 -48
+B ceiling_pipes north -34 6 -51
+B ceiling_duct north -34 6 -48
+B ceiling_pipes north -33 6 -51
+B ceiling_duct north -33 6 -48
+B ceiling_pipes north -32 6 -51
+B ceiling_duct north -32 6 -48
+B ceiling_pipes north -31 6 -51
+B ceiling_duct north -31 6 -48
+B ceiling_pipes north -30 6 -51
+B ceiling_duct north -30 6 -48
+B ceiling_pipes north -29 6 -51
+B ceiling_duct north -29 6 -48
+B ceiling_pipes north -28 6 -51
+B ceiling_duct north -28 6 -48
+B ceiling_pipes north -27 6 -51
+B ceiling_duct north -27 6 -48
+B ceiling_pipes north -26 6 -51
+B ceiling_duct north -26 6 -48
+B ceiling_pipes north -25 6 -51
+B ceiling_duct north -25 6 -48
+B ceiling_pipes north -24 6 -51
+B ceiling_duct north -24 6 -48
+B ceiling_pipes north -23 6 -51
+B ceiling_duct north -23 6 -48
+B ceiling_pipes north -22 6 -51
+B ceiling_duct north -22 6 -48
+B ceiling_pipes north -21 6 -51
+B ceiling_duct north -21 6 -48
+B ceiling_pipes north -20 6 -51
+B ceiling_duct north -20 6 -48
+B ceiling_pipes north -19 6 -51
+B ceiling_duct north -19 6 -48
+B ceiling_pipes north -18 6 -51
+B ceiling_duct north -18 6 -48
+B ceiling_pipes north -17 6 -51
+B ceiling_duct north -17 6 -48
+B ceiling_pipes north -16 6 -51
+B ceiling_duct north -16 6 -48
+B ceiling_pipes north -15 6 -51
+B ceiling_duct north -15 6 -48
+B ceiling_pipes north -14 6 -51
+B ceiling_duct north -14 6 -48
+B ceiling_pipes north -13 6 -51
+B ceiling_duct north -13 6 -48
+B ceiling_pipes north -12 6 -51
+B ceiling_duct north -12 6 -48
+B ceiling_pipes north -11 6 -51
+B ceiling_duct north -11 6 -48
+B ceiling_pipes north -10 6 -51
+B ceiling_duct north -10 6 -48
+B ceiling_pipes north -9 6 -51
+B ceiling_duct north -9 6 -48
+B ceiling_pipes north -8 6 -51
+B ceiling_duct north -8 6 -48
+B ceiling_pipes north -7 6 -51
+B ceiling_duct north -7 6 -48
+B ceiling_pipes north -6 6 -51
+B ceiling_duct north -6 6 -48
+B ceiling_pipes north -5 6 -51
+B ceiling_duct north -5 6 -48
+B ceiling_pipes north 5 6 -51
+B ceiling_duct north 5 6 -48
+B ceiling_pipes north 6 6 -51
+B ceiling_duct north 6 6 -48
+B ceiling_pipes north 7 6 -51
+B ceiling_duct north 7 6 -48
+B ceiling_pipes north 8 6 -51
+B ceiling_duct north 8 6 -48
+B ceiling_pipes north 9 6 -51
+B ceiling_duct north 9 6 -48
+B ceiling_pipes north 10 6 -51
+B ceiling_duct north 10 6 -48
+B ceiling_pipes north 11 6 -51
+B ceiling_duct north 11 6 -48
+B ceiling_pipes north 12 6 -51
+B ceiling_duct north 12 6 -48
+B ceiling_pipes north 13 6 -51
+B ceiling_duct north 13 6 -48
+B ceiling_pipes north 14 6 -51
+B ceiling_duct north 14 6 -48
+B ceiling_pipes north 15 6 -51
+B ceiling_duct north 15 6 -48
+B ceiling_pipes north 16 6 -51
+B ceiling_duct north 16 6 -48
+B ceiling_pipes north 17 6 -51
+B ceiling_duct north 17 6 -48
+B ceiling_pipes north 18 6 -51
+B ceiling_duct north 18 6 -48
+B ceiling_pipes north 19 6 -51
+B ceiling_duct north 19 6 -48
+B ceiling_pipes north 20 6 -51
+B ceiling_duct north 20 6 -48
+B ceiling_pipes north 21 6 -51
+B ceiling_duct north 21 6 -48
+B ceiling_pipes north 22 6 -51
+B ceiling_duct north 22 6 -48
+B ceiling_pipes north 23 6 -51
+B ceiling_duct north 23 6 -48
+B ceiling_pipes north 24 6 -51
+B ceiling_duct north 24 6 -48
+B ceiling_pipes north 25 6 -51
+B ceiling_duct north 25 6 -48
+B ceiling_pipes north 26 6 -51
+B ceiling_duct north 26 6 -48
+B ceiling_pipes north 27 6 -51
+B ceiling_duct north 27 6 -48
+B ceiling_pipes north 28 6 -51
+B ceiling_duct north 28 6 -48
+B ceiling_pipes north 29 6 -51
+B ceiling_duct north 29 6 -48
+B ceiling_pipes north 30 6 -51
+B ceiling_duct north 30 6 -48
+B ceiling_pipes north 31 6 -51
+B ceiling_duct north 31 6 -48
+B ceiling_pipes north 32 6 -51
+B ceiling_duct north 32 6 -48
+B ceiling_pipes north 33 6 -51
+B ceiling_duct north 33 6 -48
+B ceiling_pipes north 34 6 -51
+B ceiling_duct north 34 6 -48
+B ceiling_pipes north 35 6 -51
+B ceiling_duct north 35 6 -48
+B ceiling_pipes north 36 6 -51
+B ceiling_duct north 36 6 -48
+B ceiling_pipes north 37 6 -51
+B ceiling_duct north 37 6 -48
+B ceiling_pipes north 38 6 -51
+B ceiling_duct north 38 6 -48
+B ceiling_pipes north 39 6 -51
+B ceiling_duct north 39 6 -48
+B ceiling_pipes north 40 6 -51
+B ceiling_duct north 40 6 -48
+B ceiling_pipes north 41 6 -51
+B ceiling_duct north 41 6 -48
+B ceiling_pipes north 42 6 -51
+B ceiling_duct north 42 6 -48
+B ceiling_pipes north 43 6 -51
+B ceiling_duct north 43 6 -48
+B ceiling_pipes north 44 6 -51
+B ceiling_duct north 44 6 -48
+B ceiling_pipes north 45 6 -51
+B ceiling_duct north 45 6 -48
+B ceiling_pipes north 46 6 -51
+B ceiling_duct north 46 6 -48
+B ceiling_pipes north 47 6 -51
+B ceiling_duct north 47 6 -48
+B ceiling_pipes north 48 6 -51
+B ceiling_duct north 48 6 -48
+B ceiling_pipes north 49 6 -51
+B ceiling_duct north 49 6 -48
+B ceiling_pipes north 50 6 -51
+B ceiling_duct north 50 6 -48
+B ceiling_pipes north 51 6 -51
+B ceiling_duct north 51 6 -48
+B ceiling_pipes north 52 6 -51
+B ceiling_duct north 52 6 -48
+B ceiling_pipes north 53 6 -51
+B ceiling_duct north 53 6 -48
+B ceiling_pipes north 54 6 -51
+B ceiling_duct north 54 6 -48
+B ceiling_pipes north 55 6 -51
+B ceiling_duct north 55 6 -48
+B ceiling_pipes north 56 6 -51
+B ceiling_duct north 56 6 -48
+B ceiling_pipes north 57 6 -51
+B ceiling_duct north 57 6 -48
+B ceiling_pipes north 58 6 -51
+B ceiling_duct north 58 6 -48
+B ceiling_pipes north 59 6 -51
+B ceiling_duct north 59 6 -48
+B ceiling_pipes north 60 6 -51
+B ceiling_duct north 60 6 -48
+B ceiling_pipes north 61 6 -51
+B ceiling_duct north 61 6 -48
+B ceiling_pipes north 62 6 -51
+B ceiling_duct north 62 6 -48
+B ceiling_pipes north 63 6 -51
+B ceiling_duct north 63 6 -48
+B ceiling_pipes north 64 6 -51
+B ceiling_duct north 64 6 -48
+B ceiling_pipes north 65 6 -51
+B ceiling_duct north 65 6 -48
+B ceiling_pipes north 66 6 -51
+B ceiling_duct north 66 6 -48
+B ceiling_pipes north 67 6 -51
+B ceiling_duct north 67 6 -48
+B ceiling_pipes north 68 6 -51
+B ceiling_duct north 68 6 -48
+B ceiling_pipes north 69 6 -51
+B ceiling_duct north 69 6 -48
+B ceiling_pipes north 70 6 -51
+B ceiling_duct north 70 6 -48
+B ceiling_pipes north 71 6 -51
+B ceiling_duct north 71 6 -48
+B ceiling_pipes north 72 6 -51
+B ceiling_duct north 72 6 -48
+B ceiling_pipes north 73 6 -51
+B ceiling_duct north 73 6 -48
+B ceiling_pipes north 74 6 -51
+B ceiling_duct north 74 6 -48
+B ceiling_pipes north 75 6 -51
+B ceiling_duct north 75 6 -48
+B ceiling_pipes north 76 6 -51
+B ceiling_duct north 76 6 -48
+B ceiling_pipes north 77 6 -51
+B ceiling_duct north 77 6 -48
+B ceiling_pipes north 78 6 -51
+B ceiling_duct north 78 6 -48
+B ceiling_pipes north 79 6 -51
+B ceiling_duct north 79 6 -48
+B support_column south -61 1 -52
+B support_column north -61 1 -48
+B support_column south -61 2 -52
+B support_column north -61 2 -48
+B support_column south -61 3 -52
+B support_column north -61 3 -48
+B support_column south -61 4 -52
+B support_column north -61 4 -48
+B support_column south -61 5 -52
+B support_column north -61 5 -48
+B support_column south -42 1 -52
+B support_column north -42 1 -48
+B support_column south -42 2 -52
+B support_column north -42 2 -48
+B support_column south -42 3 -52
+B support_column north -42 3 -48
+B support_column south -42 4 -52
+B support_column north -42 4 -48
+B support_column south -42 5 -52
+B support_column north -42 5 -48
+B support_column south -23 1 -52
+B support_column north -23 1 -48
+B support_column south -23 2 -52
+B support_column north -23 2 -48
+B support_column south -23 3 -52
+B support_column north -23 3 -48
+B support_column south -23 4 -52
+B support_column north -23 4 -48
+B support_column south -23 5 -52
+B support_column north -23 5 -48
+B support_column south 23 1 -52
+B support_column north 23 1 -48
+B support_column south 23 2 -52
+B support_column north 23 2 -48
+B support_column south 23 3 -52
+B support_column north 23 3 -48
+B support_column south 23 4 -52
+B support_column north 23 4 -48
+B support_column south 23 5 -52
+B support_column north 23 5 -48
+B support_column south 42 1 -52
+B support_column north 42 1 -48
+B support_column south 42 2 -52
+B support_column north 42 2 -48
+B support_column south 42 3 -52
+B support_column north 42 3 -48
+B support_column south 42 4 -52
+B support_column north 42 4 -48
+B support_column south 42 5 -52
+B support_column north 42 5 -48
+B support_column south 61 1 -52
+B support_column north 61 1 -48
+B support_column south 61 2 -52
+B support_column north 61 2 -48
+B support_column south 61 3 -52
+B support_column north 61 3 -48
+B support_column south 61 4 -52
+B support_column north 61 4 -48
+B support_column south 61 5 -52
+B support_column north 61 5 -48
+B bench north -33 1 -48
+B trash_bin north -31 1 -48
+B bench north 33 1 -48
+B trash_bin north 35 1 -48
+B exit_sign south -5 5 -52
+B exit_sign south 5 5 -52
+B ceiling_pipes north -79 6 -28
+B ceiling_duct north -79 6 -25
+B ceiling_pipes north -78 6 -28
+B ceiling_duct north -78 6 -25
+B ceiling_pipes north -77 6 -28
+B ceiling_duct north -77 6 -25
+B ceiling_pipes north -76 6 -28
+B ceiling_duct north -76 6 -25
+B ceiling_pipes north -75 6 -28
+B ceiling_duct north -75 6 -25
+B ceiling_pipes north -74 6 -28
+B ceiling_duct north -74 6 -25
+B ceiling_pipes north -73 6 -28
+B ceiling_duct north -73 6 -25
+B ceiling_pipes north -72 6 -28
+B ceiling_duct north -72 6 -25
+B ceiling_pipes north -71 6 -28
+B ceiling_duct north -71 6 -25
+B ceiling_pipes north -70 6 -28
+B ceiling_duct north -70 6 -25
+B ceiling_pipes north -69 6 -28
+B ceiling_duct north -69 6 -25
+B ceiling_pipes north -68 6 -28
+B ceiling_duct north -68 6 -25
+B ceiling_pipes north -67 6 -28
+B ceiling_duct north -67 6 -25
+B ceiling_pipes north -66 6 -28
+B ceiling_duct north -66 6 -25
+B ceiling_pipes north -65 6 -28
+B ceiling_duct north -65 6 -25
+B ceiling_pipes north -64 6 -28
+B ceiling_duct north -64 6 -25
+B ceiling_pipes north -63 6 -28
+B ceiling_duct north -63 6 -25
+B ceiling_pipes north -62 6 -28
+B ceiling_duct north -62 6 -25
+B ceiling_pipes north -61 6 -28
+B ceiling_duct north -61 6 -25
+B ceiling_pipes north -60 6 -28
+B ceiling_duct north -60 6 -25
+B ceiling_pipes north -59 6 -28
+B ceiling_duct north -59 6 -25
+B ceiling_pipes north -58 6 -28
+B ceiling_duct north -58 6 -25
+B ceiling_pipes north -57 6 -28
+B ceiling_duct north -57 6 -25
+B ceiling_pipes north -56 6 -28
+B ceiling_duct north -56 6 -25
+B ceiling_pipes north -55 6 -28
+B ceiling_duct north -55 6 -25
+B ceiling_pipes north -54 6 -28
+B ceiling_duct north -54 6 -25
+B ceiling_pipes north -53 6 -28
+B ceiling_duct north -53 6 -25
+B ceiling_pipes north -52 6 -28
+B ceiling_duct north -52 6 -25
+B ceiling_pipes north -51 6 -28
+B ceiling_duct north -51 6 -25
+B ceiling_pipes north -50 6 -28
+B ceiling_duct north -50 6 -25
+B ceiling_pipes north -49 6 -28
+B ceiling_duct north -49 6 -25
+B ceiling_pipes north -48 6 -28
+B ceiling_duct north -48 6 -25
+B ceiling_pipes north -47 6 -28
+B ceiling_duct north -47 6 -25
+B ceiling_pipes north -46 6 -28
+B ceiling_duct north -46 6 -25
+B ceiling_pipes north -45 6 -28
+B ceiling_duct north -45 6 -25
+B ceiling_pipes north -44 6 -28
+B ceiling_duct north -44 6 -25
+B ceiling_pipes north -43 6 -28
+B ceiling_duct north -43 6 -25
+B ceiling_pipes north -42 6 -28
+B ceiling_duct north -42 6 -25
+B ceiling_pipes north -41 6 -28
+B ceiling_duct north -41 6 -25
+B ceiling_pipes north -40 6 -28
+B ceiling_duct north -40 6 -25
+B ceiling_pipes north -39 6 -28
+B ceiling_duct north -39 6 -25
+B ceiling_pipes north -38 6 -28
+B ceiling_duct north -38 6 -25
+B ceiling_pipes north -37 6 -28
+B ceiling_duct north -37 6 -25
+B ceiling_pipes north -36 6 -28
+B ceiling_duct north -36 6 -25
+B ceiling_pipes north -35 6 -28
+B ceiling_duct north -35 6 -25
+B ceiling_pipes north -34 6 -28
+B ceiling_duct north -34 6 -25
+B ceiling_pipes north -33 6 -28
+B ceiling_duct north -33 6 -25
+B ceiling_pipes north -32 6 -28
+B ceiling_duct north -32 6 -25
+B ceiling_pipes north -31 6 -28
+B ceiling_duct north -31 6 -25
+B ceiling_pipes north -30 6 -28
+B ceiling_duct north -30 6 -25
+B ceiling_pipes north -29 6 -28
+B ceiling_duct north -29 6 -25
+B ceiling_pipes north -28 6 -28
+B ceiling_duct north -28 6 -25
+B ceiling_pipes north -27 6 -28
+B ceiling_duct north -27 6 -25
+B ceiling_pipes north -26 6 -28
+B ceiling_duct north -26 6 -25
+B ceiling_pipes north -25 6 -28
+B ceiling_duct north -25 6 -25
+B ceiling_pipes north -24 6 -28
+B ceiling_duct north -24 6 -25
+B ceiling_pipes north -23 6 -28
+B ceiling_duct north -23 6 -25
+B ceiling_pipes north -22 6 -28
+B ceiling_duct north -22 6 -25
+B ceiling_pipes north -21 6 -28
+B ceiling_duct north -21 6 -25
+B ceiling_pipes north -20 6 -28
+B ceiling_duct north -20 6 -25
+B ceiling_pipes north -19 6 -28
+B ceiling_duct north -19 6 -25
+B ceiling_pipes north -18 6 -28
+B ceiling_duct north -18 6 -25
+B ceiling_pipes north -17 6 -28
+B ceiling_duct north -17 6 -25
+B ceiling_pipes north -16 6 -28
+B ceiling_duct north -16 6 -25
+B ceiling_pipes north -15 6 -28
+B ceiling_duct north -15 6 -25
+B ceiling_pipes north -14 6 -28
+B ceiling_duct north -14 6 -25
+B ceiling_pipes north -13 6 -28
+B ceiling_duct north -13 6 -25
+B ceiling_pipes north -12 6 -28
+B ceiling_duct north -12 6 -25
+B ceiling_pipes north -11 6 -28
+B ceiling_duct north -11 6 -25
+B ceiling_pipes north -10 6 -28
+B ceiling_duct north -10 6 -25
+B ceiling_pipes north -9 6 -28
+B ceiling_duct north -9 6 -25
+B ceiling_pipes north -8 6 -28
+B ceiling_duct north -8 6 -25
+B ceiling_pipes north -7 6 -28
+B ceiling_duct north -7 6 -25
+B ceiling_pipes north -6 6 -28
+B ceiling_duct north -6 6 -25
+B ceiling_pipes north -5 6 -28
+B ceiling_duct north -5 6 -25
+B ceiling_pipes north 5 6 -28
+B ceiling_duct north 5 6 -25
+B ceiling_pipes north 6 6 -28
+B ceiling_duct north 6 6 -25
+B ceiling_pipes north 7 6 -28
+B ceiling_duct north 7 6 -25
+B ceiling_pipes north 8 6 -28
+B ceiling_duct north 8 6 -25
+B ceiling_pipes north 9 6 -28
+B ceiling_duct north 9 6 -25
+B ceiling_pipes north 10 6 -28
+B ceiling_duct north 10 6 -25
+B ceiling_pipes north 11 6 -28
+B ceiling_duct north 11 6 -25
+B ceiling_pipes north 12 6 -28
+B ceiling_duct north 12 6 -25
+B ceiling_pipes north 13 6 -28
+B ceiling_duct north 13 6 -25
+B ceiling_pipes north 14 6 -28
+B ceiling_duct north 14 6 -25
+B ceiling_pipes north 15 6 -28
+B ceiling_duct north 15 6 -25
+B ceiling_pipes north 16 6 -28
+B ceiling_duct north 16 6 -25
+B ceiling_pipes north 17 6 -28
+B ceiling_duct north 17 6 -25
+B ceiling_pipes north 18 6 -28
+B ceiling_duct north 18 6 -25
+B ceiling_pipes north 19 6 -28
+B ceiling_duct north 19 6 -25
+B ceiling_pipes north 20 6 -28
+B ceiling_duct north 20 6 -25
+B ceiling_pipes north 21 6 -28
+B ceiling_duct north 21 6 -25
+B ceiling_pipes north 22 6 -28
+B ceiling_duct north 22 6 -25
+B ceiling_pipes north 23 6 -28
+B ceiling_duct north 23 6 -25
+B ceiling_pipes north 24 6 -28
+B ceiling_duct north 24 6 -25
+B ceiling_pipes north 25 6 -28
+B ceiling_duct north 25 6 -25
+B ceiling_pipes north 26 6 -28
+B ceiling_duct north 26 6 -25
+B ceiling_pipes north 27 6 -28
+B ceiling_duct north 27 6 -25
+B ceiling_pipes north 28 6 -28
+B ceiling_duct north 28 6 -25
+B ceiling_pipes north 29 6 -28
+B ceiling_duct north 29 6 -25
+B ceiling_pipes north 30 6 -28
+B ceiling_duct north 30 6 -25
+B ceiling_pipes north 31 6 -28
+B ceiling_duct north 31 6 -25
+B ceiling_pipes north 32 6 -28
+B ceiling_duct north 32 6 -25
+B ceiling_pipes north 33 6 -28
+B ceiling_duct north 33 6 -25
+B ceiling_pipes north 34 6 -28
+B ceiling_duct north 34 6 -25
+B ceiling_pipes north 35 6 -28
+B ceiling_duct north 35 6 -25
+B ceiling_pipes north 36 6 -28
+B ceiling_duct north 36 6 -25
+B ceiling_pipes north 37 6 -28
+B ceiling_duct north 37 6 -25
+B ceiling_pipes north 38 6 -28
+B ceiling_duct north 38 6 -25
+B ceiling_pipes north 39 6 -28
+B ceiling_duct north 39 6 -25
+B ceiling_pipes north 40 6 -28
+B ceiling_duct north 40 6 -25
+B support_column south -61 1 -29
+B support_column north -61 1 -25
+B support_column south -61 2 -29
+B support_column north -61 2 -25
+B support_column south -61 3 -29
+B support_column north -61 3 -25
+B support_column south -61 4 -29
+B support_column north -61 4 -25
+B support_column south -61 5 -29
+B support_column north -61 5 -25
+B support_column south -42 1 -29
+B support_column north -42 1 -25
+B support_column south -42 2 -29
+B support_column north -42 2 -25
+B support_column south -42 3 -29
+B support_column north -42 3 -25
+B support_column south -42 4 -29
+B support_column north -42 4 -25
+B support_column south -42 5 -29
+B support_column north -42 5 -25
+B support_column south -23 1 -29
+B support_column north -23 1 -25
+B support_column south -23 2 -29
+B support_column north -23 2 -25
+B support_column south -23 3 -29
+B support_column north -23 3 -25
+B support_column south -23 4 -29
+B support_column north -23 4 -25
+B support_column south -23 5 -29
+B support_column north -23 5 -25
+B support_column south 23 1 -29
+B support_column north 23 1 -25
+B support_column south 23 2 -29
+B support_column north 23 2 -25
+B support_column south 23 3 -29
+B support_column north 23 3 -25
+B support_column south 23 4 -29
+B support_column north 23 4 -25
+B support_column south 23 5 -29
+B support_column north 23 5 -25
+B bench north -33 1 -25
+B trash_bin north -31 1 -25
+B bench north 33 1 -25
+B trash_bin north 35 1 -25
+B exit_sign south -5 5 -29
+B exit_sign south 5 5 -29
 F floor_steel -3 0 -161 3 0 -25
 F air -3 1 -145 3 6 -145
 F floor_steel -3 0 -145 3 0 -145

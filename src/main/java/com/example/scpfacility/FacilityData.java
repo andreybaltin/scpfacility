@@ -117,7 +117,18 @@ public class FacilityData extends WorldSavedData {
     }
 
     public void setLights(boolean value) { lights = value; setDirty(); }
-    public void setAlarm(boolean value) { alarm = value; setDirty(); }
+    /** Where an anomaly was last seen loose: the security goes there. */
+    private BlockPos breach;
+
+    public BlockPos breach() { return breach; }
+
+    public void report(BlockPos pos) { breach = pos.immutable(); }
+
+    public void setAlarm(boolean value) {
+        alarm = value;
+        if (!value) breach = null;
+        setDirty();
+    }
 
     public boolean unlink(BlockPos pos) {
         levels.remove(pos);

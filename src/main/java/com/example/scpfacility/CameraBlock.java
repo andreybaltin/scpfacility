@@ -85,6 +85,7 @@ public class CameraBlock extends Block {
                     net.minecraft.util.math.RayTraceContext.FluidMode.NONE, scp)).getType()
                     != net.minecraft.util.math.RayTraceResult.Type.MISS) continue;
             data.setAlarm(true);
+            data.report(scp.blockPosition());
             String name = data.cameras().getOrDefault(pos, "");
             net.minecraft.util.text.ITextComponent text = new net.minecraft.util.text.TranslationTextComponent(
                     "message.scpfacility.motion", scp.getDisplayName(), name.isEmpty() ? pos.getX() + " " + pos.getY() + " " + pos.getZ() : name);

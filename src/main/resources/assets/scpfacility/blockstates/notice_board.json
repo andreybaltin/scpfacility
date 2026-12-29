@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/notice_board"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/notice_board",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/notice_board",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/notice_board",
+   "y": 270
+  }
+ }
+}

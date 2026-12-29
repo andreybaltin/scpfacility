@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/support_column"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/support_column",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/support_column",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/support_column",
+   "y": 270
+  }
+ }
+}

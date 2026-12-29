@@ -4,6 +4,12 @@ import net.minecraft.entity.CreatureEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Pose;
+import net.minecraft.network.datasync.DataParameter;
+import net.minecraft.network.datasync.DataSerializers;
+import net.minecraft.network.datasync.EntityDataManager;
+import net.minecraft.util.Direction;
+import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.ai.attributes.Attributes;
@@ -64,6 +70,74 @@ public class NpcEntity extends CreatureEntity {
 
     public boolean isWorking() {
         return working;
+    }
+
+    private static final DataParameter<Boolean> SITTING = EntityDataManager.defineId(NpcEntity.class, DataSerializers.BOOLEAN);
+    /** Where the person is sitting or lying, and where he stood before. */
+    private Vector3d rest;
+    private Vector3d before;
+    private float restYaw;
+    /** Seconds left of a talk with a colleague. */
+    int chat;
+    NpcEntity partner;
+    boolean eating;
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(SITTING, false);
+    }
+
+    public boolean sitting() {
+        return entityData.get(SITTING);
+    }
+
+    public boolean resting() {
+        return rest != null;
+    }
+
+    void sit(BlockPos seat, Direction facing) {
+        settle(new Vector3d(seat.getX() + 0.5, seat.getY(), seat.getZ() + 0.5), facing.toYRot());
+        entityData.set(SITTING, true);
+    }
+
+    /** head points from the foot of the bed to the pillow. */
+    void lie(BlockPos foot, Direction head) {
+        // the renderer turns a sleeper with these angles
+        float yaw = head == Direction.SOUTH ? 90 : head == Direction.WEST ? 0 : head == Direction.NORTH ? 270 : 180;
+        settle(new Vector3d(foot.getX() + 0.5 - head.getStepX() * 0.4, foot.getY() + 0.45, foot.getZ() + 0.5 - head.getStepZ() * 0.4), yaw);
+        setPose(Pose.SLEEPING);
+    }
+
+    private void settle(Vector3d where, float yaw) {
+        if (rest == null) before = position();
+        rest = where;
+        restYaw = yaw;
+        getNavigation().stop();
+        setNoGravity(true);
+        hold();
+    }
+
+    void stand() {
+        if (rest == null) return;
+        rest = null;
+        eating = false;
+        entityData.set(SITTING, false);
+        setPose(Pose.STANDING);
+        setNoGravity(false);
+        setPos(before.x, before.y, before.z);
+    }
+
+    private void hold() {
+        setPos(rest.x, rest.y, rest.z);
+        setDeltaMovement(Vector3d.ZERO);
+        yRot = yBodyRot = yHeadRot = restYaw;
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!level.isClientSide && rest != null) hold();
     }
 
     public NpcEntity(EntityType<? extends NpcEntity> type, World world) {
@@ -134,6 +208,7 @@ public class NpcEntity extends CreatureEntity {
     public boolean hurt(DamageSource source, float amount) {
         // the staff's stray bullets do not hurt colleagues
         if (source.getEntity() instanceof NpcEntity) return false;
+        if (!level.isClientSide) stand();
         return super.hurt(source, amount);
     }
 
@@ -147,6 +222,8 @@ public class NpcEntity extends CreatureEntity {
     public void readAdditionalSaveData(CompoundNBT tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("cell")) cell = BlockPos.of(tag.getLong("cell"));
+        // somebody saved while sitting or asleep gets up again
+        setNoGravity(false);
     }
 
     @Override

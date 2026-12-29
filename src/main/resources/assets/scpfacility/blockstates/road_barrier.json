@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/road_barrier"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/road_barrier",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/road_barrier",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/road_barrier",
+   "y": 270
+  }
+ }
+}

@@ -72,6 +72,8 @@ public class FacilityCommand {
         source.sendSuccess(new StringTextComponent("intruders=" + intruders + " prisoners_in_cells=" + prisoners + " working=" + source.getLevel()
                 .getEntitiesOfClass(NpcEntity.class, new net.minecraft.util.math.AxisAlignedBB(
                         new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250), NpcEntity::isWorking).size()
+                + " resting=" + source.getLevel().getEntitiesOfClass(NpcEntity.class, new net.minecraft.util.math.AxisAlignedBB(
+                        new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250), NpcEntity::resting).size()
                 + " contained=" + source.getLevel().getEntitiesOfClass(AnomalyEntity.class, new net.minecraft.util.math.AxisAlignedBB(
                         new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250), e -> e.home() != null).size()), false);
         return 1;

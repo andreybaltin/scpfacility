@@ -1,1 +1,23 @@
-{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "scpfacility:medical_bed"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "scpfacility:medical_bed"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "scpfacility:medical_bed",
+     "properties": {
+      "head": "false"
+     }
+    }
+   ]
+  }
+ ]
+}

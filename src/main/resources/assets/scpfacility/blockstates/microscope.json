@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/microscope"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/microscope",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/microscope",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/microscope",
+   "y": 270
+  }
+ }
+}

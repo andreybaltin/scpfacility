@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "scpfacility:block/ceiling_duct"
+  },
+  "facing=east": {
+   "model": "scpfacility:block/ceiling_duct",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "scpfacility:block/ceiling_duct",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "scpfacility:block/ceiling_duct",
+   "y": 270
+  }
+ }
+}
