@@ -27,14 +27,28 @@ public class Renderers {
             float amount = MathHelper.lerp(partial, entity.animationSpeedOld, entity.animationSpeed);
             stack.pushPose();
             stack.mulPose(Vector3f.YP.rotationDegrees(180 - body));
+            float age = entity.tickCount + partial;
+            if (entity.kind() == AnomalyEntity.Kind.SCP_999) {
+                // the jelly squashes and stretches
+                float squash = MathHelper.sin(age * 0.25F) * 0.08F;
+                stack.scale(1 - squash, 1 + squash, 1 - squash);
+            }
             if (entity.kind() == AnomalyEntity.Kind.LANTERN_WISP || entity.kind() == AnomalyEntity.Kind.FROST_SHADE) {
                 stack.translate(0, 0.15 + MathHelper.sin((entity.tickCount + partial) * 0.1F) * 0.12, 0);
             }
             int overlay = entity.hurtTime > 0 ? OverlayTexture.pack(OverlayTexture.u(0), OverlayTexture.v(true)) : OverlayTexture.NO_OVERLAY;
-            Boxes.draw(entity.kind().id(), stack, buffers, light, overlay,
-                    MathHelper.cos(walk * 0.6662F) * Math.min(amount, 1) * 45,
-                    MathHelper.clamp(body - head, -45, 45),
-                    -MathHelper.lerp(partial, entity.xRotO, entity.xRot));
+            Boxes.Pose pose = new Boxes.Pose();
+            pose.swing = MathHelper.cos(walk * 0.6662F) * Math.min(amount, 1) * 45;
+            pose.headYaw = MathHelper.clamp(body - head, -45, 45);
+            pose.headPitch = -MathHelper.lerp(partial, entity.xRotO, entity.xRot);
+            // SCP-173 is a statue: nothing on it ever moves
+            if (entity.kind() != AnomalyEntity.Kind.SCP_173) {
+                pose.alive = true;
+                pose.age = age;
+                pose.attack = entity.getAttackAnim(partial);
+                pose.angry = entity.isAggressive();
+            }
+            Boxes.draw(entity.kind().id(), stack, buffers, light, overlay, pose);
             stack.popPose();
             super.render(entity, yaw, partial, stack, buffers, light);
         }
@@ -45,13 +59,35 @@ public class Renderers {
         }
     }
 
+    public static class Vehicle extends EntityRenderer<VehicleEntity> {
+        public Vehicle(EntityRendererManager manager) {
+            super(manager);
+        }
+
+        @Override
+        public void render(VehicleEntity vehicle, float yaw, float partial, MatrixStack stack, IRenderTypeBuffer buffers, int light) {
+            stack.pushPose();
+            stack.mulPose(Vector3f.YP.rotationDegrees(180 - yaw));
+            float rotor = vehicle.getPassengers().isEmpty() ? 0 : (vehicle.tickCount + partial) * 47;
+            VehicleRenderer.drawModel(vehicle.model().id(), stack, buffers, light, OverlayTexture.NO_OVERLAY, rotor);
+            stack.popPose();
+            super.render(vehicle, yaw, partial, stack, buffers, light);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(VehicleEntity vehicle) {
+            return Boxes.TINT;
+        }
+    }
+
     public static class Staff extends BipedRenderer<NpcEntity, BipedModel<NpcEntity>> {
         public Staff(EntityRendererManager manager) {
             super(manager, new BipedModel<NpcEntity>(0.0F) {
                 @Override
-                public void setupAnim(NpcEntity npc, float a, float b, float c, float d, float e) {
+                public void setupAnim(NpcEntity npc, float a, float b, float t, float d, float e) {
                     riding = npc.sitting();
-                    super.setupAnim(npc, a, b, c, d, e);
+                    super.setupAnim(npc, a, b, t, d, e);
+                    StaffPoses.apply(this, npc, t);
                 }
             }, 0.5F);
             addLayer(new BipedArmorLayer<>(this, new BipedModel<>(0.5F), new BipedModel<>(1.0F)));

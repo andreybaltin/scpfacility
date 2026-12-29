@@ -274,5 +274,18 @@
  "task.scpfacility.shelter": "%s: taking shelter",
  "task.scpfacility.eat": "%s: having a meal",
  "task.scpfacility.sleep": "%s: sleeping",
- "task.scpfacility.chat": "%s: chatting"
+ "task.scpfacility.chat": "%s: chatting",
+ "entity.scpfacility.vehicle_car": "Staff Car",
+ "entity.scpfacility.vehicle_jeep": "Offroad Jeep",
+ "entity.scpfacility.vehicle_truck": "Truck",
+ "entity.scpfacility.vehicle_apc": "APC",
+ "entity.scpfacility.vehicle_bus": "Bus",
+ "entity.scpfacility.vehicle_ambulance": "Ambulance",
+ "entity.scpfacility.vehicle_fire_truck": "Fire Truck",
+ "entity.scpfacility.vehicle_excavator": "Excavator",
+ "entity.scpfacility.vehicle_forklift": "Forklift",
+ "entity.scpfacility.vehicle_helicopter": "Helicopter",
+ "entity.scpfacility.vehicle_fighter_jet": "Fighter Jet",
+ "entity.scpfacility.vehicle_transport_plane": "Transport Plane",
+ "task.scpfacility.evacuate": "%s: evacuating"
 }

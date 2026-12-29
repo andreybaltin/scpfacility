@@ -151,6 +151,7 @@ public class AnomalyEntity extends CreatureEntity {
 
     @Override
     public void aiStep() {
+        updateSwingTime();
         super.aiStep();
         if (level.isClientSide || !isAlive()) return;
         Kind kind = kind();

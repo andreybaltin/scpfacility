@@ -26,6 +26,7 @@ public class ClientSetup {
         ClientRegistry.bindTileEntityRenderer(Registry.CAMERA_TILE.get(), CameraRenderer::new);
         ClientRegistry.bindTileEntityRenderer(Registry.GARAGE_DOOR_TILE.get(), GarageDoorRenderer::new);
         Creatures.ANOMALIES.values().forEach(type -> RenderingRegistry.registerEntityRenderingHandler(type.get(), Renderers.Anomaly::new));
+        Creatures.VEHICLES.values().forEach(type -> RenderingRegistry.registerEntityRenderingHandler(type.get(), Renderers.Vehicle::new));
         Creatures.STAFF.values().forEach(type -> RenderingRegistry.registerEntityRenderingHandler(type.get(), Renderers.Staff::new));
         net.minecraft.client.renderer.RenderTypeLookup.setRenderLayer(
                 net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.util.ResourceLocation(ScpFacility.ID, "window_glass")),

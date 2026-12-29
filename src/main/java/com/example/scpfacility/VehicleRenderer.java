@@ -32,9 +32,16 @@ public class VehicleRenderer extends TileEntityRenderer<VehicleTile> {
         stack.pushPose();
         stack.translate(0.5, 0, 0.5);
         stack.mulPose(Vector3f.YP.rotationDegrees(180 - tile.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot()));
+        // a redstone signal spins the rotor
+        float rotor = tile.getLevel().hasNeighborSignal(tile.getBlockPos()) ? (tile.getLevel().getGameTime() % 20 + partial) * 18 : 0;
+        drawModel(model, stack, buffers, light, overlay, rotor);
+        stack.popPose();
+    }
+
+    /** The model around the origin, nose towards -z; used by the parked block and the driving entity. */
+    static void drawModel(String model, MatrixStack stack, IRenderTypeBuffer buffers, int light, int overlay, float rotor) {
         if (!model.equals("helicopter") && !model.equals("fighter_jet") && !model.equals("transport_plane")) {
             Boxes.draw(model, stack, buffers, light, overlay, 0, 0, 0);
-            stack.popPose();
             return;
         }
         IVertexBuilder out = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
@@ -42,15 +49,13 @@ public class VehicleRenderer extends TileEntityRenderer<VehicleTile> {
                 : model.equals("fighter_jet") ? VehicleModels.FIGHTER_JET : VehicleModels.TRANSPORT_PLANE;
         for (float[] box : boxes) draw(stack, out, box, light, overlay);
         if (model.equals("helicopter")) {
-            // a redstone signal spins the rotor
+            stack.pushPose();
             stack.translate(0, 0, -0.15);
-            if (tile.getLevel().hasNeighborSignal(tile.getBlockPos())) {
-                stack.mulPose(Vector3f.YP.rotationDegrees((tile.getLevel().getGameTime() % 20 + partial) * 18));
-            }
+            stack.mulPose(Vector3f.YP.rotationDegrees(rotor));
             stack.translate(0, 0, 0.15);
             for (float[] box : VehicleModels.ROTORS) draw(stack, out, box, light, overlay);
+            stack.popPose();
         }
-        stack.popPose();
     }
 
     private static void draw(MatrixStack stack, IVertexBuilder out, float[] b, int light, int overlay) {

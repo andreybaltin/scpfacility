@@ -74,6 +74,9 @@ public class FacilityCommand {
                         new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250), NpcEntity::isWorking).size()
                 + " resting=" + source.getLevel().getEntitiesOfClass(NpcEntity.class, new net.minecraft.util.math.AxisAlignedBB(
                         new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250), NpcEntity::resting).size()
+                + " evacuated=" + source.getLevel().getEntitiesOfClass(NpcEntity.class, new net.minecraft.util.math.AxisAlignedBB(
+                        new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250), n -> n.role() != NpcEntity.Role.CLASS_D
+                        && d.points("exit").stream().anyMatch(p -> p.distSqr(n.blockPosition()) < 100)).size()
                 + " contained=" + source.getLevel().getEntitiesOfClass(AnomalyEntity.class, new net.minecraft.util.math.AxisAlignedBB(
                         new net.minecraft.util.math.BlockPos(source.getPosition())).inflate(250), e -> e.home() != null).size()), false);
         return 1;

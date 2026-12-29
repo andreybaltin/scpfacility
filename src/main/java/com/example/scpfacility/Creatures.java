@@ -19,7 +19,15 @@ public class Creatures {
     public static final Map<AnomalyEntity.Kind, RegistryObject<EntityType<AnomalyEntity>>> ANOMALIES = new EnumMap<>(AnomalyEntity.Kind.class);
     public static final Map<NpcEntity.Role, RegistryObject<EntityType<NpcEntity>>> STAFF = new EnumMap<>(NpcEntity.Role.class);
 
+    public static final Map<VehicleEntity.Model, RegistryObject<EntityType<VehicleEntity>>> VEHICLES = new EnumMap<>(VehicleEntity.Model.class);
+
     static void init() {
+        for (VehicleEntity.Model model : VehicleEntity.Model.values()) {
+            String id = "vehicle_" + model.id();
+            VEHICLES.put(model, ENTITIES.register(id, () -> EntityType.Builder
+                    .<VehicleEntity>of(VehicleEntity::new, EntityClassification.MISC)
+                    .sized(model.width, model.height).clientTrackingRange(12).updateInterval(1).build(id)));
+        }
         int[][] anomalyColors = {{0x4B5563, 0x9D6BFF}, {0x6B4F1D, 0x7DFCD8}, {0x3F4753, 0xC2410C}, {0x1E1B4B, 0xA5F3FC},
                 {0x3F9142, 0xFFF7AE}, {0x6D6152, 0x4D7C32}, {0xBFE3FF, 0x1D4ED8}, {0xB0764F, 0xFF8A3D}, {0xA7F3F0, 0xFDE68A},
                 {0xB9B2A4, 0x5B2A20}, {0x17151A, 0xE8E2CF}, {0xDAD5CC, 0x1A1A1A}, {0x241C18, 0x6B5A44},

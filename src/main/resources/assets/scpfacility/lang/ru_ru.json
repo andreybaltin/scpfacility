@@ -274,5 +274,18 @@
  "task.scpfacility.shelter": "%s: в укрытии",
  "task.scpfacility.eat": "%s: обедает",
  "task.scpfacility.sleep": "%s: спит",
- "task.scpfacility.chat": "%s: разговаривает"
+ "task.scpfacility.chat": "%s: разговаривает",
+ "entity.scpfacility.vehicle_car": "Служебный автомобиль",
+ "entity.scpfacility.vehicle_jeep": "Внедорожник",
+ "entity.scpfacility.vehicle_truck": "Грузовик",
+ "entity.scpfacility.vehicle_apc": "Бронемашина",
+ "entity.scpfacility.vehicle_bus": "Автобус",
+ "entity.scpfacility.vehicle_ambulance": "Скорая помощь",
+ "entity.scpfacility.vehicle_fire_truck": "Пожарная машина",
+ "entity.scpfacility.vehicle_excavator": "Экскаватор",
+ "entity.scpfacility.vehicle_forklift": "Погрузчик",
+ "entity.scpfacility.vehicle_helicopter": "Вертолёт",
+ "entity.scpfacility.vehicle_fighter_jet": "Истребитель",
+ "entity.scpfacility.vehicle_transport_plane": "Транспортный самолёт",
+ "task.scpfacility.evacuate": "%s: эвакуируется"
 }

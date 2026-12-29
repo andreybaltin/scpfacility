@@ -58,6 +58,7 @@ public class NpcEntity extends CreatureEntity {
 
     /** A name tag that says what the person is doing; null removes it. */
     void task(@Nullable String task) {
+        entityData.set(ACTIVITY, task == null ? "" : task);
         if (task == null) {
             if (hasCustomName()) setCustomName(null);
             setCustomNameVisible(false);
@@ -70,6 +71,12 @@ public class NpcEntity extends CreatureEntity {
 
     public boolean isWorking() {
         return working;
+    }
+
+    private static final DataParameter<String> ACTIVITY = EntityDataManager.defineId(NpcEntity.class, DataSerializers.STRING);
+
+    public String activity() {
+        return entityData.get(ACTIVITY);
     }
 
     private static final DataParameter<Boolean> SITTING = EntityDataManager.defineId(NpcEntity.class, DataSerializers.BOOLEAN);
@@ -86,6 +93,7 @@ public class NpcEntity extends CreatureEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(SITTING, false);
+        entityData.define(ACTIVITY, "");
     }
 
     public boolean sitting() {
@@ -136,6 +144,8 @@ public class NpcEntity extends CreatureEntity {
 
     @Override
     public void aiStep() {
+        // without this the arm swings are never animated
+        updateSwingTime();
         super.aiStep();
         if (!level.isClientSide && rest != null) hold();
     }

@@ -51,6 +51,22 @@ public class VehicleBlock extends Block {
         super.onRemove(state, world, pos, next, moving);
     }
 
+    /** Getting in turns the parked block into a vehicle that drives. */
+    @Override
+    public net.minecraft.util.ActionResultType use(BlockState state, net.minecraft.world.World world, BlockPos pos,
+            net.minecraft.entity.player.PlayerEntity player, net.minecraft.util.Hand hand, net.minecraft.util.math.BlockRayTraceResult hit) {
+        if (player.isSecondaryUseActive()) return net.minecraft.util.ActionResultType.PASS;
+        if (!world.isClientSide) {
+            VehicleEntity vehicle = Creatures.VEHICLES.get(VehicleEntity.Model.valueOf(model.toUpperCase(java.util.Locale.ROOT))).get().create(world);
+            float yaw = state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
+            world.removeBlock(pos, false);
+            vehicle.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, yaw, 0);
+            world.addFreshEntity(vehicle);
+            player.startRiding(vehicle);
+        }
+        return net.minecraft.util.ActionResultType.sidedSuccess(world.isClientSide);
+    }
+
     @Override
     public BlockRenderType getRenderShape(BlockState state) {
         return BlockRenderType.INVISIBLE;

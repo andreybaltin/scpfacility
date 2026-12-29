@@ -143,8 +143,10 @@ public class RoleGoal extends Goal {
             if (world.hasChunkAt(door)) DoorOps.setOpen(world, door, false);
             return true;
         });
-        if (data.lockdown() || npc.getNavigation().isDone() && !npc.horizontalCollision) return;
+        if (npc.getNavigation().isDone() && !npc.horizontalCollision) return;
         boolean prisoner = npc.role() == NpcEntity.Role.CLASS_D;
+        // in a lockdown only the staff have the clearance to pass
+        if (data.lockdown() && prisoner) return;
         boolean inside = inCell(npc);
         // a Class-D does not open doors without an escort, and never to leave the cell
         if (prisoner && (inside || !guardNear(world))) return;
@@ -154,7 +156,8 @@ public class RoleGoal extends Goal {
             if (CellZones.isCellDoor(world, door) && !prisoner && !inside
                     && (npc.escorting == null || npc.escorting.cell() == null || npc.escorting.cell().distSqr(door) > 18)) continue;
             if (!DoorOps.isOpen(world.getBlockState(door))) {
-                DoorOps.setOpen(world, door, true);
+                if (data.lockdown()) data.grant(world, door);
+                else DoorOps.setOpen(world, door, true);
                 opened.put(door, world.getGameTime() + 60);
             }
         }
@@ -300,21 +303,36 @@ public class RoleGoal extends Goal {
 
     /** Everybody else keeps away from the anomaly and waits in a safe room. */
     private void shelter(ServerWorld world, FacilityData data) {
-        npc.task("shelter");
+        npc.task("evacuate");
         AnomalyEntity near = threat(world, 12);
         if (near != null) {
             Vector3d away = RandomPositionGenerator.getPosAvoid(npc, 16, 5, near.position());
             if (away != null) npc.getNavigation().moveTo(away.x, away.y, away.z, 1.3);
             return;
         }
-        java.util.Set<BlockPos> shelters = data.points("job_shelter");
-        if (npc.station == null || !shelters.contains(npc.station)) {
-            List<BlockPos> all = new ArrayList<>(shelters);
-            npc.station = all.isEmpty() ? null : all.get(npc.getRandom().nextInt(all.size()));
+        // out of the building, to the assembly point farthest from the breach
+        java.util.Set<BlockPos> exits = data.points("exit").isEmpty() ? data.points("job_shelter") : data.points("exit");
+        if (npc.station == null || !exits.contains(npc.station)) {
+            BlockPos danger = data.breach();
+            List<BlockPos> all = new ArrayList<>(exits);
+            if (danger != null) all.sort(Comparator.comparingDouble(p -> -p.distSqr(danger)));
+            npc.station = all.isEmpty() ? null : all.get(npc.getRandom().nextInt(danger == null ? all.size() : Math.min(3, all.size())));
         }
         if (npc.station == null) wander(npc.blockPosition(), 6);
-        else if (!close(npc.station, 3)) go(npc.station, 1.2);
-        else wander(npc.station, 2);
+        else if (!close(npc.station, 4)) travel(data, npc.station, 1.2);
+        else wander(npc.station, 3);
+    }
+
+    /** A long way: from one corridor waypoint to the next one that is nearer to the goal. */
+    private void travel(FacilityData data, BlockPos goal, double speed) {
+        if (close(goal, 60)) {
+            go(goal, speed);
+            return;
+        }
+        double here = goal.distSqr(npc.blockPosition());
+        BlockPos step = data.points("patrol").stream().filter(p -> close(p, 60) && !close(p, 6) && p.distSqr(goal) < here)
+                .min(Comparator.comparingDouble(p -> p.distSqr(goal))).orElse(goal);
+        go(step, speed);
     }
 
     // ---- daily life

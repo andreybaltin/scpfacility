@@ -26,12 +26,15 @@ say "execute positioned 0 4 -60 run facility status" 3
 for a in quartz_crab lantern_wisp magnet_knot ink_slug spring_hopper moss_giant frost_shade; do say "summon scpfacility:$a -40 4 -95"; done
 sleep 60
 say "facility alarm on" 30
-say "facility lockdown on" 15
+say "facility lockdown on" 90
+say "execute positioned 0 4 -60 run facility status" 3
 say "facility lockdown off"
 say "facility doors open" 10
 say "facility doors close" 10
 say "summon tnt 0 6 -40" 20
 say "execute positioned 0 4 -60 run facility status" 3
+for v in car bus helicopter transport_plane; do say "summon scpfacility:vehicle_$v 0 8 30"; done
+sleep 10
 say "save-all" 10
 say "stop"
 wait $server || true
@@ -50,4 +53,6 @@ grep -qE 'prisoners_in_cells=[1-9]' server.log
 grep -qE 'working=([5-9]|[1-9][0-9])' server.log
 # some are asleep or sitting at a table
 grep -qE 'resting=([3-9]|[1-9][0-9])' server.log
+# in a lockdown the staff get out of the building
+grep -qE 'evacuated=([5-9]|[1-9][0-9])' server.log
 grep 'intruders=' server.log | tail -n 1 | grep -q 'contained=16'
