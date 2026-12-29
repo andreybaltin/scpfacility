@@ -37,6 +37,11 @@ public class DecorBlock extends Block {
     }
 
     @Override
+    public boolean isPathfindable(BlockState state, IBlockReader world, BlockPos pos, net.minecraft.pathfinding.PathType type) {
+        return false;
+    }
+
+    @Override
     public VoxelShape getShape(BlockState state, IBlockReader world, BlockPos pos, ISelectionContext context) {
         return shapes[state.getValue(BlockStateProperties.HORIZONTAL_FACING).get2DDataValue()];
     }

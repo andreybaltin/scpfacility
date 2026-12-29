@@ -456,7 +456,7 @@ public class RoleGoal extends Goal {
         String kind = cycle < 190 ? "job_" + npc.role().id() : cycle < 245 ? "job_eat" : "bed";
         java.util.Set<BlockPos> stations = data.points(kind);
         boolean tooLong = kind.startsWith("job_") && !kind.equals("job_eat") && busy > 20 + npc.getId() % 20;
-        if (npc.station == null || !stations.contains(npc.station) || tooLong || walking > 45) {
+        if (npc.station == null || !stations.contains(npc.station) || tooLong || walking > 90) {
             npc.stand();
             List<NpcEntity> others = world.getEntitiesOfClass(NpcEntity.class, npc.getBoundingBox().inflate(200),
                     e -> e != npc && e.station != null);

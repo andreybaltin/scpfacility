@@ -51,7 +51,9 @@ public class CellZones {
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos next = pos.relative(side);
                 if (seen.contains(next) || !world.hasChunkAt(next) || DoorOps.base(world, next) != null
-                        || !world.getBlockState(next).getCollisionShape(world, next).isEmpty()) continue;
+                        || !(world.getBlockState(next).getBlock() instanceof LongBlock
+                        || world.getBlockState(next).getBlock() instanceof DecorBlock)
+                        && !world.getBlockState(next).getCollisionShape(world, next).isEmpty()) continue;
                 seen.add(next);
                 queue.add(next);
                 if (seen.size() > LIMIT) {
