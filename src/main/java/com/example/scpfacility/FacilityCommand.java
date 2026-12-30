@@ -41,6 +41,9 @@ public class FacilityCommand {
                                 c.getSource().getEntity() == null ? null : c.getSource().getEntity().getUUID(), type);
                         if (problem == null) return 1;
                         c.getSource().sendFailure(problem);
+                        org.apache.logging.log4j.LogManager.getLogger(ScpFacility.ID).info("mission {} refused: {} alarm={} staff={}", wanted,
+                                problem.getString(), FacilityData.get(c.getSource().getLevel()).alarm(), c.getSource().getLevel().getEntitiesOfClass(NpcEntity.class,
+                                        new net.minecraft.util.math.AxisAlignedBB(new net.minecraft.util.math.BlockPos(c.getSource().getPosition())).inflate(250)).size());
                     }
                     return 0;
                 })))
