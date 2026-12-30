@@ -111,6 +111,18 @@ public class Registry {
     public static final RegistryObject<SoundEvent> ANNOUNCE_LOCKDOWN = sound("announce_lockdown");
     public static final RegistryObject<SoundEvent> ANNOUNCE_CLEAR = sound("announce_clear");
 
+    private static final java.util.Map<String, RegistryObject<SoundEvent>> VOICES = new java.util.HashMap<>();
+    static {
+        for (String name : new String[]{"voice_hour6", "voice_hour7", "voice_hour8", "voice_hour12", "voice_hour13", "voice_hour18",
+                "voice_hour19", "voice_hour22", "mission_start", "mission_done", "mission_failed", "empty", "radio_send", "radio_receive"}) {
+            VOICES.put(name, sound(name));
+        }
+    }
+
+    static SoundEvent voice(String name) {
+        return VOICES.get(name).get();
+    }
+
     public static final RegistryObject<Item> AMMO_9MM = item("ammo_9mm");
     public static final RegistryObject<Item> AMMO_RIFLE = item("ammo_rifle");
     public static final RegistryObject<Item> AMMO_SHELL = item("ammo_shell");
@@ -124,6 +136,8 @@ public class Registry {
         ITEMS.register("medkit", () -> new MedkitItem(new Item.Properties().tab(TAB).durability(12)));
         ITEMS.register("baton", () -> new SwordItem(ItemTier.IRON, 2, -2.0F, new Item.Properties().tab(TAB)));
         ITEMS.register("wrench", () -> new SwordItem(ItemTier.STONE, 2, -2.6F, new Item.Properties().tab(TAB)));
+
+        ITEMS.register("radio", () -> new RadioItem(new Item.Properties().tab(TAB).stacksTo(1)));
 
         Terrain.init();
         Decor.init();

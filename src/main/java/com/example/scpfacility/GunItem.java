@@ -28,17 +28,18 @@ import java.util.function.Supplier;
 /** A hitscan firearm. Loaded rounds are kept on the stack; right-click with an empty magazine reloads. */
 public class GunItem extends Item {
     public enum Gun {
-        PISTOL(6, 6, 1, 0.015F, 12, 30, 48),
-        RIFLE(6, 3, 1, 0.025F, 30, 45, 64),
-        SMG(4, 2, 1, 0.045F, 32, 35, 40),
-        SHOTGUN(3, 18, 8, 0.10F, 6, 50, 24),
-        SNIPER(22, 30, 1, 0.001F, 5, 60, 128),
-        TASER(2, 40, 1, 0.01F, 1, 40, 10);
+        PISTOL(6, 6, 1, 0.015F, 12, 30, 48, 1.6F),
+        RIFLE(6, 3, 1, 0.025F, 30, 45, 64, 1.0F),
+        SMG(4, 2, 1, 0.045F, 32, 35, 40, 0.7F),
+        SHOTGUN(3, 18, 8, 0.10F, 6, 50, 24, 5.0F),
+        SNIPER(22, 30, 1, 0.001F, 5, 60, 128, 7.0F),
+        TASER(2, 40, 1, 0.01F, 1, 40, 10, 0.3F);
 
-        final float damage, spread;
+        final float damage, spread, kick;
         final int cooldown, pellets, magazine, reload, range;
 
-        Gun(float damage, int cooldown, int pellets, float spread, int magazine, int reload, int range) {
+        Gun(float damage, int cooldown, int pellets, float spread, int magazine, int reload, int range, float kick) {
+            this.kick = kick;
             this.damage = damage;
             this.cooldown = cooldown;
             this.pellets = pellets;
@@ -74,7 +75,7 @@ public class GunItem extends Item {
         }
     }
 
-    private static int loaded(ItemStack stack) {
+    static int loaded(ItemStack stack) {
         return stack.hasTag() ? stack.getTag().getInt("loaded") : 0;
     }
 
@@ -82,17 +83,37 @@ public class GunItem extends Item {
     public ActionResult<ItemStack> use(World world, PlayerEntity player, Hand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(this)) return ActionResult.pass(stack);
-        if (world.isClientSide) return ActionResult.consume(stack);
         int rounds = loaded(stack);
-        if (rounds <= 0 || player.isShiftKeyDown() && rounds < gun.magazine) {
+        if (world.isClientSide) {
+            if (rounds > 0) {
+                // the kick: the sight climbs a little
+                GunAnim.shot = System.currentTimeMillis();
+                GunAnim.reloadEnd = 0;
+                float kick = gun.kick * (player.isShiftKeyDown() ? 0.5F : 1);
+                player.xRot -= kick;
+                player.yRot += (player.getRandom().nextFloat() - 0.5F) * kick * 0.6F;
+            }
+            return ActionResult.consume(stack);
+        }
+        if (rounds <= 0) {
             reload(player, stack, rounds);
             return ActionResult.consume(stack);
         }
         stack.getOrCreateTag().putInt("loaded", rounds - 1);
         fire((ServerWorld) world, player);
         player.getCooldowns().addCooldown(this, gun.cooldown);
-        player.displayClientMessage(net.minecraft.util.text.ITextComponent.nullToEmpty((rounds - 1) + " / " + gun.magazine), true);
         return ActionResult.consume(stack);
+    }
+
+    /** The reload key. */
+    public void reloadHeld(PlayerEntity player, ItemStack stack) {
+        int rounds = loaded(stack);
+        if (rounds < gun.magazine && !player.getCooldowns().isOnCooldown(this)) reload(player, stack, rounds);
+    }
+
+    /** Ticks a reload takes. */
+    int reloadTicks() {
+        return gun.reload;
     }
 
     private void reload(PlayerEntity player, ItemStack stack, int rounds) {
@@ -106,6 +127,7 @@ public class GunItem extends Item {
             got += take;
         }
         if (got == 0) {
+            player.level.playSound(null, player.blockPosition(), Registry.voice("empty"), SoundCategory.PLAYERS, 1.0F, 1.0F);
             player.displayClientMessage(new TranslationTextComponent("message.scpfacility.no_ammo"), true);
             return;
         }
@@ -113,6 +135,7 @@ public class GunItem extends Item {
         player.getCooldowns().addCooldown(this, gun.reload);
         player.level.playSound(null, player.blockPosition(), Registry.RELOAD_SOUND.get(), SoundCategory.PLAYERS, 1.0F, 1.0F);
         player.displayClientMessage(new TranslationTextComponent("message.scpfacility.reload"), true);
+        if (player instanceof ServerPlayerEntity) Network.sendReloading((ServerPlayerEntity) player, gun.reload);
     }
 
     /** One trigger pull; also used by the staff. */
@@ -120,9 +143,16 @@ public class GunItem extends Item {
         world.playSound(null, shooter.blockPosition(), sound(), SoundCategory.PLAYERS, 2.0F, 1.0F);
         Vector3d start = shooter.getEyePosition(1);
         Vector3d look = shooter.getLookAngle();
+        // aiming (sneaking) tightens the spread
+        float spread = shooter.isShiftKeyDown() ? gun.spread * 0.35F : gun.spread;
+        if (gun != Gun.TASER) {
+            Vector3d side = look.cross(new Vector3d(0, 1, 0)).normalize().scale(shooter.isShiftKeyDown() ? 0 : 0.22);
+            Vector3d muzzle = start.add(look.scale(1.1)).add(side).add(0, -0.18, 0);
+            world.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z, 0, look.x, look.y, look.z, 0.08);
+        }
         for (int pellet = 0; pellet < gun.pellets; pellet++) {
-            Vector3d direction = look.add(world.random.nextGaussian() * gun.spread, world.random.nextGaussian() * gun.spread,
-                    world.random.nextGaussian() * gun.spread).normalize();
+            Vector3d direction = look.add(world.random.nextGaussian() * spread, world.random.nextGaussian() * spread,
+                    world.random.nextGaussian() * spread).normalize();
             Vector3d end = start.add(direction.scale(gun.range));
             RayTraceResult wall = world.clip(new RayTraceContext(start, end, RayTraceContext.BlockMode.COLLIDER,
                     RayTraceContext.FluidMode.NONE, shooter));
@@ -149,6 +179,12 @@ public class GunItem extends Item {
             }
             world.sendParticles(ParticleTypes.CRIT, end.x, end.y, end.z, 3, 0.05, 0.05, 0.05, 0.1);
         }
+    }
+
+    /** The ammunition count changes with every shot; that must not replay the drawing animation. */
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack old, ItemStack now, boolean slotChanged) {
+        return slotChanged || old.getItem() != now.getItem();
     }
 
     @Override

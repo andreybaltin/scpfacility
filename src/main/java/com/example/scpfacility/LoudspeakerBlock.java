@@ -16,6 +16,7 @@ public class LoudspeakerBlock extends FixtureBlock {
     @Override
     public void tick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
         FacilityData data = FacilityData.get(world);
+        if (!data.points("speaker").contains(pos)) data.addPoint("speaker", pos);
         boolean on = data.alarm() || world.hasNeighborSignal(pos);
         boolean was = state.getValue(BlockStateProperties.LIT);
         if (on != was) world.setBlock(pos, state.setValue(BlockStateProperties.LIT, on), 2);

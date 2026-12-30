@@ -18,7 +18,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class Network {
-    public enum Action { REFRESH, LOCKDOWN, ALARM, LIGHTS, OPEN_ALL, CLOSE_ALL, TOGGLE_DOOR, SET_CODE, ENTER_CODE, VIEW_CAMERA }
+    public enum Action { REFRESH, LOCKDOWN, ALARM, LIGHTS, OPEN_ALL, CLOSE_ALL, TOGGLE_DOOR, SET_CODE, ENTER_CODE, VIEW_CAMERA, MISSION }
 
     /** Client to server: a button press on the panel. */
     public static class Press {
@@ -77,12 +77,13 @@ public class Network {
         return player.distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5) <= 64 && player.getLevel().hasChunkAt(at);
     }
 
-    private static final String VERSION = "3";
+    private static final String VERSION = "4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ScpFacility.ID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     public static void register() {
         registerKeypad();
+        registerGear();
         CHANNEL.registerMessage(0, Press.class, Press::write, Press::read, (message, context) -> {
             context.get().enqueueWork(() -> handle(message, context.get().getSender()));
             context.get().setPacketHandled(true);
@@ -116,6 +117,72 @@ public class Network {
         Step(int direction) {
             this.direction = direction;
         }
+    }
+
+    /** Client to server: the reload key. */
+    public static class Reload { }
+
+    /** Server to client: a reload of so many ticks has begun. */
+    public static class Reloading {
+        final int ticks;
+
+        Reloading(int ticks) {
+            this.ticks = ticks;
+        }
+    }
+
+    /** Server to client: show the radio. */
+    public static class OpenRadio { }
+
+    /** Client to server: a radio button or message. */
+    public static class RadioCall {
+        final Radio.Call call;
+        final String text;
+
+        RadioCall(Radio.Call call, String text) {
+            this.call = call;
+            this.text = text;
+        }
+    }
+
+    public static void sendReloading(ServerPlayerEntity player, int ticks) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Reloading(ticks));
+    }
+
+    public static void openRadio(ServerPlayerEntity player) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenRadio());
+    }
+
+    private static void registerGear() {
+        CHANNEL.registerMessage(5, Reload.class, (message, buf) -> { }, buf -> new Reload(), (message, context) -> {
+            context.get().enqueueWork(() -> {
+                ServerPlayerEntity sender = context.get().getSender();
+                if (sender != null && sender.getMainHandItem().getItem() instanceof GunItem) {
+                    ((GunItem) sender.getMainHandItem().getItem()).reloadHeld(sender, sender.getMainHandItem());
+                }
+            });
+            context.get().setPacketHandled(true);
+        });
+        CHANNEL.registerMessage(6, Reloading.class, (message, buf) -> buf.writeVarInt(message.ticks),
+                buf -> new Reloading(buf.readVarInt()), (message, context) -> {
+                    context.get().enqueueWork(() ->
+                            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> GunClient.reloading(message.ticks)));
+                    context.get().setPacketHandled(true);
+                });
+        CHANNEL.registerMessage(7, OpenRadio.class, (message, buf) -> { }, buf -> new OpenRadio(), (message, context) -> {
+            context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioScreen.open()));
+            context.get().setPacketHandled(true);
+        });
+        CHANNEL.registerMessage(8, RadioCall.class, (message, buf) -> {
+                    buf.writeEnum(message.call);
+                    buf.writeUtf(message.text, 100);
+                }, buf -> new RadioCall(buf.readEnum(Radio.Call.class), buf.readUtf(100)), (message, context) -> {
+                    context.get().enqueueWork(() -> {
+                        ServerPlayerEntity sender = context.get().getSender();
+                        if (sender != null) Radio.handle(sender, message.call, message.text);
+                    });
+                    context.get().setPacketHandled(true);
+                });
     }
 
     private static void registerKeypad() {
@@ -191,9 +258,39 @@ public class Network {
                     return;
                 }
                 break;
+            case MISSION: {
+                // the mission number travels in the x of the position
+                int index = press.door.getX();
+                if (index < 0 || index >= Missions.Type.values().length) break;
+                net.minecraft.util.text.ITextComponent problem = Missions.start(world, at, player.getUUID(), Missions.Type.values()[index]);
+                if (problem != null) player.displayClientMessage(problem, false);
+                break;
+            }
             default: break;
         }
         sendState(player, at, false);
+    }
+
+    /** The numbers of the statistics and mission pages; the order matches PanelState.STATS. */
+    private static void statistics(ServerWorld world, FacilityData data, BlockPos console, PanelState state) {
+        net.minecraft.util.math.AxisAlignedBB around = new net.minecraft.util.math.AxisAlignedBB(console).inflate(250);
+        java.util.List<NpcEntity> people = world.getEntitiesOfClass(NpcEntity.class, around, NpcEntity::isAlive);
+        java.util.List<AnomalyEntity> anomalies = world.getEntitiesOfClass(AnomalyEntity.class, around, AnomalyEntity::isAlive);
+        java.util.function.Function<NpcEntity.Role, Integer> role = r -> (int) people.stream().filter(n -> n.role() == r).count();
+        int away = data.missions.stream().mapToInt(m -> m.stored.size()).sum();
+        int[] values = {role.apply(NpcEntity.Role.GUARD), role.apply(NpcEntity.Role.MTF), role.apply(NpcEntity.Role.SCIENTIST),
+                role.apply(NpcEntity.Role.MEDIC), role.apply(NpcEntity.Role.ENGINEER), role.apply(NpcEntity.Role.MECHANIC),
+                role.apply(NpcEntity.Role.CLASS_D), (int) people.stream().filter(NpcEntity::isWorking).count(), away,
+                (int) anomalies.stream().filter(a -> a.home() != null).count(), (int) anomalies.stream().filter(a -> a.home() == null).count(),
+                data.damage().size(), data.stat("alarms"), data.stat("lockdowns"), data.stat("breaches"), data.stat("deaths"),
+                data.stat("missions_done"), data.stat("missions_failed")};
+        System.arraycopy(values, 0, state.stats, 0, values.length);
+        state.hour = Schedule.hour(world);
+        for (Missions.Type type : Missions.Type.values()) {
+            Missions.Mission m = Missions.find(data, type);
+            state.missions[type.ordinal()] = m == null ? 0
+                    : !m.away ? -1 : (int) Math.max(1, (m.deadline - world.getGameTime()) / 20);
+        }
     }
 
     public static void sendState(ServerPlayerEntity player, BlockPos console, boolean openScreen) {
@@ -211,6 +308,7 @@ public class Network {
             state.doors.add(new PanelState.Door(pos, name, open, loaded));
         });
         data.cameras().forEach((pos, name) -> state.cameras.add(new PanelState.Camera(pos, name)));
+        statistics(world, data, console, state);
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), state);
     }
 }

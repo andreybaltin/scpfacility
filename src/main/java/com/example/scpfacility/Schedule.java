@@ -1,6 +1,5 @@
 package com.example.scpfacility;
 
-import net.minecraft.util.SoundCategory;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;
@@ -67,9 +66,8 @@ public class Schedule {
             world.players().forEach(player -> {
                 if (data.points("job_eat").stream().noneMatch(p -> p.distSqr(player.blockPosition()) < 200 * 200)) return;
                 player.displayClientMessage(new TranslationTextComponent("message.scpfacility.hour" + hour), false);
-                world.playSound(null, player.blockPosition(), net.minecraft.util.SoundEvents.NOTE_BLOCK_CHIME,
-                        SoundCategory.BLOCKS, 1.0F, 1.0F);
             });
+            Announcer.play(world, Registry.voice("voice_hour" + hour));
         }
     }
 }

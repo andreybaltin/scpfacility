@@ -9,6 +9,14 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 @OnlyIn(Dist.CLIENT)
 class StaffPoses {
     static void apply(BipedModel<NpcEntity> m, NpcEntity npc, float t) {
+        if (npc.getMainHandItem().getItem() instanceof GunItem && npc.attackAnim > 0) {
+            // firing: the gun is raised with both hands
+            m.rightArm.xRot = -1.55F + m.head.xRot - MathHelper.sin(npc.attackAnim * (float) Math.PI) * 0.3F;
+            m.rightArm.yRot = -0.1F + m.head.yRot;
+            m.leftArm.xRot = -1.45F + m.head.xRot;
+            m.leftArm.yRot = 0.55F + m.head.yRot;
+            return;
+        }
         float wave = MathHelper.sin(t * 0.8F);
         float slow = MathHelper.sin(t * 0.25F);
         switch (npc.activity()) {

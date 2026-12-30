@@ -91,6 +91,11 @@ public class NpcEntity extends CreatureEntity {
     /** While this game time has not come, the prisoner is wanted at the test point. */
     long testUntil;
     BlockPos testPoint;
+    /** A call by radio or a mission: where to go, and until which game time. */
+    BlockPos orderPos;
+    long orderUntil;
+    /** Number of the mission this person is gathering for, 0 if none. */
+    int mission;
 
     boolean testing() {
         return level.getGameTime() < testUntil;

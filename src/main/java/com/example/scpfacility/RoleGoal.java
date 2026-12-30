@@ -55,6 +55,10 @@ public class RoleGoal extends Goal {
             }
         }
         npc.working = false;
+        if (npc.role() != NpcEntity.Role.CLASS_D && world.getGameTime() < npc.orderUntil) {
+            order(data);
+            return;
+        }
         if (data.alarm()) {
             npc.stand();
             npc.chat = 0;
@@ -310,6 +314,16 @@ public class RoleGoal extends Goal {
 
     private void rescue(ServerWorld world, FacilityData data) {
         work(world, data);
+    }
+
+    /** Called by radio or sent on a mission: go there and wait. */
+    private void order(FacilityData data) {
+        npc.stand();
+        npc.chat = 0;
+        npc.station = null;
+        npc.task(npc.mission != 0 ? "mission" : "order");
+        if (!close(npc.orderPos, 4)) travel(data, npc.orderPos, 1.1);
+        else wander(npc.orderPos, 2);
     }
 
     // ---- alarm

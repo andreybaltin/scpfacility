@@ -158,6 +158,7 @@ public class AnomalyEntity extends CreatureEntity {
         if (home != null && blockPosition().distSqr(home) > 144) {
             // it got out of the chamber
             home = null;
+            FacilityData.get((ServerWorld) level).count("breaches");
             FacilityData.get((ServerWorld) level).setAlarm(true);
             FacilityData.get((ServerWorld) level).report(blockPosition());
         }

@@ -40,7 +40,17 @@ public class PanelState {
     public boolean lockdown;
     public final List<Door> doors = new ArrayList<>();
 
+    static final String[] STATS = {"guard", "mtf", "scientist", "medic", "engineer", "mechanic", "class_d", "working", "away",
+            "contained", "loose", "damage", "alarms", "lockdowns", "breaches", "deaths", "missions_done", "missions_failed"};
+    public final int[] stats = new int[STATS.length];
+    /** Per mission type: 0 ready, -1 gathering, otherwise seconds until the team is back. */
+    public final int[] missions = new int[Missions.Type.values().length];
+    public int hour;
+
     public void write(PacketBuffer buf) {
+        for (int value : stats) buf.writeVarInt(value);
+        for (int value : missions) buf.writeVarInt(value);
+        buf.writeVarInt(hour);
         buf.writeBlockPos(console);
         buf.writeBoolean(openScreen);
         buf.writeBoolean(lights);
@@ -62,6 +72,9 @@ public class PanelState {
 
     public static PanelState read(PacketBuffer buf) {
         PanelState state = new PanelState();
+        for (int i = 0; i < state.stats.length; i++) state.stats[i] = buf.readVarInt();
+        for (int i = 0; i < state.missions.length; i++) state.missions[i] = buf.readVarInt();
+        state.hour = buf.readVarInt();
         state.console = buf.readBlockPos();
         state.openScreen = buf.readBoolean();
         state.lights = buf.readBoolean();

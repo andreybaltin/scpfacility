@@ -70,5 +70,89 @@
   "sounds": [
    "scpfacility:garage"
   ]
+ },
+ "voice_hour6": {
+  "subtitle": "subtitles.scpfacility.voice_hour6",
+  "sounds": [
+   "scpfacility:voice_hour6"
+  ]
+ },
+ "voice_hour7": {
+  "subtitle": "subtitles.scpfacility.voice_hour7",
+  "sounds": [
+   "scpfacility:voice_hour7"
+  ]
+ },
+ "voice_hour8": {
+  "subtitle": "subtitles.scpfacility.voice_hour8",
+  "sounds": [
+   "scpfacility:voice_hour8"
+  ]
+ },
+ "voice_hour12": {
+  "subtitle": "subtitles.scpfacility.voice_hour12",
+  "sounds": [
+   "scpfacility:voice_hour12"
+  ]
+ },
+ "voice_hour13": {
+  "subtitle": "subtitles.scpfacility.voice_hour13",
+  "sounds": [
+   "scpfacility:voice_hour13"
+  ]
+ },
+ "voice_hour18": {
+  "subtitle": "subtitles.scpfacility.voice_hour18",
+  "sounds": [
+   "scpfacility:voice_hour18"
+  ]
+ },
+ "voice_hour19": {
+  "subtitle": "subtitles.scpfacility.voice_hour19",
+  "sounds": [
+   "scpfacility:voice_hour19"
+  ]
+ },
+ "voice_hour22": {
+  "subtitle": "subtitles.scpfacility.voice_hour22",
+  "sounds": [
+   "scpfacility:voice_hour22"
+  ]
+ },
+ "mission_start": {
+  "subtitle": "subtitles.scpfacility.mission_start",
+  "sounds": [
+   "scpfacility:mission_start"
+  ]
+ },
+ "mission_done": {
+  "subtitle": "subtitles.scpfacility.mission_done",
+  "sounds": [
+   "scpfacility:mission_done"
+  ]
+ },
+ "mission_failed": {
+  "subtitle": "subtitles.scpfacility.mission_failed",
+  "sounds": [
+   "scpfacility:mission_failed"
+  ]
+ },
+ "empty": {
+  "subtitle": "subtitles.scpfacility.empty",
+  "sounds": [
+   "scpfacility:empty"
+  ]
+ },
+ "radio_send": {
+  "subtitle": "subtitles.scpfacility.radio_send",
+  "sounds": [
+   "scpfacility:radio_send"
+  ]
+ },
+ "radio_receive": {
+  "subtitle": "subtitles.scpfacility.radio_receive",
+  "sounds": [
+   "scpfacility:radio_receive"
+  ]
  }
 }

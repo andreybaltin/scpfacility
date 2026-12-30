@@ -25,6 +25,8 @@ say "execute positioned 0 4 -60 run facility status" 30
 say "execute positioned 0 4 -60 run facility status" 3
 for a in quartz_crab lantern_wisp magnet_knot ink_slug spring_hopper moss_giant frost_shade; do say "summon scpfacility:$a -40 4 -95"; done
 sleep 60
+say "execute positioned 0 4 -60 run facility mission patrol" 100
+say "execute positioned 0 4 -60 run facility mission recon" 250
 say "facility alarm on" 30
 say "facility lockdown on" 90
 say "execute positioned 0 4 -60 run facility status" 3
@@ -41,11 +43,14 @@ wait $server || true
 echo '--- results ---'
 # Forge's own config watcher sometimes reads a half-written file: not ours
 grep -vE 'nightconfig|FileWatcher' server.log > clean.log
-grep -E 'staff |intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
+grep -E 'mission [a-z]+ |staff |intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
 if grep -nE 'Exception|Caught error|crash-report|Encountered an unexpected|/ERROR\].*scpfacility|Could not|Unable to summon' clean.log; then
   echo 'server log has problems'; grep -n -A25 -m3 'Exception' clean.log; exit 1
 fi
 grep -q 'Test passed' server.log
+# teams leave on missions and come back
+grep -qE 'mission patrol (done|failed)' server.log
+grep -qE 'mission recon (done|failed)' server.log
 # only Class-D may be inside the cells, and the guards must have brought some there
 grep 'intruders=' server.log | tail -n 1 | grep -q 'intruders=0 '
 grep -qE 'prisoners_in_cells=[1-9]' server.log

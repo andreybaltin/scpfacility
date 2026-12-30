@@ -19,7 +19,8 @@ public class PanelScreen extends Screen {
     private String signature;
     private String code = "";
     private TextFieldWidget codeBox;
-    private boolean cameras;
+    private static final int DOORS = 0, CAMERAS = 1, STATISTICS = 2, MISSIONS = 3;
+    private int tab;
     private int page;
     private int ticks;
 
@@ -33,6 +34,7 @@ public class PanelScreen extends Screen {
         StringBuilder out = new StringBuilder().append(s.lights).append(s.alarm).append(s.lockdown);
         for (PanelState.Door d : s.doors) out.append(d.pos.asLong()).append(d.name).append(d.open).append(d.loaded);
         for (PanelState.Camera c : s.cameras) out.append(c.pos.asLong()).append(c.name);
+        for (int m : s.missions) out.append(Integer.signum(m));
         return out.toString();
     }
 
@@ -58,7 +60,7 @@ public class PanelScreen extends Screen {
 
     private int left() { return (width - WIDTH) / 2; }
     private int top() { return (height - HEIGHT) / 2; }
-    private int count() { return cameras ? state.cameras.size() : state.doors.size(); }
+    private int count() { return tab == CAMERAS ? state.cameras.size() : tab == DOORS ? state.doors.size() : 0; }
     private int pages() { return Math.max(1, (count() + PER_PAGE - 1) / PER_PAGE); }
 
     private void rebuild() {
@@ -99,15 +101,24 @@ public class PanelScreen extends Screen {
                 b -> press(Network.Action.SET_CODE, BlockPos.ZERO)));
         save.active = !state.lockdown;
 
-        Button doorsTab = addButton(new Button(x + 4, y + 99, 146, 20, text("screen.scpfacility.doors", state.doors.size()), b -> show(false)));
-        Button camerasTab = addButton(new Button(x + 154, y + 99, 146, 20, text("screen.scpfacility.cameras", state.cameras.size()), b -> show(true)));
-        doorsTab.active = cameras;
-        camerasTab.active = !cameras;
+        String[] tabs = {"screen.scpfacility.doors", "screen.scpfacility.cameras", "screen.scpfacility.stats", "screen.scpfacility.missions"};
+        for (int i = 0; i < tabs.length; i++) {
+            int which = i;
+            ITextComponent label = i == DOORS ? text(tabs[i], state.doors.size()) : i == CAMERAS ? text(tabs[i], state.cameras.size()) : text(tabs[i]);
+            addButton(new Button(x + 4 + i * 74, y + 99, 72, 20, label, b -> show(which))).active = tab != i;
+        }
+        if (tab == MISSIONS) {
+            for (Missions.Type type : Missions.Type.values()) {
+                Button go = addButton(new Button(x + 220, y + 122 + type.ordinal() * 18, 80, 17, text("button.scpfacility.send"),
+                        b -> press(Network.Action.MISSION, new BlockPos(type.ordinal(), 0, 0))));
+                go.active = state.missions[type.ordinal()] == 0 && !state.alarm && !state.lockdown;
+            }
+        }
 
         for (int row = 0; row < PER_PAGE && page * PER_PAGE + row < count(); row++) {
             int index = page * PER_PAGE + row;
             int rowY = y + 122 + row * 18;
-            if (cameras) {
+            if (tab == CAMERAS) {
                 PanelState.Camera camera = state.cameras.get(index);
                 addButton(new Button(x + 220, rowY, 80, 17, text("button.scpfacility.view"),
                         b -> press(Network.Action.VIEW_CAMERA, camera.pos)));
@@ -121,6 +132,7 @@ public class PanelScreen extends Screen {
         }
         Button previous = addButton(new Button(x + 4, y + 213, 30, 20, ITextComponent.nullToEmpty("<"), b -> turn(-1)));
         Button next = addButton(new Button(x + 270, y + 213, 30, 20, ITextComponent.nullToEmpty(">"), b -> turn(1)));
+        previous.visible = next.visible = tab < STATISTICS;
         previous.active = page > 0;
         next.active = page < pages() - 1;
     }
@@ -129,8 +141,8 @@ public class PanelScreen extends Screen {
         return custom.isEmpty() ? text(key, index + 1).getString() : custom;
     }
 
-    private void show(boolean showCameras) {
-        cameras = showCameras;
+    private void show(int which) {
+        tab = which;
         page = 0;
         rebuild();
     }
@@ -164,7 +176,7 @@ public class PanelScreen extends Screen {
             BlockPos at;
             String label;
             int mark;
-            if (cameras) {
+            if (tab == CAMERAS) {
                 PanelState.Camera camera = state.cameras.get(index);
                 at = camera.pos;
                 label = name(camera.name, "screen.scpfacility.camera", index);
@@ -180,7 +192,32 @@ public class PanelScreen extends Screen {
             drawString(stack, font, font.plainSubstrByWidth(label, 110), x + 12, rowY + 5, 0xFFFFFF);
             drawString(stack, font, at.getX() + " " + at.getY() + " " + at.getZ(), x + 126, rowY + 5, 0x6F7A89);
         }
-        drawCenteredString(stack, font, (page + 1) + " / " + pages(), width / 2, y + 219, 0x9AA4B2);
+        if (tab < STATISTICS) {
+            drawCenteredString(stack, font, (page + 1) + " / " + pages(), width / 2, y + 219, 0x9AA4B2);
+        } else if (tab == STATISTICS) {
+            for (int i = 0; i < PanelState.STATS.length; i++) {
+                int column = x + 4 + (i / 9) * 150;
+                int rowY = y + 123 + (i % 9) * 10;
+                fill(stack, column, rowY - 1, column + 146, rowY + 9, i % 2 == 0 ? 0xFF232933 : 0xFF1C212A);
+                drawString(stack, font, text("stat.scpfacility." + PanelState.STATS[i]), column + 3, rowY, 0x9AA4B2);
+                String value = Integer.toString(state.stats[i]);
+                drawString(stack, font, value, column + 143 - font.width(value), rowY, 0xFFFFFF);
+            }
+            drawCenteredString(stack, font, text("screen.scpfacility.time", String.format("%02d:00", state.hour)), width / 2, y + 219, 0x9AA4B2);
+        } else {
+            for (Missions.Type type : Missions.Type.values()) {
+                int rowY = y + 122 + type.ordinal() * 18;
+                int status = state.missions[type.ordinal()];
+                fill(stack, x + 4, rowY, x + 216, rowY + 17, 0xFF232933);
+                fill(stack, x + 4, rowY, x + 7, rowY + 17, status == 0 ? 0xFF3CDC8C : 0xFFFFAB1F);
+                drawString(stack, font, text("mission.scpfacility." + type.id()), x + 12, rowY + 5, 0xFFFFFF);
+                ITextComponent info = status == 0 ? text("screen.scpfacility.mission_team", type.team.length, (int) (type.chance * 100))
+                        : status < 0 ? text("screen.scpfacility.mission_gathering")
+                        : text("screen.scpfacility.mission_away", String.format("%d:%02d", status / 60, status % 60));
+                drawString(stack, font, info, x + 213 - font.width(info), rowY + 5, status == 0 ? 0x6F7A89 : 0xFFAB1F);
+            }
+            drawCenteredString(stack, font, text("screen.scpfacility.mission_help"), width / 2, y + 219, 0x6F7A89);
+        }
         super.render(stack, mouseX, mouseY, partialTicks);
     }
 

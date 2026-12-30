@@ -31,6 +31,19 @@ public class FacilityCommand {
                     c.getSource().sendSuccess(new StringTextComponent(started ? "building started" : "already building"), true);
                     return started ? 1 : 0;
                 }))
+                .then(Commands.literal("mission").then(Commands.argument("type",
+                        com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
+                    String wanted = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "type");
+                    for (Missions.Type type : Missions.Type.values()) {
+                        if (!type.id().equals(wanted)) continue;
+                        net.minecraft.util.text.ITextComponent problem = Missions.start(c.getSource().getLevel(),
+                                new net.minecraft.util.math.BlockPos(c.getSource().getPosition()),
+                                c.getSource().getEntity() == null ? null : c.getSource().getEntity().getUUID(), type);
+                        if (problem == null) return 1;
+                        c.getSource().sendFailure(problem);
+                    }
+                    return 0;
+                })))
                 .then(Commands.literal("status").executes(c -> report(c.getSource()))));
     }
 

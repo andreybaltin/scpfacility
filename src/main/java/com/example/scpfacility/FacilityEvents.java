@@ -42,6 +42,21 @@ public class FacilityEvents {
     }
 
     @SubscribeEvent
+    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        if (!(event.getEntity().level instanceof ServerWorld)) return;
+        FacilityData data = FacilityData.get((ServerWorld) event.getEntity().level);
+        if (event.getEntity() instanceof NpcEntity) data.count("deaths");
+        else if (event.getEntity() instanceof AnomalyEntity) data.count("terminated");
+    }
+
+    @SubscribeEvent
+    public static void onMissions(TickEvent.WorldTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.world instanceof ServerWorld && event.world.getGameTime() % 20 == 0) {
+            Missions.tick((ServerWorld) event.world);
+        }
+    }
+
+    @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayerEntity) {
             CameraView.tick((ServerPlayerEntity) event.player);

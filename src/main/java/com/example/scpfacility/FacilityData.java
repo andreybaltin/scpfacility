@@ -27,6 +27,10 @@ public class FacilityData extends WorldSavedData {
     private final Map<String, java.util.Set<BlockPos>> points = new HashMap<>();
     /** Blocks destroyed by explosions or monsters, waiting for an engineer. */
     private final Map<BlockPos, net.minecraft.block.BlockState> damage = new LinkedHashMap<>();
+    /** Counters shown on the control panel. */
+    private final Map<String, Integer> stats = new HashMap<>();
+    final java.util.List<Missions.Mission> missions = new ArrayList<>();
+    int nextMission = 1;
     private String code = "0000";
     private boolean lights = true;
     private boolean alarm = false;
@@ -124,7 +128,17 @@ public class FacilityData extends WorldSavedData {
 
     public void report(BlockPos pos) { breach = pos.immutable(); }
 
+    public int stat(String key) {
+        return stats.getOrDefault(key, 0);
+    }
+
+    public void count(String key) {
+        stats.merge(key, 1, Integer::sum);
+        setDirty();
+    }
+
     public void setAlarm(boolean value) {
+        if (value && !alarm) count("alarms");
         alarm = value;
         if (!value) breach = null;
         setDirty();
@@ -163,6 +177,7 @@ public class FacilityData extends WorldSavedData {
     }
 
     public void setLockdown(ServerWorld world, boolean value) {
+        if (value && !lockdown) count("lockdowns");
         lockdown = value;
         granted.clear();
         alarm = value;
@@ -199,6 +214,13 @@ public class FacilityData extends WorldSavedData {
             CompoundNBT entry = broken.getCompound(i);
             damage.put(BlockPos.of(entry.getLong("pos")), net.minecraft.nbt.NBTUtil.readBlockState(entry.getCompound("state")));
         }
+        stats.clear();
+        CompoundNBT counters = tag.getCompound("stats");
+        for (String key : counters.getAllKeys()) stats.put(key, counters.getInt(key));
+        missions.clear();
+        ListNBT going = tag.getList("missions", 10);
+        for (int i = 0; i < going.size(); i++) missions.add(Missions.Mission.load(going.getCompound(i)));
+        nextMission = Math.max(1, tag.getInt("nextMission"));
         if (tag.contains("code")) code = tag.getString("code");
         lights = tag.getBoolean("lights");
         alarm = tag.getBoolean("alarm");
@@ -235,6 +257,13 @@ public class FacilityData extends WorldSavedData {
             broken.add(entry);
         });
         tag.put("damage", broken);
+        CompoundNBT counters = new CompoundNBT();
+        stats.forEach(counters::putInt);
+        tag.put("stats", counters);
+        ListNBT going = new ListNBT();
+        for (Missions.Mission mission : missions) going.add(mission.save());
+        tag.put("missions", going);
+        tag.putInt("nextMission", nextMission);
         tag.putString("code", code);
         tag.putBoolean("lights", lights);
         tag.putBoolean("alarm", alarm);
