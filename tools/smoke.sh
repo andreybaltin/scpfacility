@@ -23,10 +23,10 @@ say "execute if entity @e[type=scpfacility:npc_guard]"
 sleep 120
 say "execute positioned 0 4 -60 run facility status" 30
 say "execute positioned 0 4 -60 run facility status" 3
-for a in quartz_crab lantern_wisp magnet_knot ink_slug spring_hopper moss_giant frost_shade; do say "summon scpfacility:$a -40 4 -95"; done
-sleep 60
 say "execute positioned 0 4 -60 run facility mission patrol" 100
 say "execute positioned 0 4 -60 run facility mission recon" 250
+for a in quartz_crab lantern_wisp magnet_knot ink_slug spring_hopper moss_giant frost_shade; do say "summon scpfacility:$a -40 4 -95"; done
+sleep 60
 say "facility alarm on" 30
 say "facility lockdown on" 90
 say "execute positioned 0 4 -60 run facility status" 3
@@ -43,7 +43,7 @@ wait $server || true
 echo '--- results ---'
 # Forge's own config watcher sometimes reads a half-written file: not ours
 grep -vE 'nightconfig|FileWatcher' server.log > clean.log
-grep -E 'mission [a-z]+ |staff |intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
+grep -E 'mission [a-z]+ |refused|staff |intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
 if grep -nE 'Exception|Caught error|crash-report|Encountered an unexpected|/ERROR\].*scpfacility|Could not|Unable to summon' clean.log; then
   echo 'server log has problems'; grep -n -A25 -m3 'Exception' clean.log; exit 1
 fi
