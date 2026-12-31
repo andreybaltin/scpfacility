@@ -237,7 +237,7 @@ public class Boxes {
         quad(stack, out, box, glow, 1, 0, 0, light, overlay, x2, y2, z1, x2, y2, z2, x2, y1, z2, x2, y1, z1);
     }
 
-    private static void quad(MatrixStack stack, IVertexBuilder out, Box box, float nx, float ny, float nz,
+    private static void quad(MatrixStack stack, IVertexBuilder out, Box box, float glow, float nx, float ny, float nz,
                              int light, int overlay, float... p) {
         Matrix4f pose = stack.last().pose();
         Matrix3f normal = stack.last().normal();
