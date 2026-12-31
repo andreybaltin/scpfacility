@@ -1,0 +1,2010 @@
+A -66 -116 66 -2 40
+F mc:grass_block -66 0 -116 66 0 -2
+F sidewalk -41 0 -116 -31 0 -2
+F sidewalk -5 0 -116 5 0 -2
+F sidewalk 31 0 -116 41 0 -2
+F sidewalk -66 0 -41 66 0 -31
+F sidewalk -66 0 -81 66 0 -71
+F asphalt -39 0 -116 -33 0 -2
+F asphalt -3 0 -116 3 0 -2
+F asphalt 33 0 -116 39 0 -2
+F asphalt -66 0 -39 66 0 -33
+F asphalt -66 0 -79 66 0 -73
+F asphalt_dash_z -36 0 -116 -36 0 -2
+F asphalt_dash_z 0 0 -116 0 0 -2
+F asphalt_dash_z 36 0 -116 36 0 -2
+F asphalt_dash_x -66 0 -36 66 0 -36
+F asphalt_dash_x -66 0 -76 66 0 -76
+F asphalt -39 0 -39 -33 0 -33
+F crosswalk_z -39 0 -41 -33 0 -40
+F crosswalk_z -39 0 -32 -33 0 -31
+F crosswalk_x -41 0 -39 -40 0 -33
+F crosswalk_x -32 0 -39 -31 0 -33
+F asphalt -39 0 -79 -33 0 -73
+F crosswalk_z -39 0 -81 -33 0 -80
+F crosswalk_z -39 0 -72 -33 0 -71
+F crosswalk_x -41 0 -79 -40 0 -73
+F crosswalk_x -32 0 -79 -31 0 -73
+F asphalt -3 0 -39 3 0 -33
+F crosswalk_z -3 0 -41 3 0 -40
+F crosswalk_z -3 0 -32 3 0 -31
+F crosswalk_x -5 0 -39 -4 0 -33
+F crosswalk_x 4 0 -39 5 0 -33
+F asphalt -3 0 -79 3 0 -73
+F crosswalk_z -3 0 -81 3 0 -80
+F crosswalk_z -3 0 -72 3 0 -71
+F crosswalk_x -5 0 -79 -4 0 -73
+F crosswalk_x 4 0 -79 5 0 -73
+F asphalt 33 0 -39 39 0 -33
+F crosswalk_z 33 0 -41 39 0 -40
+F crosswalk_z 33 0 -32 39 0 -31
+F crosswalk_x 31 0 -39 32 0 -33
+F crosswalk_x 40 0 -39 41 0 -33
+F asphalt 33 0 -79 39 0 -73
+F crosswalk_z 33 0 -81 39 0 -80
+F crosswalk_z 33 0 -72 39 0 -71
+F crosswalk_x 31 0 -79 32 0 -73
+F crosswalk_x 40 0 -79 41 0 -73
+F mc:cobblestone_wall -40 1 -8 -40 4 -8
+F mc:sea_lantern -40 5 -8 -40 5 -8
+F mc:smooth_stone_slab -40 6 -8 -40 6 -8
+F mc:cobblestone_wall -32 1 -14 -32 4 -14
+F mc:sea_lantern -32 5 -14 -32 5 -14
+F mc:smooth_stone_slab -32 6 -14 -32 6 -14
+F mc:cobblestone_wall -40 1 -22 -40 4 -22
+F mc:sea_lantern -40 5 -22 -40 5 -22
+F mc:smooth_stone_slab -40 6 -22 -40 6 -22
+F mc:cobblestone_wall -32 1 -28 -32 4 -28
+F mc:sea_lantern -32 5 -28 -32 5 -28
+F mc:smooth_stone_slab -32 6 -28 -32 6 -28
+F mc:cobblestone_wall -40 1 -50 -40 4 -50
+F mc:sea_lantern -40 5 -50 -40 5 -50
+F mc:smooth_stone_slab -40 6 -50 -40 6 -50
+F mc:cobblestone_wall -32 1 -56 -32 4 -56
+F mc:sea_lantern -32 5 -56 -32 5 -56
+F mc:smooth_stone_slab -32 6 -56 -32 6 -56
+F mc:cobblestone_wall -40 1 -62 -40 4 -62
+F mc:sea_lantern -40 5 -62 -40 5 -62
+F mc:smooth_stone_slab -40 6 -62 -40 6 -62
+F mc:cobblestone_wall -32 1 -68 -32 4 -68
+F mc:sea_lantern -32 5 -68 -32 5 -68
+F mc:smooth_stone_slab -32 6 -68 -32 6 -68
+F mc:cobblestone_wall -40 1 -90 -40 4 -90
+F mc:sea_lantern -40 5 -90 -40 5 -90
+F mc:smooth_stone_slab -40 6 -90 -40 6 -90
+F mc:cobblestone_wall -32 1 -96 -32 4 -96
+F mc:sea_lantern -32 5 -96 -32 5 -96
+F mc:smooth_stone_slab -32 6 -96 -32 6 -96
+F mc:cobblestone_wall -40 1 -104 -40 4 -104
+F mc:sea_lantern -40 5 -104 -40 5 -104
+F mc:smooth_stone_slab -40 6 -104 -40 6 -104
+F mc:cobblestone_wall -32 1 -110 -32 4 -110
+F mc:sea_lantern -32 5 -110 -32 5 -110
+F mc:smooth_stone_slab -32 6 -110 -32 6 -110
+F mc:cobblestone_wall -4 1 -8 -4 4 -8
+F mc:sea_lantern -4 5 -8 -4 5 -8
+F mc:smooth_stone_slab -4 6 -8 -4 6 -8
+F mc:cobblestone_wall 4 1 -14 4 4 -14
+F mc:sea_lantern 4 5 -14 4 5 -14
+F mc:smooth_stone_slab 4 6 -14 4 6 -14
+F mc:cobblestone_wall -4 1 -22 -4 4 -22
+F mc:sea_lantern -4 5 -22 -4 5 -22
+F mc:smooth_stone_slab -4 6 -22 -4 6 -22
+F mc:cobblestone_wall 4 1 -28 4 4 -28
+F mc:sea_lantern 4 5 -28 4 5 -28
+F mc:smooth_stone_slab 4 6 -28 4 6 -28
+F mc:cobblestone_wall -4 1 -50 -4 4 -50
+F mc:sea_lantern -4 5 -50 -4 5 -50
+F mc:smooth_stone_slab -4 6 -50 -4 6 -50
+F mc:cobblestone_wall 4 1 -56 4 4 -56
+F mc:sea_lantern 4 5 -56 4 5 -56
+F mc:smooth_stone_slab 4 6 -56 4 6 -56
+F mc:cobblestone_wall -4 1 -62 -4 4 -62
+F mc:sea_lantern -4 5 -62 -4 5 -62
+F mc:smooth_stone_slab -4 6 -62 -4 6 -62
+F mc:cobblestone_wall 4 1 -68 4 4 -68
+F mc:sea_lantern 4 5 -68 4 5 -68
+F mc:smooth_stone_slab 4 6 -68 4 6 -68
+F mc:cobblestone_wall -4 1 -90 -4 4 -90
+F mc:sea_lantern -4 5 -90 -4 5 -90
+F mc:smooth_stone_slab -4 6 -90 -4 6 -90
+F mc:cobblestone_wall 4 1 -96 4 4 -96
+F mc:sea_lantern 4 5 -96 4 5 -96
+F mc:smooth_stone_slab 4 6 -96 4 6 -96
+F mc:cobblestone_wall -4 1 -104 -4 4 -104
+F mc:sea_lantern -4 5 -104 -4 5 -104
+F mc:smooth_stone_slab -4 6 -104 -4 6 -104
+F mc:cobblestone_wall 4 1 -110 4 4 -110
+F mc:sea_lantern 4 5 -110 4 5 -110
+F mc:smooth_stone_slab 4 6 -110 4 6 -110
+F mc:cobblestone_wall 32 1 -8 32 4 -8
+F mc:sea_lantern 32 5 -8 32 5 -8
+F mc:smooth_stone_slab 32 6 -8 32 6 -8
+F mc:cobblestone_wall 40 1 -14 40 4 -14
+F mc:sea_lantern 40 5 -14 40 5 -14
+F mc:smooth_stone_slab 40 6 -14 40 6 -14
+F mc:cobblestone_wall 32 1 -22 32 4 -22
+F mc:sea_lantern 32 5 -22 32 5 -22
+F mc:smooth_stone_slab 32 6 -22 32 6 -22
+F mc:cobblestone_wall 40 1 -28 40 4 -28
+F mc:sea_lantern 40 5 -28 40 5 -28
+F mc:smooth_stone_slab 40 6 -28 40 6 -28
+F mc:cobblestone_wall 32 1 -50 32 4 -50
+F mc:sea_lantern 32 5 -50 32 5 -50
+F mc:smooth_stone_slab 32 6 -50 32 6 -50
+F mc:cobblestone_wall 40 1 -56 40 4 -56
+F mc:sea_lantern 40 5 -56 40 5 -56
+F mc:smooth_stone_slab 40 6 -56 40 6 -56
+F mc:cobblestone_wall 32 1 -62 32 4 -62
+F mc:sea_lantern 32 5 -62 32 5 -62
+F mc:smooth_stone_slab 32 6 -62 32 6 -62
+F mc:cobblestone_wall 40 1 -68 40 4 -68
+F mc:sea_lantern 40 5 -68 40 5 -68
+F mc:smooth_stone_slab 40 6 -68 40 6 -68
+F mc:cobblestone_wall 32 1 -90 32 4 -90
+F mc:sea_lantern 32 5 -90 32 5 -90
+F mc:smooth_stone_slab 32 6 -90 32 6 -90
+F mc:cobblestone_wall 40 1 -96 40 4 -96
+F mc:sea_lantern 40 5 -96 40 5 -96
+F mc:smooth_stone_slab 40 6 -96 40 6 -96
+F mc:cobblestone_wall 32 1 -104 32 4 -104
+F mc:sea_lantern 32 5 -104 32 5 -104
+F mc:smooth_stone_slab 32 6 -104 32 6 -104
+F mc:cobblestone_wall 40 1 -110 40 4 -110
+F mc:sea_lantern 40 5 -110 40 5 -110
+F mc:smooth_stone_slab 40 6 -110 40 6 -110
+B bench south -30 1 -31
+B trash_bin south -28 1 -31
+B bench south 6 1 -31
+B trash_bin south 8 1 -31
+B bench south 36 1 -41
+B trash_bin south 38 1 -41
+B bench south 0 1 -71
+B trash_bin south 2 1 -71
+B bench south 42 1 -81
+B trash_bin south 44 1 -81
+F asphalt -62 0 -30 -42 0 -8
+F mc:iron_block -58 1 -18 -58 5 -18
+F mc:iron_block -46 1 -18 -46 5 -18
+F mc:red_concrete -60 6 -22 -44 6 -14
+F mc:glowstone -55 6 -18 -55 6 -18
+F mc:glowstone -49 6 -18 -49 6 -18
+F mc:red_concrete -55 1 -18 -55 2 -18
+F mc:lever[face=floor] -55 3 -18 -55 3 -18
+F mc:red_concrete -49 1 -18 -49 2 -18
+F mc:lever[face=floor] -49 3 -18 -49 3 -18
+F mc:oak_planks -62 0 -30 -52 0 -24
+F mc:white_concrete -62 1 -30 -52 3 -30
+F mc:red_concrete -62 4 -30 -52 4 -30
+F mc:white_concrete -62 1 -24 -52 3 -24
+F mc:red_concrete -62 4 -24 -52 4 -24
+F mc:white_concrete -62 1 -30 -62 3 -24
+F mc:red_concrete -62 4 -30 -62 4 -24
+F mc:white_concrete -52 1 -30 -52 3 -24
+F mc:red_concrete -52 4 -30 -52 4 -24
+F mc:light_blue_stained_glass -60 2 -30 -59 3 -30
+F mc:light_blue_stained_glass -60 2 -24 -59 3 -24
+F mc:light_blue_stained_glass -57 2 -30 -56 3 -30
+F mc:light_blue_stained_glass -57 2 -24 -56 3 -24
+F mc:light_blue_stained_glass -54 2 -30 -53 3 -30
+F mc:light_blue_stained_glass -54 2 -24 -53 3 -24
+F mc:light_blue_stained_glass -62 2 -28 -62 3 -27
+F mc:light_blue_stained_glass -52 2 -28 -52 3 -27
+F mc:smooth_stone -62 4 -30 -52 4 -24
+F mc:red_concrete -62 5 -30 -52 5 -30
+F mc:red_concrete -62 5 -24 -52 5 -24
+F mc:red_concrete -62 5 -30 -62 5 -24
+F mc:red_concrete -52 5 -30 -52 5 -24
+F mc:glowstone -59 4 -27 -59 4 -27
+F mc:glowstone -54 4 -27 -54 4 -27
+F mc:air -57 1 -24 -56 2 -24
+F mc:oak_door[facing=north,half=lower,hinge=left] -57 1 -24 -57 1 -24
+F mc:oak_door[facing=north,half=upper,hinge=left] -57 2 -24 -57 2 -24
+F mc:oak_door[facing=north,half=lower,hinge=right] -56 1 -24 -56 1 -24
+F mc:oak_door[facing=north,half=upper,hinge=right] -56 2 -24 -56 2 -24
+F mc:smooth_stone_slab -58 3 -23 -55 3 -23
+T -58 4 -23 АЗС|СИТИ-ТОПЛИВО
+B vending_machine south -60 1 -29
+B fridge south -58 1 -29
+B shelf south -56 1 -29
+B vending_machine south -54 1 -29
+B car east -52 1 -16
+B truck west -48 1 -11
+F mc:barrel -44 1 -29 -43 2 -28
+F sidewalk -30 0 -30 -6 0 -8
+F floor_tile -29 0 -30 -7 0 -14
+F mc:bricks -29 1 -30 -7 3 -30
+F mc:stone_bricks -29 4 -30 -7 4 -30
+F mc:bricks -29 1 -14 -7 3 -14
+F mc:stone_bricks -29 4 -14 -7 4 -14
+F mc:bricks -29 1 -30 -29 3 -14
+F mc:stone_bricks -29 4 -30 -29 4 -14
+F mc:bricks -7 1 -30 -7 3 -14
+F mc:stone_bricks -7 4 -30 -7 4 -14
+F mc:light_blue_stained_glass -27 2 -30 -26 3 -30
+F mc:light_blue_stained_glass -27 2 -14 -26 3 -14
+F mc:light_blue_stained_glass -24 2 -30 -23 3 -30
+F mc:light_blue_stained_glass -24 2 -14 -23 3 -14
+F mc:light_blue_stained_glass -21 2 -30 -20 3 -30
+F mc:light_blue_stained_glass -21 2 -14 -20 3 -14
+F mc:light_blue_stained_glass -18 2 -30 -17 3 -30
+F mc:light_blue_stained_glass -18 2 -14 -17 3 -14
+F mc:light_blue_stained_glass -15 2 -30 -14 3 -30
+F mc:light_blue_stained_glass -15 2 -14 -14 3 -14
+F mc:light_blue_stained_glass -12 2 -30 -11 3 -30
+F mc:light_blue_stained_glass -12 2 -14 -11 3 -14
+F mc:light_blue_stained_glass -9 2 -30 -8 3 -30
+F mc:light_blue_stained_glass -9 2 -14 -8 3 -14
+F mc:light_blue_stained_glass -29 2 -28 -29 3 -27
+F mc:light_blue_stained_glass -7 2 -28 -7 3 -27
+F mc:light_blue_stained_glass -29 2 -25 -29 3 -24
+F mc:light_blue_stained_glass -7 2 -25 -7 3 -24
+F mc:light_blue_stained_glass -29 2 -22 -29 3 -21
+F mc:light_blue_stained_glass -7 2 -22 -7 3 -21
+F mc:light_blue_stained_glass -29 2 -19 -29 3 -18
+F mc:light_blue_stained_glass -7 2 -19 -7 3 -18
+F mc:light_blue_stained_glass -29 2 -16 -29 3 -15
+F mc:light_blue_stained_glass -7 2 -16 -7 3 -15
+F mc:smooth_stone -29 4 -30 -7 4 -14
+F mc:stone_bricks -29 5 -30 -7 5 -30
+F mc:stone_bricks -29 5 -14 -7 5 -14
+F mc:stone_bricks -29 5 -30 -29 5 -14
+F mc:stone_bricks -7 5 -30 -7 5 -14
+F mc:glowstone -26 4 -27 -26 4 -27
+F mc:glowstone -26 4 -22 -26 4 -22
+F mc:glowstone -26 4 -17 -26 4 -17
+F mc:glowstone -21 4 -27 -21 4 -27
+F mc:glowstone -21 4 -22 -21 4 -22
+F mc:glowstone -21 4 -17 -21 4 -17
+F mc:glowstone -16 4 -27 -16 4 -27
+F mc:glowstone -16 4 -22 -16 4 -22
+F mc:glowstone -16 4 -17 -16 4 -17
+F mc:glowstone -11 4 -27 -11 4 -27
+F mc:glowstone -11 4 -22 -11 4 -22
+F mc:glowstone -11 4 -17 -11 4 -17
+F mc:air -18 1 -14 -17 2 -14
+F mc:oak_door[facing=north,half=lower,hinge=left] -18 1 -14 -18 1 -14
+F mc:oak_door[facing=north,half=upper,hinge=left] -18 2 -14 -18 2 -14
+F mc:oak_door[facing=north,half=lower,hinge=right] -17 1 -14 -17 1 -14
+F mc:oak_door[facing=north,half=upper,hinge=right] -17 2 -14 -17 2 -14
+F mc:smooth_stone_slab -19 3 -13 -16 3 -13
+T -19 4 -13 СУПЕРМАРКЕТ|ПРОДУКТЫ 24/7
+B shelf south -26 1 -27
+B shelf south -24 1 -27
+B crate south -22 1 -27
+B shelf south -20 1 -27
+B shelf south -18 1 -27
+B crate south -16 1 -27
+B shelf south -14 1 -27
+B shelf south -12 1 -27
+B shelf south -26 1 -23
+B shelf south -24 1 -23
+B crate south -22 1 -23
+B shelf south -20 1 -23
+B shelf south -18 1 -23
+B crate south -16 1 -23
+B shelf south -14 1 -23
+B shelf south -12 1 -23
+B shelf south -26 1 -19
+B shelf south -24 1 -19
+B crate south -22 1 -19
+B shelf south -20 1 -19
+B shelf south -18 1 -19
+B crate south -16 1 -19
+B shelf south -14 1 -19
+B shelf south -12 1 -19
+B fridge south -27 1 -29
+B fridge south -25 1 -29
+B fridge south -23 1 -29
+B fridge south -21 1 -29
+B fridge south -19 1 -29
+B fridge south -17 1 -29
+B fridge south -15 1 -29
+B fridge south -13 1 -29
+B fridge south -11 1 -29
+B fridge south -9 1 -29
+B office_table south -13 1 -16
+B office_table south -11 1 -16
+B office_table south -9 1 -16
+B computer north -13 2 -16
+F mc:hay_block -27 1 -17 -26 1 -16
+F mc:melon -24 1 -16 -24 1 -16
+F mc:pumpkin -23 1 -16 -23 1 -16
+B car north -25 1 -10
+B jeep north -10 1 -10
+F mc:smooth_stone 6 0 -30 30 0 -8
+F mc:oak_planks 7 0 -30 23 0 -20
+F mc:terracotta 7 1 -30 23 3 -30
+F mc:dark_oak_planks 7 4 -30 23 4 -30
+F mc:terracotta 7 1 -20 23 3 -20
+F mc:dark_oak_planks 7 4 -20 23 4 -20
+F mc:terracotta 7 1 -30 7 3 -20
+F mc:dark_oak_planks 7 4 -30 7 4 -20
+F mc:terracotta 23 1 -30 23 3 -20
+F mc:dark_oak_planks 23 4 -30 23 4 -20
+F mc:light_blue_stained_glass 9 2 -30 10 3 -30
+F mc:light_blue_stained_glass 9 2 -20 10 3 -20
+F mc:light_blue_stained_glass 12 2 -30 13 3 -30
+F mc:light_blue_stained_glass 12 2 -20 13 3 -20
+F mc:light_blue_stained_glass 15 2 -30 16 3 -30
+F mc:light_blue_stained_glass 15 2 -20 16 3 -20
+F mc:light_blue_stained_glass 18 2 -30 19 3 -30
+F mc:light_blue_stained_glass 18 2 -20 19 3 -20
+F mc:light_blue_stained_glass 21 2 -30 22 3 -30
+F mc:light_blue_stained_glass 21 2 -20 22 3 -20
+F mc:light_blue_stained_glass 7 2 -28 7 3 -27
+F mc:light_blue_stained_glass 23 2 -28 23 3 -27
+F mc:light_blue_stained_glass 7 2 -25 7 3 -24
+F mc:light_blue_stained_glass 23 2 -25 23 3 -24
+F mc:light_blue_stained_glass 7 2 -22 7 3 -21
+F mc:light_blue_stained_glass 23 2 -22 23 3 -21
+F mc:smooth_stone 7 4 -30 23 4 -20
+F mc:dark_oak_planks 7 5 -30 23 5 -30
+F mc:dark_oak_planks 7 5 -20 23 5 -20
+F mc:dark_oak_planks 7 5 -30 7 5 -20
+F mc:dark_oak_planks 23 5 -30 23 5 -20
+F mc:glowstone 10 4 -27 10 4 -27
+F mc:glowstone 10 4 -22 10 4 -22
+F mc:glowstone 15 4 -27 15 4 -27
+F mc:glowstone 15 4 -22 15 4 -22
+F mc:glowstone 20 4 -27 20 4 -27
+F mc:glowstone 20 4 -22 20 4 -22
+F mc:air 15 1 -20 16 2 -20
+F mc:oak_door[facing=north,half=lower,hinge=left] 15 1 -20 15 1 -20
+F mc:oak_door[facing=north,half=upper,hinge=left] 15 2 -20 15 2 -20
+F mc:oak_door[facing=north,half=lower,hinge=right] 16 1 -20 16 1 -20
+F mc:oak_door[facing=north,half=upper,hinge=right] 16 2 -20 16 2 -20
+F mc:smooth_stone_slab 14 3 -19 17 3 -19
+T 14 4 -19 КАФЕ|«У АНОМАЛИИ»
+B office_table south 9 1 -26
+B office_table south 13 1 -26
+B office_table south 17 1 -26
+B office_table south 21 1 -26
+B office_chair north 9 1 -25
+B office_chair north 13 1 -25
+B office_chair north 17 1 -25
+B office_chair north 21 1 -25
+B vending_machine south 9 1 -29
+B fridge south 12 1 -29
+B sink south 15 1 -29
+B office_table south 9 1 -14
+B office_chair east 8 1 -14
+B office_chair west 10 1 -14
+F mc:oak_fence 9 2 -14 9 2 -14
+F mc:red_carpet 8 4 -15 10 4 -13
+F mc:red_wool 9 3 -14 9 3 -14
+B office_table south 14 1 -14
+B office_chair east 13 1 -14
+B office_chair west 15 1 -14
+F mc:oak_fence 14 2 -14 14 2 -14
+F mc:red_carpet 13 4 -15 15 4 -13
+F mc:red_wool 14 3 -14 14 3 -14
+B office_table south 19 1 -14
+B office_chair east 18 1 -14
+B office_chair west 20 1 -14
+F mc:oak_fence 19 2 -14 19 2 -14
+F mc:red_carpet 18 4 -15 20 4 -13
+F mc:red_wool 19 3 -14 19 3 -14
+B office_table south 24 1 -14
+B office_chair east 23 1 -14
+B office_chair west 25 1 -14
+F mc:oak_fence 24 2 -14 24 2 -14
+F mc:red_carpet 23 4 -15 25 4 -13
+F mc:red_wool 24 3 -14 24 3 -14
+B potted_plant south 7 1 -9
+B potted_plant south 12 1 -9
+B potted_plant south 17 1 -9
+B potted_plant south 22 1 -9
+B potted_plant south 28 1 -9
+E villager 14 1 -11
+E villager 21 1 -17
+F mc:oak_planks 43 0 -30 51 0 -20
+F mc:oak_planks 43 1 -30 51 3 -30
+F mc:oak_log 43 4 -30 51 4 -30
+F mc:oak_planks 43 1 -20 51 3 -20
+F mc:oak_log 43 4 -20 51 4 -20
+F mc:oak_planks 43 1 -30 43 3 -20
+F mc:oak_log 43 4 -30 43 4 -20
+F mc:oak_planks 51 1 -30 51 3 -20
+F mc:oak_log 51 4 -30 51 4 -20
+F mc:light_blue_stained_glass 45 2 -30 46 3 -30
+F mc:light_blue_stained_glass 45 2 -20 46 3 -20
+F mc:light_blue_stained_glass 48 2 -30 49 3 -30
+F mc:light_blue_stained_glass 48 2 -20 49 3 -20
+F mc:light_blue_stained_glass 43 2 -28 43 3 -27
+F mc:light_blue_stained_glass 51 2 -28 51 3 -27
+F mc:light_blue_stained_glass 43 2 -25 43 3 -24
+F mc:light_blue_stained_glass 51 2 -25 51 3 -24
+F mc:light_blue_stained_glass 43 2 -22 43 3 -21
+F mc:light_blue_stained_glass 51 2 -22 51 3 -21
+F mc:dark_oak_planks 43 4 -30 51 4 -20
+F mc:oak_log 43 5 -30 51 5 -30
+F mc:oak_log 43 5 -20 51 5 -20
+F mc:oak_log 43 5 -30 43 5 -20
+F mc:oak_log 51 5 -30 51 5 -20
+F mc:glowstone 46 4 -27 46 4 -27
+F mc:glowstone 46 4 -22 46 4 -22
+F mc:air 47 1 -20 48 2 -20
+F mc:oak_door[facing=north,half=lower,hinge=left] 47 1 -20 47 1 -20
+F mc:oak_door[facing=north,half=upper,hinge=left] 47 2 -20 47 2 -20
+F mc:oak_door[facing=north,half=lower,hinge=right] 48 1 -20 48 1 -20
+F mc:oak_door[facing=north,half=upper,hinge=right] 48 2 -20 48 2 -20
+F mc:smooth_stone_slab 46 3 -19 49 3 -19
+F mc:dark_oak_planks 44 5 -29 50 5 -21
+F mc:dark_oak_planks 45 6 -28 49 6 -22
+F mc:dark_oak_planks 46 7 -27 48 7 -23
+B sofa south 45 1 -29
+B bunk_bed north 49 1 -28
+B office_table south 45 1 -26
+B fridge south 47 1 -29
+F mc:oak_planks 54 0 -30 62 0 -20
+F mc:birch_planks 54 1 -30 62 3 -30
+F mc:oak_log 54 4 -30 62 4 -30
+F mc:birch_planks 54 1 -20 62 3 -20
+F mc:oak_log 54 4 -20 62 4 -20
+F mc:birch_planks 54 1 -30 54 3 -20
+F mc:oak_log 54 4 -30 54 4 -20
+F mc:birch_planks 62 1 -30 62 3 -20
+F mc:oak_log 62 4 -30 62 4 -20
+F mc:light_blue_stained_glass 56 2 -30 57 3 -30
+F mc:light_blue_stained_glass 56 2 -20 57 3 -20
+F mc:light_blue_stained_glass 59 2 -30 60 3 -30
+F mc:light_blue_stained_glass 59 2 -20 60 3 -20
+F mc:light_blue_stained_glass 54 2 -28 54 3 -27
+F mc:light_blue_stained_glass 62 2 -28 62 3 -27
+F mc:light_blue_stained_glass 54 2 -25 54 3 -24
+F mc:light_blue_stained_glass 62 2 -25 62 3 -24
+F mc:light_blue_stained_glass 54 2 -22 54 3 -21
+F mc:light_blue_stained_glass 62 2 -22 62 3 -21
+F mc:red_concrete 54 4 -30 62 4 -20
+F mc:oak_log 54 5 -30 62 5 -30
+F mc:oak_log 54 5 -20 62 5 -20
+F mc:oak_log 54 5 -30 54 5 -20
+F mc:oak_log 62 5 -30 62 5 -20
+F mc:glowstone 57 4 -27 57 4 -27
+F mc:glowstone 57 4 -22 57 4 -22
+F mc:air 58 1 -20 59 2 -20
+F mc:oak_door[facing=north,half=lower,hinge=left] 58 1 -20 58 1 -20
+F mc:oak_door[facing=north,half=upper,hinge=left] 58 2 -20 58 2 -20
+F mc:oak_door[facing=north,half=lower,hinge=right] 59 1 -20 59 1 -20
+F mc:oak_door[facing=north,half=upper,hinge=right] 59 2 -20 59 2 -20
+F mc:smooth_stone_slab 57 3 -19 60 3 -19
+F mc:red_concrete 55 5 -29 61 5 -21
+F mc:red_concrete 56 6 -28 60 6 -22
+F mc:red_concrete 57 7 -27 59 7 -23
+B sofa south 56 1 -29
+B bunk_bed north 60 1 -28
+B office_table south 56 1 -26
+B fridge south 58 1 -29
+F mc:oak_fence 42 1 -9 45 1 -9
+F mc:oak_fence 48 1 -9 52 1 -9
+F mc:poppy 43 1 -12 43 1 -12
+F mc:poppy 45 1 -12 45 1 -12
+F mc:poppy 47 1 -12 47 1 -12
+F mc:poppy 49 1 -12 49 1 -12
+F mc:poppy 51 1 -12 51 1 -12
+F mc:oak_fence 53 1 -9 56 1 -9
+F mc:oak_fence 59 1 -9 63 1 -9
+F mc:poppy 54 1 -12 54 1 -12
+F mc:dandelion 56 1 -12 56 1 -12
+F mc:poppy 58 1 -12 58 1 -12
+F mc:dandelion 60 1 -12 60 1 -12
+F mc:poppy 62 1 -12 62 1 -12
+F mc:birch_log 45 1 -15 45 4 -15
+F mc:birch_leaves[persistent=true] 43 4 -17 47 5 -13
+F mc:birch_leaves[persistent=true] 44 6 -16 46 6 -14
+F mc:birch_log 45 4 -15 45 5 -15
+F mc:oak_log 60 1 -15 60 4 -15
+F mc:oak_leaves[persistent=true] 58 4 -17 62 5 -13
+F mc:oak_leaves[persistent=true] 59 6 -16 61 6 -14
+F mc:oak_log 60 4 -15 60 5 -15
+E villager 52 1 -14
+F sidewalk -62 0 -70 -42 0 -42
+F floor_tile -62 0 -70 -42 0 -50
+F mc:white_concrete -62 1 -70 -42 3 -70
+F mc:light_gray_concrete -62 4 -70 -42 4 -70
+F mc:white_concrete -62 1 -50 -42 3 -50
+F mc:light_gray_concrete -62 4 -50 -42 4 -50
+F mc:white_concrete -62 1 -70 -62 3 -50
+F mc:light_gray_concrete -62 4 -70 -62 4 -50
+F mc:white_concrete -42 1 -70 -42 3 -50
+F mc:light_gray_concrete -42 4 -70 -42 4 -50
+F mc:light_blue_stained_glass -60 2 -70 -59 3 -70
+F mc:light_blue_stained_glass -60 2 -50 -59 3 -50
+F mc:light_blue_stained_glass -57 2 -70 -56 3 -70
+F mc:light_blue_stained_glass -57 2 -50 -56 3 -50
+F mc:light_blue_stained_glass -54 2 -70 -53 3 -70
+F mc:light_blue_stained_glass -54 2 -50 -53 3 -50
+F mc:light_blue_stained_glass -51 2 -70 -50 3 -70
+F mc:light_blue_stained_glass -51 2 -50 -50 3 -50
+F mc:light_blue_stained_glass -48 2 -70 -47 3 -70
+F mc:light_blue_stained_glass -48 2 -50 -47 3 -50
+F mc:light_blue_stained_glass -45 2 -70 -44 3 -70
+F mc:light_blue_stained_glass -45 2 -50 -44 3 -50
+F mc:light_blue_stained_glass -62 2 -68 -62 3 -67
+F mc:light_blue_stained_glass -42 2 -68 -42 3 -67
+F mc:light_blue_stained_glass -62 2 -65 -62 3 -64
+F mc:light_blue_stained_glass -42 2 -65 -42 3 -64
+F mc:light_blue_stained_glass -62 2 -62 -62 3 -61
+F mc:light_blue_stained_glass -42 2 -62 -42 3 -61
+F mc:light_blue_stained_glass -62 2 -59 -62 3 -58
+F mc:light_blue_stained_glass -42 2 -59 -42 3 -58
+F mc:light_blue_stained_glass -62 2 -56 -62 3 -55
+F mc:light_blue_stained_glass -42 2 -56 -42 3 -55
+F mc:light_blue_stained_glass -62 2 -53 -62 3 -52
+F mc:light_blue_stained_glass -42 2 -53 -42 3 -52
+F mc:spruce_planks -62 4 -70 -42 4 -50
+F mc:white_concrete -62 5 -70 -42 7 -70
+F mc:light_gray_concrete -62 8 -70 -42 8 -70
+F mc:white_concrete -62 5 -50 -42 7 -50
+F mc:light_gray_concrete -62 8 -50 -42 8 -50
+F mc:white_concrete -62 5 -70 -62 7 -50
+F mc:light_gray_concrete -62 8 -70 -62 8 -50
+F mc:white_concrete -42 5 -70 -42 7 -50
+F mc:light_gray_concrete -42 8 -70 -42 8 -50
+F mc:light_blue_stained_glass -60 6 -70 -59 7 -70
+F mc:light_blue_stained_glass -60 6 -50 -59 7 -50
+F mc:light_blue_stained_glass -57 6 -70 -56 7 -70
+F mc:light_blue_stained_glass -57 6 -50 -56 7 -50
+F mc:light_blue_stained_glass -54 6 -70 -53 7 -70
+F mc:light_blue_stained_glass -54 6 -50 -53 7 -50
+F mc:light_blue_stained_glass -51 6 -70 -50 7 -70
+F mc:light_blue_stained_glass -51 6 -50 -50 7 -50
+F mc:light_blue_stained_glass -48 6 -70 -47 7 -70
+F mc:light_blue_stained_glass -48 6 -50 -47 7 -50
+F mc:light_blue_stained_glass -45 6 -70 -44 7 -70
+F mc:light_blue_stained_glass -45 6 -50 -44 7 -50
+F mc:light_blue_stained_glass -62 6 -68 -62 7 -67
+F mc:light_blue_stained_glass -42 6 -68 -42 7 -67
+F mc:light_blue_stained_glass -62 6 -65 -62 7 -64
+F mc:light_blue_stained_glass -42 6 -65 -42 7 -64
+F mc:light_blue_stained_glass -62 6 -62 -62 7 -61
+F mc:light_blue_stained_glass -42 6 -62 -42 7 -61
+F mc:light_blue_stained_glass -62 6 -59 -62 7 -58
+F mc:light_blue_stained_glass -42 6 -59 -42 7 -58
+F mc:light_blue_stained_glass -62 6 -56 -62 7 -55
+F mc:light_blue_stained_glass -42 6 -56 -42 7 -55
+F mc:light_blue_stained_glass -62 6 -53 -62 7 -52
+F mc:light_blue_stained_glass -42 6 -53 -42 7 -52
+F mc:spruce_planks -62 8 -70 -42 8 -50
+F mc:white_concrete -62 9 -70 -42 11 -70
+F mc:light_gray_concrete -62 12 -70 -42 12 -70
+F mc:white_concrete -62 9 -50 -42 11 -50
+F mc:light_gray_concrete -62 12 -50 -42 12 -50
+F mc:white_concrete -62 9 -70 -62 11 -50
+F mc:light_gray_concrete -62 12 -70 -62 12 -50
+F mc:white_concrete -42 9 -70 -42 11 -50
+F mc:light_gray_concrete -42 12 -70 -42 12 -50
+F mc:light_blue_stained_glass -60 10 -70 -59 11 -70
+F mc:light_blue_stained_glass -60 10 -50 -59 11 -50
+F mc:light_blue_stained_glass -57 10 -70 -56 11 -70
+F mc:light_blue_stained_glass -57 10 -50 -56 11 -50
+F mc:light_blue_stained_glass -54 10 -70 -53 11 -70
+F mc:light_blue_stained_glass -54 10 -50 -53 11 -50
+F mc:light_blue_stained_glass -51 10 -70 -50 11 -70
+F mc:light_blue_stained_glass -51 10 -50 -50 11 -50
+F mc:light_blue_stained_glass -48 10 -70 -47 11 -70
+F mc:light_blue_stained_glass -48 10 -50 -47 11 -50
+F mc:light_blue_stained_glass -45 10 -70 -44 11 -70
+F mc:light_blue_stained_glass -45 10 -50 -44 11 -50
+F mc:light_blue_stained_glass -62 10 -68 -62 11 -67
+F mc:light_blue_stained_glass -42 10 -68 -42 11 -67
+F mc:light_blue_stained_glass -62 10 -65 -62 11 -64
+F mc:light_blue_stained_glass -42 10 -65 -42 11 -64
+F mc:light_blue_stained_glass -62 10 -62 -62 11 -61
+F mc:light_blue_stained_glass -42 10 -62 -42 11 -61
+F mc:light_blue_stained_glass -62 10 -59 -62 11 -58
+F mc:light_blue_stained_glass -42 10 -59 -42 11 -58
+F mc:light_blue_stained_glass -62 10 -56 -62 11 -55
+F mc:light_blue_stained_glass -42 10 -56 -42 11 -55
+F mc:light_blue_stained_glass -62 10 -53 -62 11 -52
+F mc:light_blue_stained_glass -42 10 -53 -42 11 -52
+F mc:smooth_stone -62 12 -70 -42 12 -50
+F mc:light_gray_concrete -62 13 -70 -42 13 -70
+F mc:light_gray_concrete -62 13 -50 -42 13 -50
+F mc:light_gray_concrete -62 13 -70 -62 13 -50
+F mc:light_gray_concrete -42 13 -70 -42 13 -50
+F mc:glowstone -59 4 -67 -59 4 -67
+F mc:glowstone -59 4 -62 -59 4 -62
+F mc:glowstone -59 4 -57 -59 4 -57
+F mc:glowstone -59 4 -52 -59 4 -52
+F mc:glowstone -54 4 -67 -54 4 -67
+F mc:glowstone -54 4 -62 -54 4 -62
+F mc:glowstone -54 4 -57 -54 4 -57
+F mc:glowstone -54 4 -52 -54 4 -52
+F mc:glowstone -49 4 -67 -49 4 -67
+F mc:glowstone -49 4 -62 -49 4 -62
+F mc:glowstone -49 4 -57 -49 4 -57
+F mc:glowstone -49 4 -52 -49 4 -52
+F mc:glowstone -44 4 -67 -44 4 -67
+F mc:glowstone -44 4 -62 -44 4 -62
+F mc:glowstone -44 4 -57 -44 4 -57
+F mc:glowstone -44 4 -52 -44 4 -52
+F mc:glowstone -59 8 -67 -59 8 -67
+F mc:glowstone -59 8 -62 -59 8 -62
+F mc:glowstone -59 8 -57 -59 8 -57
+F mc:glowstone -59 8 -52 -59 8 -52
+F mc:glowstone -54 8 -67 -54 8 -67
+F mc:glowstone -54 8 -62 -54 8 -62
+F mc:glowstone -54 8 -57 -54 8 -57
+F mc:glowstone -54 8 -52 -54 8 -52
+F mc:glowstone -49 8 -67 -49 8 -67
+F mc:glowstone -49 8 -62 -49 8 -62
+F mc:glowstone -49 8 -57 -49 8 -57
+F mc:glowstone -49 8 -52 -49 8 -52
+F mc:glowstone -44 8 -67 -44 8 -67
+F mc:glowstone -44 8 -62 -44 8 -62
+F mc:glowstone -44 8 -57 -44 8 -57
+F mc:glowstone -44 8 -52 -44 8 -52
+F mc:glowstone -59 12 -67 -59 12 -67
+F mc:glowstone -59 12 -62 -59 12 -62
+F mc:glowstone -59 12 -57 -59 12 -57
+F mc:glowstone -59 12 -52 -59 12 -52
+F mc:glowstone -54 12 -67 -54 12 -67
+F mc:glowstone -54 12 -62 -54 12 -62
+F mc:glowstone -54 12 -57 -54 12 -57
+F mc:glowstone -54 12 -52 -54 12 -52
+F mc:glowstone -49 12 -67 -49 12 -67
+F mc:glowstone -49 12 -62 -49 12 -62
+F mc:glowstone -49 12 -57 -49 12 -57
+F mc:glowstone -49 12 -52 -49 12 -52
+F mc:glowstone -44 12 -67 -44 12 -67
+F mc:glowstone -44 12 -62 -44 12 -62
+F mc:glowstone -44 12 -57 -44 12 -57
+F mc:glowstone -44 12 -52 -44 12 -52
+F mc:ladder[facing=south] -61 1 -69 -61 9 -69
+F mc:air -52 1 -50 -51 2 -50
+F mc:oak_door[facing=north,half=lower,hinge=left] -52 1 -50 -52 1 -50
+F mc:oak_door[facing=north,half=upper,hinge=left] -52 2 -50 -52 2 -50
+F mc:oak_door[facing=north,half=lower,hinge=right] -51 1 -50 -51 1 -50
+F mc:oak_door[facing=north,half=upper,hinge=right] -51 2 -50 -51 2 -50
+F mc:smooth_stone_slab -53 3 -49 -50 3 -49
+T -53 5 -49 БОЛЬНИЦА|приёмный покой
+F mc:red_concrete -53 9 -50 -52 11 -50
+F mc:red_concrete -54 10 -50 -51 10 -50
+B medical_bed north -59 1 -66
+B medical_bed north -55 1 -66
+B medical_bed north -48 1 -66
+B medical_bed north -45 1 -66
+B first_aid south -57 2 -69
+B filing_cabinet south -50 1 -69
+B sink south -48 1 -69
+B filing_cabinet south -46 1 -69
+B medical_bed north -59 5 -66
+B medical_bed north -55 5 -66
+B medical_bed north -48 5 -66
+B medical_bed north -45 5 -66
+B first_aid south -57 6 -69
+B filing_cabinet south -50 1 -69
+B sink south -48 1 -69
+B filing_cabinet south -46 1 -69
+B medical_bed north -59 9 -66
+B medical_bed north -55 9 -66
+B medical_bed north -48 9 -66
+B medical_bed north -45 9 -66
+B first_aid south -57 10 -69
+B filing_cabinet south -50 1 -69
+B sink south -48 1 -69
+B filing_cabinet south -46 1 -69
+B helicopter south -52 13 -60
+F mc:yellow_concrete -57 12 -65 -47 12 -55
+F mc:gray_concrete -56 12 -64 -48 12 -56
+B ambulance east -56 1 -45
+B ambulance east -46 1 -45
+F mc:grass_block -30 0 -70 -6 0 -42
+F mc:gravel -19 0 -70 -17 0 -42
+F mc:gravel -30 0 -57 -6 0 -55
+F mc:stone_bricks -22 1 -60 -14 1 -52
+F mc:water -21 1 -59 -15 1 -53
+F mc:chiseled_stone_bricks -18 1 -56 -18 3 -56
+F mc:sea_lantern -18 4 -56 -18 4 -56
+F mc:oak_log -26 1 -66 -26 4 -66
+F mc:oak_leaves[persistent=true] -28 4 -68 -24 5 -64
+F mc:oak_leaves[persistent=true] -27 6 -67 -25 6 -65
+F mc:oak_log -26 4 -66 -26 5 -66
+F mc:oak_log -10 1 -66 -10 4 -66
+F mc:oak_leaves[persistent=true] -12 4 -68 -8 5 -64
+F mc:oak_leaves[persistent=true] -11 6 -67 -9 6 -65
+F mc:oak_log -10 4 -66 -10 5 -66
+F mc:oak_log -26 1 -46 -26 4 -46
+F mc:oak_leaves[persistent=true] -28 4 -48 -24 5 -44
+F mc:oak_leaves[persistent=true] -27 6 -47 -25 6 -45
+F mc:oak_log -26 4 -46 -26 5 -46
+F mc:oak_log -10 1 -46 -10 4 -46
+F mc:oak_leaves[persistent=true] -12 4 -48 -8 5 -44
+F mc:oak_leaves[persistent=true] -11 6 -47 -9 6 -45
+F mc:oak_log -10 4 -46 -10 5 -46
+B bench south -24 1 -59
+B bench north -24 1 -53
+F mc:cobblestone_wall -24 1 -63 -24 4 -63
+F mc:sea_lantern -24 5 -63 -24 5 -63
+F mc:smooth_stone_slab -24 6 -63 -24 6 -63
+F mc:cobblestone_wall -24 1 -49 -24 4 -49
+F mc:sea_lantern -24 5 -49 -24 5 -49
+F mc:smooth_stone_slab -24 6 -49 -24 6 -49
+B bench south -12 1 -59
+B bench north -12 1 -53
+F mc:cobblestone_wall -12 1 -63 -12 4 -63
+F mc:sea_lantern -12 5 -63 -12 5 -63
+F mc:smooth_stone_slab -12 6 -63 -12 6 -63
+F mc:cobblestone_wall -12 1 -49 -12 4 -49
+F mc:sea_lantern -12 5 -49 -12 5 -49
+F mc:smooth_stone_slab -12 6 -49 -12 6 -49
+F mc:poppy -29 1 -69 -29 1 -69
+F mc:blue_orchid -29 1 -43 -29 1 -43
+F mc:poppy -26 1 -69 -26 1 -69
+F mc:blue_orchid -26 1 -43 -26 1 -43
+F mc:poppy -23 1 -69 -23 1 -69
+F mc:blue_orchid -23 1 -43 -23 1 -43
+F mc:poppy -20 1 -69 -20 1 -69
+F mc:blue_orchid -20 1 -43 -20 1 -43
+F mc:poppy -17 1 -69 -17 1 -69
+F mc:blue_orchid -17 1 -43 -17 1 -43
+F mc:poppy -14 1 -69 -14 1 -69
+F mc:blue_orchid -14 1 -43 -14 1 -43
+F mc:poppy -11 1 -69 -11 1 -69
+F mc:blue_orchid -11 1 -43 -11 1 -43
+F mc:poppy -8 1 -69 -8 1 -69
+F mc:blue_orchid -8 1 -43 -8 1 -43
+E villager -20 1 -48
+E villager -12 1 -58
+E villager -25 1 -55
+F mc:smooth_stone 6 0 -70 30 0 -42
+F floor_tile 8 0 -68 28 0 -48
+F mc:light_gray_concrete 8 1 -68 28 3 -68
+F mc:gray_concrete 8 4 -68 28 4 -68
+F mc:light_gray_concrete 8 1 -48 28 3 -48
+F mc:gray_concrete 8 4 -48 28 4 -48
+F mc:light_gray_concrete 8 1 -68 8 3 -48
+F mc:gray_concrete 8 4 -68 8 4 -48
+F mc:light_gray_concrete 28 1 -68 28 3 -48
+F mc:gray_concrete 28 4 -68 28 4 -48
+F mc:light_blue_stained_glass 10 2 -68 11 3 -68
+F mc:light_blue_stained_glass 10 2 -48 11 3 -48
+F mc:light_blue_stained_glass 13 2 -68 14 3 -68
+F mc:light_blue_stained_glass 13 2 -48 14 3 -48
+F mc:light_blue_stained_glass 16 2 -68 17 3 -68
+F mc:light_blue_stained_glass 16 2 -48 17 3 -48
+F mc:light_blue_stained_glass 19 2 -68 20 3 -68
+F mc:light_blue_stained_glass 19 2 -48 20 3 -48
+F mc:light_blue_stained_glass 22 2 -68 23 3 -68
+F mc:light_blue_stained_glass 22 2 -48 23 3 -48
+F mc:light_blue_stained_glass 25 2 -68 26 3 -68
+F mc:light_blue_stained_glass 25 2 -48 26 3 -48
+F mc:light_blue_stained_glass 8 2 -66 8 3 -65
+F mc:light_blue_stained_glass 28 2 -66 28 3 -65
+F mc:light_blue_stained_glass 8 2 -63 8 3 -62
+F mc:light_blue_stained_glass 28 2 -63 28 3 -62
+F mc:light_blue_stained_glass 8 2 -60 8 3 -59
+F mc:light_blue_stained_glass 28 2 -60 28 3 -59
+F mc:light_blue_stained_glass 8 2 -57 8 3 -56
+F mc:light_blue_stained_glass 28 2 -57 28 3 -56
+F mc:light_blue_stained_glass 8 2 -54 8 3 -53
+F mc:light_blue_stained_glass 28 2 -54 28 3 -53
+F mc:light_blue_stained_glass 8 2 -51 8 3 -50
+F mc:light_blue_stained_glass 28 2 -51 28 3 -50
+F mc:spruce_planks 8 4 -68 28 4 -48
+F mc:light_gray_concrete 8 5 -68 28 7 -68
+F mc:gray_concrete 8 8 -68 28 8 -68
+F mc:light_gray_concrete 8 5 -48 28 7 -48
+F mc:gray_concrete 8 8 -48 28 8 -48
+F mc:light_gray_concrete 8 5 -68 8 7 -48
+F mc:gray_concrete 8 8 -68 8 8 -48
+F mc:light_gray_concrete 28 5 -68 28 7 -48
+F mc:gray_concrete 28 8 -68 28 8 -48
+F mc:light_blue_stained_glass 10 6 -68 11 7 -68
+F mc:light_blue_stained_glass 10 6 -48 11 7 -48
+F mc:light_blue_stained_glass 13 6 -68 14 7 -68
+F mc:light_blue_stained_glass 13 6 -48 14 7 -48
+F mc:light_blue_stained_glass 16 6 -68 17 7 -68
+F mc:light_blue_stained_glass 16 6 -48 17 7 -48
+F mc:light_blue_stained_glass 19 6 -68 20 7 -68
+F mc:light_blue_stained_glass 19 6 -48 20 7 -48
+F mc:light_blue_stained_glass 22 6 -68 23 7 -68
+F mc:light_blue_stained_glass 22 6 -48 23 7 -48
+F mc:light_blue_stained_glass 25 6 -68 26 7 -68
+F mc:light_blue_stained_glass 25 6 -48 26 7 -48
+F mc:light_blue_stained_glass 8 6 -66 8 7 -65
+F mc:light_blue_stained_glass 28 6 -66 28 7 -65
+F mc:light_blue_stained_glass 8 6 -63 8 7 -62
+F mc:light_blue_stained_glass 28 6 -63 28 7 -62
+F mc:light_blue_stained_glass 8 6 -60 8 7 -59
+F mc:light_blue_stained_glass 28 6 -60 28 7 -59
+F mc:light_blue_stained_glass 8 6 -57 8 7 -56
+F mc:light_blue_stained_glass 28 6 -57 28 7 -56
+F mc:light_blue_stained_glass 8 6 -54 8 7 -53
+F mc:light_blue_stained_glass 28 6 -54 28 7 -53
+F mc:light_blue_stained_glass 8 6 -51 8 7 -50
+F mc:light_blue_stained_glass 28 6 -51 28 7 -50
+F mc:spruce_planks 8 8 -68 28 8 -48
+F mc:light_gray_concrete 8 9 -68 28 11 -68
+F mc:gray_concrete 8 12 -68 28 12 -68
+F mc:light_gray_concrete 8 9 -48 28 11 -48
+F mc:gray_concrete 8 12 -48 28 12 -48
+F mc:light_gray_concrete 8 9 -68 8 11 -48
+F mc:gray_concrete 8 12 -68 8 12 -48
+F mc:light_gray_concrete 28 9 -68 28 11 -48
+F mc:gray_concrete 28 12 -68 28 12 -48
+F mc:light_blue_stained_glass 10 10 -68 11 11 -68
+F mc:light_blue_stained_glass 10 10 -48 11 11 -48
+F mc:light_blue_stained_glass 13 10 -68 14 11 -68
+F mc:light_blue_stained_glass 13 10 -48 14 11 -48
+F mc:light_blue_stained_glass 16 10 -68 17 11 -68
+F mc:light_blue_stained_glass 16 10 -48 17 11 -48
+F mc:light_blue_stained_glass 19 10 -68 20 11 -68
+F mc:light_blue_stained_glass 19 10 -48 20 11 -48
+F mc:light_blue_stained_glass 22 10 -68 23 11 -68
+F mc:light_blue_stained_glass 22 10 -48 23 11 -48
+F mc:light_blue_stained_glass 25 10 -68 26 11 -68
+F mc:light_blue_stained_glass 25 10 -48 26 11 -48
+F mc:light_blue_stained_glass 8 10 -66 8 11 -65
+F mc:light_blue_stained_glass 28 10 -66 28 11 -65
+F mc:light_blue_stained_glass 8 10 -63 8 11 -62
+F mc:light_blue_stained_glass 28 10 -63 28 11 -62
+F mc:light_blue_stained_glass 8 10 -60 8 11 -59
+F mc:light_blue_stained_glass 28 10 -60 28 11 -59
+F mc:light_blue_stained_glass 8 10 -57 8 11 -56
+F mc:light_blue_stained_glass 28 10 -57 28 11 -56
+F mc:light_blue_stained_glass 8 10 -54 8 11 -53
+F mc:light_blue_stained_glass 28 10 -54 28 11 -53
+F mc:light_blue_stained_glass 8 10 -51 8 11 -50
+F mc:light_blue_stained_glass 28 10 -51 28 11 -50
+F mc:spruce_planks 8 12 -68 28 12 -48
+F mc:light_gray_concrete 8 13 -68 28 15 -68
+F mc:gray_concrete 8 16 -68 28 16 -68
+F mc:light_gray_concrete 8 13 -48 28 15 -48
+F mc:gray_concrete 8 16 -48 28 16 -48
+F mc:light_gray_concrete 8 13 -68 8 15 -48
+F mc:gray_concrete 8 16 -68 8 16 -48
+F mc:light_gray_concrete 28 13 -68 28 15 -48
+F mc:gray_concrete 28 16 -68 28 16 -48
+F mc:light_blue_stained_glass 10 14 -68 11 15 -68
+F mc:light_blue_stained_glass 10 14 -48 11 15 -48
+F mc:light_blue_stained_glass 13 14 -68 14 15 -68
+F mc:light_blue_stained_glass 13 14 -48 14 15 -48
+F mc:light_blue_stained_glass 16 14 -68 17 15 -68
+F mc:light_blue_stained_glass 16 14 -48 17 15 -48
+F mc:light_blue_stained_glass 19 14 -68 20 15 -68
+F mc:light_blue_stained_glass 19 14 -48 20 15 -48
+F mc:light_blue_stained_glass 22 14 -68 23 15 -68
+F mc:light_blue_stained_glass 22 14 -48 23 15 -48
+F mc:light_blue_stained_glass 25 14 -68 26 15 -68
+F mc:light_blue_stained_glass 25 14 -48 26 15 -48
+F mc:light_blue_stained_glass 8 14 -66 8 15 -65
+F mc:light_blue_stained_glass 28 14 -66 28 15 -65
+F mc:light_blue_stained_glass 8 14 -63 8 15 -62
+F mc:light_blue_stained_glass 28 14 -63 28 15 -62
+F mc:light_blue_stained_glass 8 14 -60 8 15 -59
+F mc:light_blue_stained_glass 28 14 -60 28 15 -59
+F mc:light_blue_stained_glass 8 14 -57 8 15 -56
+F mc:light_blue_stained_glass 28 14 -57 28 15 -56
+F mc:light_blue_stained_glass 8 14 -54 8 15 -53
+F mc:light_blue_stained_glass 28 14 -54 28 15 -53
+F mc:light_blue_stained_glass 8 14 -51 8 15 -50
+F mc:light_blue_stained_glass 28 14 -51 28 15 -50
+F mc:spruce_planks 8 16 -68 28 16 -48
+F mc:light_gray_concrete 8 17 -68 28 19 -68
+F mc:gray_concrete 8 20 -68 28 20 -68
+F mc:light_gray_concrete 8 17 -48 28 19 -48
+F mc:gray_concrete 8 20 -48 28 20 -48
+F mc:light_gray_concrete 8 17 -68 8 19 -48
+F mc:gray_concrete 8 20 -68 8 20 -48
+F mc:light_gray_concrete 28 17 -68 28 19 -48
+F mc:gray_concrete 28 20 -68 28 20 -48
+F mc:light_blue_stained_glass 10 18 -68 11 19 -68
+F mc:light_blue_stained_glass 10 18 -48 11 19 -48
+F mc:light_blue_stained_glass 13 18 -68 14 19 -68
+F mc:light_blue_stained_glass 13 18 -48 14 19 -48
+F mc:light_blue_stained_glass 16 18 -68 17 19 -68
+F mc:light_blue_stained_glass 16 18 -48 17 19 -48
+F mc:light_blue_stained_glass 19 18 -68 20 19 -68
+F mc:light_blue_stained_glass 19 18 -48 20 19 -48
+F mc:light_blue_stained_glass 22 18 -68 23 19 -68
+F mc:light_blue_stained_glass 22 18 -48 23 19 -48
+F mc:light_blue_stained_glass 25 18 -68 26 19 -68
+F mc:light_blue_stained_glass 25 18 -48 26 19 -48
+F mc:light_blue_stained_glass 8 18 -66 8 19 -65
+F mc:light_blue_stained_glass 28 18 -66 28 19 -65
+F mc:light_blue_stained_glass 8 18 -63 8 19 -62
+F mc:light_blue_stained_glass 28 18 -63 28 19 -62
+F mc:light_blue_stained_glass 8 18 -60 8 19 -59
+F mc:light_blue_stained_glass 28 18 -60 28 19 -59
+F mc:light_blue_stained_glass 8 18 -57 8 19 -56
+F mc:light_blue_stained_glass 28 18 -57 28 19 -56
+F mc:light_blue_stained_glass 8 18 -54 8 19 -53
+F mc:light_blue_stained_glass 28 18 -54 28 19 -53
+F mc:light_blue_stained_glass 8 18 -51 8 19 -50
+F mc:light_blue_stained_glass 28 18 -51 28 19 -50
+F mc:spruce_planks 8 20 -68 28 20 -48
+F mc:light_gray_concrete 8 21 -68 28 23 -68
+F mc:gray_concrete 8 24 -68 28 24 -68
+F mc:light_gray_concrete 8 21 -48 28 23 -48
+F mc:gray_concrete 8 24 -48 28 24 -48
+F mc:light_gray_concrete 8 21 -68 8 23 -48
+F mc:gray_concrete 8 24 -68 8 24 -48
+F mc:light_gray_concrete 28 21 -68 28 23 -48
+F mc:gray_concrete 28 24 -68 28 24 -48
+F mc:light_blue_stained_glass 10 22 -68 11 23 -68
+F mc:light_blue_stained_glass 10 22 -48 11 23 -48
+F mc:light_blue_stained_glass 13 22 -68 14 23 -68
+F mc:light_blue_stained_glass 13 22 -48 14 23 -48
+F mc:light_blue_stained_glass 16 22 -68 17 23 -68
+F mc:light_blue_stained_glass 16 22 -48 17 23 -48
+F mc:light_blue_stained_glass 19 22 -68 20 23 -68
+F mc:light_blue_stained_glass 19 22 -48 20 23 -48
+F mc:light_blue_stained_glass 22 22 -68 23 23 -68
+F mc:light_blue_stained_glass 22 22 -48 23 23 -48
+F mc:light_blue_stained_glass 25 22 -68 26 23 -68
+F mc:light_blue_stained_glass 25 22 -48 26 23 -48
+F mc:light_blue_stained_glass 8 22 -66 8 23 -65
+F mc:light_blue_stained_glass 28 22 -66 28 23 -65
+F mc:light_blue_stained_glass 8 22 -63 8 23 -62
+F mc:light_blue_stained_glass 28 22 -63 28 23 -62
+F mc:light_blue_stained_glass 8 22 -60 8 23 -59
+F mc:light_blue_stained_glass 28 22 -60 28 23 -59
+F mc:light_blue_stained_glass 8 22 -57 8 23 -56
+F mc:light_blue_stained_glass 28 22 -57 28 23 -56
+F mc:light_blue_stained_glass 8 22 -54 8 23 -53
+F mc:light_blue_stained_glass 28 22 -54 28 23 -53
+F mc:light_blue_stained_glass 8 22 -51 8 23 -50
+F mc:light_blue_stained_glass 28 22 -51 28 23 -50
+F mc:spruce_planks 8 24 -68 28 24 -48
+F mc:light_gray_concrete 8 25 -68 28 27 -68
+F mc:gray_concrete 8 28 -68 28 28 -68
+F mc:light_gray_concrete 8 25 -48 28 27 -48
+F mc:gray_concrete 8 28 -48 28 28 -48
+F mc:light_gray_concrete 8 25 -68 8 27 -48
+F mc:gray_concrete 8 28 -68 8 28 -48
+F mc:light_gray_concrete 28 25 -68 28 27 -48
+F mc:gray_concrete 28 28 -68 28 28 -48
+F mc:light_blue_stained_glass 10 26 -68 11 27 -68
+F mc:light_blue_stained_glass 10 26 -48 11 27 -48
+F mc:light_blue_stained_glass 13 26 -68 14 27 -68
+F mc:light_blue_stained_glass 13 26 -48 14 27 -48
+F mc:light_blue_stained_glass 16 26 -68 17 27 -68
+F mc:light_blue_stained_glass 16 26 -48 17 27 -48
+F mc:light_blue_stained_glass 19 26 -68 20 27 -68
+F mc:light_blue_stained_glass 19 26 -48 20 27 -48
+F mc:light_blue_stained_glass 22 26 -68 23 27 -68
+F mc:light_blue_stained_glass 22 26 -48 23 27 -48
+F mc:light_blue_stained_glass 25 26 -68 26 27 -68
+F mc:light_blue_stained_glass 25 26 -48 26 27 -48
+F mc:light_blue_stained_glass 8 26 -66 8 27 -65
+F mc:light_blue_stained_glass 28 26 -66 28 27 -65
+F mc:light_blue_stained_glass 8 26 -63 8 27 -62
+F mc:light_blue_stained_glass 28 26 -63 28 27 -62
+F mc:light_blue_stained_glass 8 26 -60 8 27 -59
+F mc:light_blue_stained_glass 28 26 -60 28 27 -59
+F mc:light_blue_stained_glass 8 26 -57 8 27 -56
+F mc:light_blue_stained_glass 28 26 -57 28 27 -56
+F mc:light_blue_stained_glass 8 26 -54 8 27 -53
+F mc:light_blue_stained_glass 28 26 -54 28 27 -53
+F mc:light_blue_stained_glass 8 26 -51 8 27 -50
+F mc:light_blue_stained_glass 28 26 -51 28 27 -50
+F mc:smooth_stone 8 28 -68 28 28 -48
+F mc:gray_concrete 8 29 -68 28 29 -68
+F mc:gray_concrete 8 29 -48 28 29 -48
+F mc:gray_concrete 8 29 -68 8 29 -48
+F mc:gray_concrete 28 29 -68 28 29 -48
+F mc:glowstone 11 4 -65 11 4 -65
+F mc:glowstone 11 4 -60 11 4 -60
+F mc:glowstone 11 4 -55 11 4 -55
+F mc:glowstone 11 4 -50 11 4 -50
+F mc:glowstone 16 4 -65 16 4 -65
+F mc:glowstone 16 4 -60 16 4 -60
+F mc:glowstone 16 4 -55 16 4 -55
+F mc:glowstone 16 4 -50 16 4 -50
+F mc:glowstone 21 4 -65 21 4 -65
+F mc:glowstone 21 4 -60 21 4 -60
+F mc:glowstone 21 4 -55 21 4 -55
+F mc:glowstone 21 4 -50 21 4 -50
+F mc:glowstone 26 4 -65 26 4 -65
+F mc:glowstone 26 4 -60 26 4 -60
+F mc:glowstone 26 4 -55 26 4 -55
+F mc:glowstone 26 4 -50 26 4 -50
+F mc:glowstone 11 8 -65 11 8 -65
+F mc:glowstone 11 8 -60 11 8 -60
+F mc:glowstone 11 8 -55 11 8 -55
+F mc:glowstone 11 8 -50 11 8 -50
+F mc:glowstone 16 8 -65 16 8 -65
+F mc:glowstone 16 8 -60 16 8 -60
+F mc:glowstone 16 8 -55 16 8 -55
+F mc:glowstone 16 8 -50 16 8 -50
+F mc:glowstone 21 8 -65 21 8 -65
+F mc:glowstone 21 8 -60 21 8 -60
+F mc:glowstone 21 8 -55 21 8 -55
+F mc:glowstone 21 8 -50 21 8 -50
+F mc:glowstone 26 8 -65 26 8 -65
+F mc:glowstone 26 8 -60 26 8 -60
+F mc:glowstone 26 8 -55 26 8 -55
+F mc:glowstone 26 8 -50 26 8 -50
+F mc:glowstone 11 12 -65 11 12 -65
+F mc:glowstone 11 12 -60 11 12 -60
+F mc:glowstone 11 12 -55 11 12 -55
+F mc:glowstone 11 12 -50 11 12 -50
+F mc:glowstone 16 12 -65 16 12 -65
+F mc:glowstone 16 12 -60 16 12 -60
+F mc:glowstone 16 12 -55 16 12 -55
+F mc:glowstone 16 12 -50 16 12 -50
+F mc:glowstone 21 12 -65 21 12 -65
+F mc:glowstone 21 12 -60 21 12 -60
+F mc:glowstone 21 12 -55 21 12 -55
+F mc:glowstone 21 12 -50 21 12 -50
+F mc:glowstone 26 12 -65 26 12 -65
+F mc:glowstone 26 12 -60 26 12 -60
+F mc:glowstone 26 12 -55 26 12 -55
+F mc:glowstone 26 12 -50 26 12 -50
+F mc:glowstone 11 16 -65 11 16 -65
+F mc:glowstone 11 16 -60 11 16 -60
+F mc:glowstone 11 16 -55 11 16 -55
+F mc:glowstone 11 16 -50 11 16 -50
+F mc:glowstone 16 16 -65 16 16 -65
+F mc:glowstone 16 16 -60 16 16 -60
+F mc:glowstone 16 16 -55 16 16 -55
+F mc:glowstone 16 16 -50 16 16 -50
+F mc:glowstone 21 16 -65 21 16 -65
+F mc:glowstone 21 16 -60 21 16 -60
+F mc:glowstone 21 16 -55 21 16 -55
+F mc:glowstone 21 16 -50 21 16 -50
+F mc:glowstone 26 16 -65 26 16 -65
+F mc:glowstone 26 16 -60 26 16 -60
+F mc:glowstone 26 16 -55 26 16 -55
+F mc:glowstone 26 16 -50 26 16 -50
+F mc:glowstone 11 20 -65 11 20 -65
+F mc:glowstone 11 20 -60 11 20 -60
+F mc:glowstone 11 20 -55 11 20 -55
+F mc:glowstone 11 20 -50 11 20 -50
+F mc:glowstone 16 20 -65 16 20 -65
+F mc:glowstone 16 20 -60 16 20 -60
+F mc:glowstone 16 20 -55 16 20 -55
+F mc:glowstone 16 20 -50 16 20 -50
+F mc:glowstone 21 20 -65 21 20 -65
+F mc:glowstone 21 20 -60 21 20 -60
+F mc:glowstone 21 20 -55 21 20 -55
+F mc:glowstone 21 20 -50 21 20 -50
+F mc:glowstone 26 20 -65 26 20 -65
+F mc:glowstone 26 20 -60 26 20 -60
+F mc:glowstone 26 20 -55 26 20 -55
+F mc:glowstone 26 20 -50 26 20 -50
+F mc:glowstone 11 24 -65 11 24 -65
+F mc:glowstone 11 24 -60 11 24 -60
+F mc:glowstone 11 24 -55 11 24 -55
+F mc:glowstone 11 24 -50 11 24 -50
+F mc:glowstone 16 24 -65 16 24 -65
+F mc:glowstone 16 24 -60 16 24 -60
+F mc:glowstone 16 24 -55 16 24 -55
+F mc:glowstone 16 24 -50 16 24 -50
+F mc:glowstone 21 24 -65 21 24 -65
+F mc:glowstone 21 24 -60 21 24 -60
+F mc:glowstone 21 24 -55 21 24 -55
+F mc:glowstone 21 24 -50 21 24 -50
+F mc:glowstone 26 24 -65 26 24 -65
+F mc:glowstone 26 24 -60 26 24 -60
+F mc:glowstone 26 24 -55 26 24 -55
+F mc:glowstone 26 24 -50 26 24 -50
+F mc:glowstone 11 28 -65 11 28 -65
+F mc:glowstone 11 28 -60 11 28 -60
+F mc:glowstone 11 28 -55 11 28 -55
+F mc:glowstone 11 28 -50 11 28 -50
+F mc:glowstone 16 28 -65 16 28 -65
+F mc:glowstone 16 28 -60 16 28 -60
+F mc:glowstone 16 28 -55 16 28 -55
+F mc:glowstone 16 28 -50 16 28 -50
+F mc:glowstone 21 28 -65 21 28 -65
+F mc:glowstone 21 28 -60 21 28 -60
+F mc:glowstone 21 28 -55 21 28 -55
+F mc:glowstone 21 28 -50 21 28 -50
+F mc:glowstone 26 28 -65 26 28 -65
+F mc:glowstone 26 28 -60 26 28 -60
+F mc:glowstone 26 28 -55 26 28 -55
+F mc:glowstone 26 28 -50 26 28 -50
+F mc:ladder[facing=south] 9 1 -67 9 25 -67
+F mc:air 18 1 -48 19 2 -48
+F mc:oak_door[facing=north,half=lower,hinge=left] 18 1 -48 18 1 -48
+F mc:oak_door[facing=north,half=upper,hinge=left] 18 2 -48 18 2 -48
+F mc:oak_door[facing=north,half=lower,hinge=right] 19 1 -48 19 1 -48
+F mc:oak_door[facing=north,half=upper,hinge=right] 19 2 -48 19 2 -48
+F mc:smooth_stone_slab 17 3 -47 20 3 -47
+T 17 4 -47 БИЗНЕС-ЦЕНТР|«ПРОМЕТЕЙ»
+B office_table south 12 1 -64
+B office_table south 16 1 -64
+B office_table south 20 1 -64
+B office_table south 24 1 -64
+B computer south 12 2 -64
+B computer south 16 2 -64
+B computer south 20 2 -64
+B computer south 24 2 -64
+B office_chair north 12 1 -63
+B office_chair north 16 1 -63
+B office_chair north 20 1 -63
+B office_chair north 24 1 -63
+B office_table south 12 1 -58
+B office_table south 16 1 -58
+B office_table south 20 1 -58
+B office_table south 24 1 -58
+B computer south 12 2 -58
+B computer south 16 2 -58
+B computer south 20 2 -58
+B computer south 24 2 -58
+B office_chair north 12 1 -57
+B office_chair north 16 1 -57
+B office_chair north 20 1 -57
+B office_chair north 24 1 -57
+B water_cooler south 26 1 -67
+B office_table south 12 5 -64
+B office_table south 16 5 -64
+B office_table south 20 5 -64
+B office_table south 24 5 -64
+B computer south 12 6 -64
+B computer south 16 6 -64
+B computer south 20 6 -64
+B computer south 24 6 -64
+B office_chair north 12 5 -63
+B office_chair north 16 5 -63
+B office_chair north 20 5 -63
+B office_chair north 24 5 -63
+B office_table south 12 5 -58
+B office_table south 16 5 -58
+B office_table south 20 5 -58
+B office_table south 24 5 -58
+B computer south 12 6 -58
+B computer south 16 6 -58
+B computer south 20 6 -58
+B computer south 24 6 -58
+B office_chair north 12 5 -57
+B office_chair north 16 5 -57
+B office_chair north 20 5 -57
+B office_chair north 24 5 -57
+B water_cooler south 26 5 -67
+B office_table south 12 9 -64
+B office_table south 16 9 -64
+B office_table south 20 9 -64
+B office_table south 24 9 -64
+B computer south 12 10 -64
+B computer south 16 10 -64
+B computer south 20 10 -64
+B computer south 24 10 -64
+B office_chair north 12 9 -63
+B office_chair north 16 9 -63
+B office_chair north 20 9 -63
+B office_chair north 24 9 -63
+B office_table south 12 9 -58
+B office_table south 16 9 -58
+B office_table south 20 9 -58
+B office_table south 24 9 -58
+B computer south 12 10 -58
+B computer south 16 10 -58
+B computer south 20 10 -58
+B computer south 24 10 -58
+B office_chair north 12 9 -57
+B office_chair north 16 9 -57
+B office_chair north 20 9 -57
+B office_chair north 24 9 -57
+B water_cooler south 26 9 -67
+B office_table south 12 13 -64
+B office_table south 16 13 -64
+B office_table south 20 13 -64
+B office_table south 24 13 -64
+B computer south 12 14 -64
+B computer south 16 14 -64
+B computer south 20 14 -64
+B computer south 24 14 -64
+B office_chair north 12 13 -63
+B office_chair north 16 13 -63
+B office_chair north 20 13 -63
+B office_chair north 24 13 -63
+B office_table south 12 13 -58
+B office_table south 16 13 -58
+B office_table south 20 13 -58
+B office_table south 24 13 -58
+B computer south 12 14 -58
+B computer south 16 14 -58
+B computer south 20 14 -58
+B computer south 24 14 -58
+B office_chair north 12 13 -57
+B office_chair north 16 13 -57
+B office_chair north 20 13 -57
+B office_chair north 24 13 -57
+B water_cooler south 26 13 -67
+B office_table south 12 17 -64
+B office_table south 16 17 -64
+B office_table south 20 17 -64
+B office_table south 24 17 -64
+B computer south 12 18 -64
+B computer south 16 18 -64
+B computer south 20 18 -64
+B computer south 24 18 -64
+B office_chair north 12 17 -63
+B office_chair north 16 17 -63
+B office_chair north 20 17 -63
+B office_chair north 24 17 -63
+B office_table south 12 17 -58
+B office_table south 16 17 -58
+B office_table south 20 17 -58
+B office_table south 24 17 -58
+B computer south 12 18 -58
+B computer south 16 18 -58
+B computer south 20 18 -58
+B computer south 24 18 -58
+B office_chair north 12 17 -57
+B office_chair north 16 17 -57
+B office_chair north 20 17 -57
+B office_chair north 24 17 -57
+B water_cooler south 26 17 -67
+B office_table south 12 21 -64
+B office_table south 16 21 -64
+B office_table south 20 21 -64
+B office_table south 24 21 -64
+B computer south 12 22 -64
+B computer south 16 22 -64
+B computer south 20 22 -64
+B computer south 24 22 -64
+B office_chair north 12 21 -63
+B office_chair north 16 21 -63
+B office_chair north 20 21 -63
+B office_chair north 24 21 -63
+B office_table south 12 21 -58
+B office_table south 16 21 -58
+B office_table south 20 21 -58
+B office_table south 24 21 -58
+B computer south 12 22 -58
+B computer south 16 22 -58
+B computer south 20 22 -58
+B computer south 24 22 -58
+B office_chair north 12 21 -57
+B office_chair north 16 21 -57
+B office_chair north 20 21 -57
+B office_chair north 24 21 -57
+B water_cooler south 26 21 -67
+B office_table south 12 25 -64
+B office_table south 16 25 -64
+B office_table south 20 25 -64
+B office_table south 24 25 -64
+B computer south 12 26 -64
+B computer south 16 26 -64
+B computer south 20 26 -64
+B computer south 24 26 -64
+B office_chair north 12 25 -63
+B office_chair north 16 25 -63
+B office_chair north 20 25 -63
+B office_chair north 24 25 -63
+B office_table south 12 25 -58
+B office_table south 16 25 -58
+B office_table south 20 25 -58
+B office_table south 24 25 -58
+B computer south 12 26 -58
+B computer south 16 26 -58
+B computer south 20 26 -58
+B computer south 24 26 -58
+B office_chair north 12 25 -57
+B office_chair north 16 25 -57
+B office_chair north 20 25 -57
+B office_chair north 24 25 -57
+B water_cooler south 26 25 -67
+F mc:iron_block 18 30 -58 18 36 -58
+F mc:redstone_block 18 37 -58 18 37 -58
+B potted_plant south 9 1 -45
+B potted_plant south 13 1 -45
+B potted_plant south 23 1 -45
+B potted_plant south 27 1 -45
+F asphalt 42 0 -70 62 0 -42
+F floor_tile 43 0 -70 61 0 -56
+F mc:blue_concrete 43 1 -70 61 3 -70
+F mc:white_concrete 43 4 -70 61 4 -70
+F mc:blue_concrete 43 1 -56 61 3 -56
+F mc:white_concrete 43 4 -56 61 4 -56
+F mc:blue_concrete 43 1 -70 43 3 -56
+F mc:white_concrete 43 4 -70 43 4 -56
+F mc:blue_concrete 61 1 -70 61 3 -56
+F mc:white_concrete 61 4 -70 61 4 -56
+F mc:light_blue_stained_glass 45 2 -70 46 3 -70
+F mc:light_blue_stained_glass 45 2 -56 46 3 -56
+F mc:light_blue_stained_glass 48 2 -70 49 3 -70
+F mc:light_blue_stained_glass 48 2 -56 49 3 -56
+F mc:light_blue_stained_glass 51 2 -70 52 3 -70
+F mc:light_blue_stained_glass 51 2 -56 52 3 -56
+F mc:light_blue_stained_glass 54 2 -70 55 3 -70
+F mc:light_blue_stained_glass 54 2 -56 55 3 -56
+F mc:light_blue_stained_glass 57 2 -70 58 3 -70
+F mc:light_blue_stained_glass 57 2 -56 58 3 -56
+F mc:light_blue_stained_glass 43 2 -68 43 3 -67
+F mc:light_blue_stained_glass 61 2 -68 61 3 -67
+F mc:light_blue_stained_glass 43 2 -65 43 3 -64
+F mc:light_blue_stained_glass 61 2 -65 61 3 -64
+F mc:light_blue_stained_glass 43 2 -62 43 3 -61
+F mc:light_blue_stained_glass 61 2 -62 61 3 -61
+F mc:light_blue_stained_glass 43 2 -59 43 3 -58
+F mc:light_blue_stained_glass 61 2 -59 61 3 -58
+F mc:spruce_planks 43 4 -70 61 4 -56
+F mc:blue_concrete 43 5 -70 61 7 -70
+F mc:white_concrete 43 8 -70 61 8 -70
+F mc:blue_concrete 43 5 -56 61 7 -56
+F mc:white_concrete 43 8 -56 61 8 -56
+F mc:blue_concrete 43 5 -70 43 7 -56
+F mc:white_concrete 43 8 -70 43 8 -56
+F mc:blue_concrete 61 5 -70 61 7 -56
+F mc:white_concrete 61 8 -70 61 8 -56
+F mc:light_blue_stained_glass 45 6 -70 46 7 -70
+F mc:light_blue_stained_glass 45 6 -56 46 7 -56
+F mc:light_blue_stained_glass 48 6 -70 49 7 -70
+F mc:light_blue_stained_glass 48 6 -56 49 7 -56
+F mc:light_blue_stained_glass 51 6 -70 52 7 -70
+F mc:light_blue_stained_glass 51 6 -56 52 7 -56
+F mc:light_blue_stained_glass 54 6 -70 55 7 -70
+F mc:light_blue_stained_glass 54 6 -56 55 7 -56
+F mc:light_blue_stained_glass 57 6 -70 58 7 -70
+F mc:light_blue_stained_glass 57 6 -56 58 7 -56
+F mc:light_blue_stained_glass 43 6 -68 43 7 -67
+F mc:light_blue_stained_glass 61 6 -68 61 7 -67
+F mc:light_blue_stained_glass 43 6 -65 43 7 -64
+F mc:light_blue_stained_glass 61 6 -65 61 7 -64
+F mc:light_blue_stained_glass 43 6 -62 43 7 -61
+F mc:light_blue_stained_glass 61 6 -62 61 7 -61
+F mc:light_blue_stained_glass 43 6 -59 43 7 -58
+F mc:light_blue_stained_glass 61 6 -59 61 7 -58
+F mc:smooth_stone 43 8 -70 61 8 -56
+F mc:white_concrete 43 9 -70 61 9 -70
+F mc:white_concrete 43 9 -56 61 9 -56
+F mc:white_concrete 43 9 -70 43 9 -56
+F mc:white_concrete 61 9 -70 61 9 -56
+F mc:glowstone 46 4 -67 46 4 -67
+F mc:glowstone 46 4 -62 46 4 -62
+F mc:glowstone 51 4 -67 51 4 -67
+F mc:glowstone 51 4 -62 51 4 -62
+F mc:glowstone 56 4 -67 56 4 -67
+F mc:glowstone 56 4 -62 56 4 -62
+F mc:glowstone 46 8 -67 46 8 -67
+F mc:glowstone 46 8 -62 46 8 -62
+F mc:glowstone 51 8 -67 51 8 -67
+F mc:glowstone 51 8 -62 51 8 -62
+F mc:glowstone 56 8 -67 56 8 -67
+F mc:glowstone 56 8 -62 56 8 -62
+F mc:ladder[facing=south] 44 1 -69 44 5 -69
+F mc:air 52 1 -56 53 2 -56
+F mc:oak_door[facing=north,half=lower,hinge=left] 52 1 -56 52 1 -56
+F mc:oak_door[facing=north,half=upper,hinge=left] 52 2 -56 52 2 -56
+F mc:oak_door[facing=north,half=lower,hinge=right] 53 1 -56 53 1 -56
+F mc:oak_door[facing=north,half=upper,hinge=right] 53 2 -56 53 2 -56
+F mc:smooth_stone_slab 51 3 -55 54 3 -55
+T 51 4 -55 ПОЛИЦИЯ|02
+B office_table south 47 1 -64
+B office_table south 52 1 -64
+B office_table south 57 1 -64
+B computer south 47 2 -64
+B computer south 52 2 -64
+B computer south 57 2 -64
+B office_chair north 47 1 -63
+B office_chair north 52 1 -63
+B office_chair north 57 1 -63
+B locker south 45 5 -69
+B locker south 47 5 -69
+B locker south 49 5 -69
+B locker south 51 5 -69
+B locker south 53 5 -69
+B locker south 55 5 -69
+B locker south 57 5 -69
+B locker south 59 5 -69
+F mc:iron_bars 54 1 -69 54 3 -66
+F mc:iron_bars 57 1 -69 57 3 -66
+F mc:iron_bars 60 1 -69 60 3 -66
+F mc:iron_bars 55 1 -66 56 3 -66
+B car north 46 1 -48
+B car north 52 1 -48
+B car north 58 1 -48
+B road_barrier south 43 1 -43
+B road_barrier south 61 1 -43
+F mc:grass_block -62 0 -114 -42 0 -82
+F mc:oak_planks -62 0 -114 -42 0 -98
+F mc:yellow_concrete -62 1 -114 -42 3 -114
+F mc:white_concrete -62 4 -114 -42 4 -114
+F mc:yellow_concrete -62 1 -98 -42 3 -98
+F mc:white_concrete -62 4 -98 -42 4 -98
+F mc:yellow_concrete -62 1 -114 -62 3 -98
+F mc:white_concrete -62 4 -114 -62 4 -98
+F mc:yellow_concrete -42 1 -114 -42 3 -98
+F mc:white_concrete -42 4 -114 -42 4 -98
+F mc:light_blue_stained_glass -60 2 -114 -59 3 -114
+F mc:light_blue_stained_glass -60 2 -98 -59 3 -98
+F mc:light_blue_stained_glass -57 2 -114 -56 3 -114
+F mc:light_blue_stained_glass -57 2 -98 -56 3 -98
+F mc:light_blue_stained_glass -54 2 -114 -53 3 -114
+F mc:light_blue_stained_glass -54 2 -98 -53 3 -98
+F mc:light_blue_stained_glass -51 2 -114 -50 3 -114
+F mc:light_blue_stained_glass -51 2 -98 -50 3 -98
+F mc:light_blue_stained_glass -48 2 -114 -47 3 -114
+F mc:light_blue_stained_glass -48 2 -98 -47 3 -98
+F mc:light_blue_stained_glass -45 2 -114 -44 3 -114
+F mc:light_blue_stained_glass -45 2 -98 -44 3 -98
+F mc:light_blue_stained_glass -62 2 -112 -62 3 -111
+F mc:light_blue_stained_glass -42 2 -112 -42 3 -111
+F mc:light_blue_stained_glass -62 2 -109 -62 3 -108
+F mc:light_blue_stained_glass -42 2 -109 -42 3 -108
+F mc:light_blue_stained_glass -62 2 -106 -62 3 -105
+F mc:light_blue_stained_glass -42 2 -106 -42 3 -105
+F mc:light_blue_stained_glass -62 2 -103 -62 3 -102
+F mc:light_blue_stained_glass -42 2 -103 -42 3 -102
+F mc:light_blue_stained_glass -62 2 -100 -62 3 -99
+F mc:light_blue_stained_glass -42 2 -100 -42 3 -99
+F mc:spruce_planks -62 4 -114 -42 4 -98
+F mc:yellow_concrete -62 5 -114 -42 7 -114
+F mc:white_concrete -62 8 -114 -42 8 -114
+F mc:yellow_concrete -62 5 -98 -42 7 -98
+F mc:white_concrete -62 8 -98 -42 8 -98
+F mc:yellow_concrete -62 5 -114 -62 7 -98
+F mc:white_concrete -62 8 -114 -62 8 -98
+F mc:yellow_concrete -42 5 -114 -42 7 -98
+F mc:white_concrete -42 8 -114 -42 8 -98
+F mc:light_blue_stained_glass -60 6 -114 -59 7 -114
+F mc:light_blue_stained_glass -60 6 -98 -59 7 -98
+F mc:light_blue_stained_glass -57 6 -114 -56 7 -114
+F mc:light_blue_stained_glass -57 6 -98 -56 7 -98
+F mc:light_blue_stained_glass -54 6 -114 -53 7 -114
+F mc:light_blue_stained_glass -54 6 -98 -53 7 -98
+F mc:light_blue_stained_glass -51 6 -114 -50 7 -114
+F mc:light_blue_stained_glass -51 6 -98 -50 7 -98
+F mc:light_blue_stained_glass -48 6 -114 -47 7 -114
+F mc:light_blue_stained_glass -48 6 -98 -47 7 -98
+F mc:light_blue_stained_glass -45 6 -114 -44 7 -114
+F mc:light_blue_stained_glass -45 6 -98 -44 7 -98
+F mc:light_blue_stained_glass -62 6 -112 -62 7 -111
+F mc:light_blue_stained_glass -42 6 -112 -42 7 -111
+F mc:light_blue_stained_glass -62 6 -109 -62 7 -108
+F mc:light_blue_stained_glass -42 6 -109 -42 7 -108
+F mc:light_blue_stained_glass -62 6 -106 -62 7 -105
+F mc:light_blue_stained_glass -42 6 -106 -42 7 -105
+F mc:light_blue_stained_glass -62 6 -103 -62 7 -102
+F mc:light_blue_stained_glass -42 6 -103 -42 7 -102
+F mc:light_blue_stained_glass -62 6 -100 -62 7 -99
+F mc:light_blue_stained_glass -42 6 -100 -42 7 -99
+F mc:smooth_stone -62 8 -114 -42 8 -98
+F mc:white_concrete -62 9 -114 -42 9 -114
+F mc:white_concrete -62 9 -98 -42 9 -98
+F mc:white_concrete -62 9 -114 -62 9 -98
+F mc:white_concrete -42 9 -114 -42 9 -98
+F mc:glowstone -59 4 -111 -59 4 -111
+F mc:glowstone -59 4 -106 -59 4 -106
+F mc:glowstone -59 4 -101 -59 4 -101
+F mc:glowstone -54 4 -111 -54 4 -111
+F mc:glowstone -54 4 -106 -54 4 -106
+F mc:glowstone -54 4 -101 -54 4 -101
+F mc:glowstone -49 4 -111 -49 4 -111
+F mc:glowstone -49 4 -106 -49 4 -106
+F mc:glowstone -49 4 -101 -49 4 -101
+F mc:glowstone -44 4 -111 -44 4 -111
+F mc:glowstone -44 4 -106 -44 4 -106
+F mc:glowstone -44 4 -101 -44 4 -101
+F mc:glowstone -59 8 -111 -59 8 -111
+F mc:glowstone -59 8 -106 -59 8 -106
+F mc:glowstone -59 8 -101 -59 8 -101
+F mc:glowstone -54 8 -111 -54 8 -111
+F mc:glowstone -54 8 -106 -54 8 -106
+F mc:glowstone -54 8 -101 -54 8 -101
+F mc:glowstone -49 8 -111 -49 8 -111
+F mc:glowstone -49 8 -106 -49 8 -106
+F mc:glowstone -49 8 -101 -49 8 -101
+F mc:glowstone -44 8 -111 -44 8 -111
+F mc:glowstone -44 8 -106 -44 8 -106
+F mc:glowstone -44 8 -101 -44 8 -101
+F mc:ladder[facing=south] -61 1 -113 -61 5 -113
+F mc:air -52 1 -98 -51 2 -98
+F mc:oak_door[facing=north,half=lower,hinge=left] -52 1 -98 -52 1 -98
+F mc:oak_door[facing=north,half=upper,hinge=left] -52 2 -98 -52 2 -98
+F mc:oak_door[facing=north,half=lower,hinge=right] -51 1 -98 -51 1 -98
+F mc:oak_door[facing=north,half=upper,hinge=right] -51 2 -98 -51 2 -98
+F mc:smooth_stone_slab -53 3 -97 -50 3 -97
+T -53 4 -97 ШКОЛА №19|добро пожаловать
+B office_table south -58 1 -110
+B office_table south -54 1 -110
+B office_table south -50 1 -110
+B office_table south -46 1 -110
+B office_chair north -58 1 -109
+B office_chair north -54 1 -109
+B office_chair north -50 1 -109
+B office_chair north -46 1 -109
+B office_table south -58 1 -106
+B office_table south -54 1 -106
+B office_table south -50 1 -106
+B office_table south -46 1 -106
+B office_chair north -58 1 -105
+B office_chair north -54 1 -105
+B office_chair north -50 1 -105
+B office_chair north -46 1 -105
+B whiteboard south -52 2 -113
+B office_table south -58 5 -110
+B office_table south -54 5 -110
+B office_table south -50 5 -110
+B office_table south -46 5 -110
+B office_chair north -58 5 -109
+B office_chair north -54 5 -109
+B office_chair north -50 5 -109
+B office_chair north -46 5 -109
+B office_table south -58 5 -106
+B office_table south -54 5 -106
+B office_table south -50 5 -106
+B office_table south -46 5 -106
+B office_chair north -58 5 -105
+B office_chair north -54 5 -105
+B office_chair north -50 5 -105
+B office_chair north -46 5 -105
+B whiteboard south -52 6 -113
+F mc:sand -60 0 -94 -52 0 -86
+F mc:oak_fence -50 1 -92 -50 3 -92
+F mc:oak_fence -45 1 -92 -45 3 -92
+F mc:oak_planks -50 4 -92 -45 4 -92
+F mc:red_concrete -58 1 -90 -57 1 -89
+F mc:blue_concrete -56 2 -90 -55 2 -89
+F mc:yellow_concrete -54 1 -90 -54 1 -89
+F mc:oak_log -59 1 -84 -59 4 -84
+F mc:oak_leaves[persistent=true] -61 4 -86 -57 5 -82
+F mc:oak_leaves[persistent=true] -60 6 -85 -58 6 -83
+F mc:oak_log -59 4 -84 -59 5 -84
+F mc:oak_log -45 1 -84 -45 4 -84
+F mc:oak_leaves[persistent=true] -47 4 -86 -43 5 -82
+F mc:oak_leaves[persistent=true] -46 6 -85 -44 6 -83
+F mc:oak_log -45 4 -84 -45 5 -84
+E villager -55 1 -88
+E villager -48 1 -87
+F mc:smooth_stone -30 0 -114 -6 0 -82
+F mc:oak_planks -29 0 -112 -7 0 -96
+F mc:bricks -29 1 -112 -7 3 -112
+F mc:polished_andesite -29 4 -112 -7 4 -112
+F mc:bricks -29 1 -96 -7 3 -96
+F mc:polished_andesite -29 4 -96 -7 4 -96
+F mc:bricks -29 1 -112 -29 3 -96
+F mc:polished_andesite -29 4 -112 -29 4 -96
+F mc:bricks -7 1 -112 -7 3 -96
+F mc:polished_andesite -7 4 -112 -7 4 -96
+F mc:light_blue_stained_glass -27 2 -112 -26 3 -112
+F mc:light_blue_stained_glass -27 2 -96 -26 3 -96
+F mc:light_blue_stained_glass -24 2 -112 -23 3 -112
+F mc:light_blue_stained_glass -24 2 -96 -23 3 -96
+F mc:light_blue_stained_glass -21 2 -112 -20 3 -112
+F mc:light_blue_stained_glass -21 2 -96 -20 3 -96
+F mc:light_blue_stained_glass -18 2 -112 -17 3 -112
+F mc:light_blue_stained_glass -18 2 -96 -17 3 -96
+F mc:light_blue_stained_glass -15 2 -112 -14 3 -112
+F mc:light_blue_stained_glass -15 2 -96 -14 3 -96
+F mc:light_blue_stained_glass -12 2 -112 -11 3 -112
+F mc:light_blue_stained_glass -12 2 -96 -11 3 -96
+F mc:light_blue_stained_glass -9 2 -112 -8 3 -112
+F mc:light_blue_stained_glass -9 2 -96 -8 3 -96
+F mc:light_blue_stained_glass -29 2 -110 -29 3 -109
+F mc:light_blue_stained_glass -7 2 -110 -7 3 -109
+F mc:light_blue_stained_glass -29 2 -107 -29 3 -106
+F mc:light_blue_stained_glass -7 2 -107 -7 3 -106
+F mc:light_blue_stained_glass -29 2 -104 -29 3 -103
+F mc:light_blue_stained_glass -7 2 -104 -7 3 -103
+F mc:light_blue_stained_glass -29 2 -101 -29 3 -100
+F mc:light_blue_stained_glass -7 2 -101 -7 3 -100
+F mc:light_blue_stained_glass -29 2 -98 -29 3 -97
+F mc:light_blue_stained_glass -7 2 -98 -7 3 -97
+F mc:spruce_planks -29 4 -112 -7 4 -96
+F mc:bricks -29 5 -112 -7 7 -112
+F mc:polished_andesite -29 8 -112 -7 8 -112
+F mc:bricks -29 5 -96 -7 7 -96
+F mc:polished_andesite -29 8 -96 -7 8 -96
+F mc:bricks -29 5 -112 -29 7 -96
+F mc:polished_andesite -29 8 -112 -29 8 -96
+F mc:bricks -7 5 -112 -7 7 -96
+F mc:polished_andesite -7 8 -112 -7 8 -96
+F mc:light_blue_stained_glass -27 6 -112 -26 7 -112
+F mc:light_blue_stained_glass -27 6 -96 -26 7 -96
+F mc:light_blue_stained_glass -24 6 -112 -23 7 -112
+F mc:light_blue_stained_glass -24 6 -96 -23 7 -96
+F mc:light_blue_stained_glass -21 6 -112 -20 7 -112
+F mc:light_blue_stained_glass -21 6 -96 -20 7 -96
+F mc:light_blue_stained_glass -18 6 -112 -17 7 -112
+F mc:light_blue_stained_glass -18 6 -96 -17 7 -96
+F mc:light_blue_stained_glass -15 6 -112 -14 7 -112
+F mc:light_blue_stained_glass -15 6 -96 -14 7 -96
+F mc:light_blue_stained_glass -12 6 -112 -11 7 -112
+F mc:light_blue_stained_glass -12 6 -96 -11 7 -96
+F mc:light_blue_stained_glass -9 6 -112 -8 7 -112
+F mc:light_blue_stained_glass -9 6 -96 -8 7 -96
+F mc:light_blue_stained_glass -29 6 -110 -29 7 -109
+F mc:light_blue_stained_glass -7 6 -110 -7 7 -109
+F mc:light_blue_stained_glass -29 6 -107 -29 7 -106
+F mc:light_blue_stained_glass -7 6 -107 -7 7 -106
+F mc:light_blue_stained_glass -29 6 -104 -29 7 -103
+F mc:light_blue_stained_glass -7 6 -104 -7 7 -103
+F mc:light_blue_stained_glass -29 6 -101 -29 7 -100
+F mc:light_blue_stained_glass -7 6 -101 -7 7 -100
+F mc:light_blue_stained_glass -29 6 -98 -29 7 -97
+F mc:light_blue_stained_glass -7 6 -98 -7 7 -97
+F mc:spruce_planks -29 8 -112 -7 8 -96
+F mc:bricks -29 9 -112 -7 11 -112
+F mc:polished_andesite -29 12 -112 -7 12 -112
+F mc:bricks -29 9 -96 -7 11 -96
+F mc:polished_andesite -29 12 -96 -7 12 -96
+F mc:bricks -29 9 -112 -29 11 -96
+F mc:polished_andesite -29 12 -112 -29 12 -96
+F mc:bricks -7 9 -112 -7 11 -96
+F mc:polished_andesite -7 12 -112 -7 12 -96
+F mc:light_blue_stained_glass -27 10 -112 -26 11 -112
+F mc:light_blue_stained_glass -27 10 -96 -26 11 -96
+F mc:light_blue_stained_glass -24 10 -112 -23 11 -112
+F mc:light_blue_stained_glass -24 10 -96 -23 11 -96
+F mc:light_blue_stained_glass -21 10 -112 -20 11 -112
+F mc:light_blue_stained_glass -21 10 -96 -20 11 -96
+F mc:light_blue_stained_glass -18 10 -112 -17 11 -112
+F mc:light_blue_stained_glass -18 10 -96 -17 11 -96
+F mc:light_blue_stained_glass -15 10 -112 -14 11 -112
+F mc:light_blue_stained_glass -15 10 -96 -14 11 -96
+F mc:light_blue_stained_glass -12 10 -112 -11 11 -112
+F mc:light_blue_stained_glass -12 10 -96 -11 11 -96
+F mc:light_blue_stained_glass -9 10 -112 -8 11 -112
+F mc:light_blue_stained_glass -9 10 -96 -8 11 -96
+F mc:light_blue_stained_glass -29 10 -110 -29 11 -109
+F mc:light_blue_stained_glass -7 10 -110 -7 11 -109
+F mc:light_blue_stained_glass -29 10 -107 -29 11 -106
+F mc:light_blue_stained_glass -7 10 -107 -7 11 -106
+F mc:light_blue_stained_glass -29 10 -104 -29 11 -103
+F mc:light_blue_stained_glass -7 10 -104 -7 11 -103
+F mc:light_blue_stained_glass -29 10 -101 -29 11 -100
+F mc:light_blue_stained_glass -7 10 -101 -7 11 -100
+F mc:light_blue_stained_glass -29 10 -98 -29 11 -97
+F mc:light_blue_stained_glass -7 10 -98 -7 11 -97
+F mc:spruce_planks -29 12 -112 -7 12 -96
+F mc:bricks -29 13 -112 -7 15 -112
+F mc:polished_andesite -29 16 -112 -7 16 -112
+F mc:bricks -29 13 -96 -7 15 -96
+F mc:polished_andesite -29 16 -96 -7 16 -96
+F mc:bricks -29 13 -112 -29 15 -96
+F mc:polished_andesite -29 16 -112 -29 16 -96
+F mc:bricks -7 13 -112 -7 15 -96
+F mc:polished_andesite -7 16 -112 -7 16 -96
+F mc:light_blue_stained_glass -27 14 -112 -26 15 -112
+F mc:light_blue_stained_glass -27 14 -96 -26 15 -96
+F mc:light_blue_stained_glass -24 14 -112 -23 15 -112
+F mc:light_blue_stained_glass -24 14 -96 -23 15 -96
+F mc:light_blue_stained_glass -21 14 -112 -20 15 -112
+F mc:light_blue_stained_glass -21 14 -96 -20 15 -96
+F mc:light_blue_stained_glass -18 14 -112 -17 15 -112
+F mc:light_blue_stained_glass -18 14 -96 -17 15 -96
+F mc:light_blue_stained_glass -15 14 -112 -14 15 -112
+F mc:light_blue_stained_glass -15 14 -96 -14 15 -96
+F mc:light_blue_stained_glass -12 14 -112 -11 15 -112
+F mc:light_blue_stained_glass -12 14 -96 -11 15 -96
+F mc:light_blue_stained_glass -9 14 -112 -8 15 -112
+F mc:light_blue_stained_glass -9 14 -96 -8 15 -96
+F mc:light_blue_stained_glass -29 14 -110 -29 15 -109
+F mc:light_blue_stained_glass -7 14 -110 -7 15 -109
+F mc:light_blue_stained_glass -29 14 -107 -29 15 -106
+F mc:light_blue_stained_glass -7 14 -107 -7 15 -106
+F mc:light_blue_stained_glass -29 14 -104 -29 15 -103
+F mc:light_blue_stained_glass -7 14 -104 -7 15 -103
+F mc:light_blue_stained_glass -29 14 -101 -29 15 -100
+F mc:light_blue_stained_glass -7 14 -101 -7 15 -100
+F mc:light_blue_stained_glass -29 14 -98 -29 15 -97
+F mc:light_blue_stained_glass -7 14 -98 -7 15 -97
+F mc:spruce_planks -29 16 -112 -7 16 -96
+F mc:bricks -29 17 -112 -7 19 -112
+F mc:polished_andesite -29 20 -112 -7 20 -112
+F mc:bricks -29 17 -96 -7 19 -96
+F mc:polished_andesite -29 20 -96 -7 20 -96
+F mc:bricks -29 17 -112 -29 19 -96
+F mc:polished_andesite -29 20 -112 -29 20 -96
+F mc:bricks -7 17 -112 -7 19 -96
+F mc:polished_andesite -7 20 -112 -7 20 -96
+F mc:light_blue_stained_glass -27 18 -112 -26 19 -112
+F mc:light_blue_stained_glass -27 18 -96 -26 19 -96
+F mc:light_blue_stained_glass -24 18 -112 -23 19 -112
+F mc:light_blue_stained_glass -24 18 -96 -23 19 -96
+F mc:light_blue_stained_glass -21 18 -112 -20 19 -112
+F mc:light_blue_stained_glass -21 18 -96 -20 19 -96
+F mc:light_blue_stained_glass -18 18 -112 -17 19 -112
+F mc:light_blue_stained_glass -18 18 -96 -17 19 -96
+F mc:light_blue_stained_glass -15 18 -112 -14 19 -112
+F mc:light_blue_stained_glass -15 18 -96 -14 19 -96
+F mc:light_blue_stained_glass -12 18 -112 -11 19 -112
+F mc:light_blue_stained_glass -12 18 -96 -11 19 -96
+F mc:light_blue_stained_glass -9 18 -112 -8 19 -112
+F mc:light_blue_stained_glass -9 18 -96 -8 19 -96
+F mc:light_blue_stained_glass -29 18 -110 -29 19 -109
+F mc:light_blue_stained_glass -7 18 -110 -7 19 -109
+F mc:light_blue_stained_glass -29 18 -107 -29 19 -106
+F mc:light_blue_stained_glass -7 18 -107 -7 19 -106
+F mc:light_blue_stained_glass -29 18 -104 -29 19 -103
+F mc:light_blue_stained_glass -7 18 -104 -7 19 -103
+F mc:light_blue_stained_glass -29 18 -101 -29 19 -100
+F mc:light_blue_stained_glass -7 18 -101 -7 19 -100
+F mc:light_blue_stained_glass -29 18 -98 -29 19 -97
+F mc:light_blue_stained_glass -7 18 -98 -7 19 -97
+F mc:smooth_stone -29 20 -112 -7 20 -96
+F mc:polished_andesite -29 21 -112 -7 21 -112
+F mc:polished_andesite -29 21 -96 -7 21 -96
+F mc:polished_andesite -29 21 -112 -29 21 -96
+F mc:polished_andesite -7 21 -112 -7 21 -96
+F mc:glowstone -26 4 -109 -26 4 -109
+F mc:glowstone -26 4 -104 -26 4 -104
+F mc:glowstone -26 4 -99 -26 4 -99
+F mc:glowstone -21 4 -109 -21 4 -109
+F mc:glowstone -21 4 -104 -21 4 -104
+F mc:glowstone -21 4 -99 -21 4 -99
+F mc:glowstone -16 4 -109 -16 4 -109
+F mc:glowstone -16 4 -104 -16 4 -104
+F mc:glowstone -16 4 -99 -16 4 -99
+F mc:glowstone -11 4 -109 -11 4 -109
+F mc:glowstone -11 4 -104 -11 4 -104
+F mc:glowstone -11 4 -99 -11 4 -99
+F mc:glowstone -26 8 -109 -26 8 -109
+F mc:glowstone -26 8 -104 -26 8 -104
+F mc:glowstone -26 8 -99 -26 8 -99
+F mc:glowstone -21 8 -109 -21 8 -109
+F mc:glowstone -21 8 -104 -21 8 -104
+F mc:glowstone -21 8 -99 -21 8 -99
+F mc:glowstone -16 8 -109 -16 8 -109
+F mc:glowstone -16 8 -104 -16 8 -104
+F mc:glowstone -16 8 -99 -16 8 -99
+F mc:glowstone -11 8 -109 -11 8 -109
+F mc:glowstone -11 8 -104 -11 8 -104
+F mc:glowstone -11 8 -99 -11 8 -99
+F mc:glowstone -26 12 -109 -26 12 -109
+F mc:glowstone -26 12 -104 -26 12 -104
+F mc:glowstone -26 12 -99 -26 12 -99
+F mc:glowstone -21 12 -109 -21 12 -109
+F mc:glowstone -21 12 -104 -21 12 -104
+F mc:glowstone -21 12 -99 -21 12 -99
+F mc:glowstone -16 12 -109 -16 12 -109
+F mc:glowstone -16 12 -104 -16 12 -104
+F mc:glowstone -16 12 -99 -16 12 -99
+F mc:glowstone -11 12 -109 -11 12 -109
+F mc:glowstone -11 12 -104 -11 12 -104
+F mc:glowstone -11 12 -99 -11 12 -99
+F mc:glowstone -26 16 -109 -26 16 -109
+F mc:glowstone -26 16 -104 -26 16 -104
+F mc:glowstone -26 16 -99 -26 16 -99
+F mc:glowstone -21 16 -109 -21 16 -109
+F mc:glowstone -21 16 -104 -21 16 -104
+F mc:glowstone -21 16 -99 -21 16 -99
+F mc:glowstone -16 16 -109 -16 16 -109
+F mc:glowstone -16 16 -104 -16 16 -104
+F mc:glowstone -16 16 -99 -16 16 -99
+F mc:glowstone -11 16 -109 -11 16 -109
+F mc:glowstone -11 16 -104 -11 16 -104
+F mc:glowstone -11 16 -99 -11 16 -99
+F mc:glowstone -26 20 -109 -26 20 -109
+F mc:glowstone -26 20 -104 -26 20 -104
+F mc:glowstone -26 20 -99 -26 20 -99
+F mc:glowstone -21 20 -109 -21 20 -109
+F mc:glowstone -21 20 -104 -21 20 -104
+F mc:glowstone -21 20 -99 -21 20 -99
+F mc:glowstone -16 20 -109 -16 20 -109
+F mc:glowstone -16 20 -104 -16 20 -104
+F mc:glowstone -16 20 -99 -16 20 -99
+F mc:glowstone -11 20 -109 -11 20 -109
+F mc:glowstone -11 20 -104 -11 20 -104
+F mc:glowstone -11 20 -99 -11 20 -99
+F mc:ladder[facing=south] -28 1 -111 -28 17 -111
+F mc:air -18 1 -96 -17 2 -96
+F mc:oak_door[facing=north,half=lower,hinge=left] -18 1 -96 -18 1 -96
+F mc:oak_door[facing=north,half=upper,hinge=left] -18 2 -96 -18 2 -96
+F mc:oak_door[facing=north,half=lower,hinge=right] -17 1 -96 -17 1 -96
+F mc:oak_door[facing=north,half=upper,hinge=right] -17 2 -96 -17 2 -96
+F mc:smooth_stone_slab -19 3 -95 -16 3 -95
+T -19 4 -95 ЖИЛОЙ ДОМ|Лесная, 5
+B bunk_bed north -25 1 -109
+B sofa south -23 1 -110
+B bunk_bed north -19 1 -109
+B sofa south -17 1 -110
+B bunk_bed north -13 1 -109
+B sofa south -11 1 -110
+B office_table south -24 1 -100
+B office_table south -18 1 -100
+B office_table south -12 1 -100
+B fridge south -9 1 -111
+B bunk_bed north -25 5 -109
+B sofa south -23 5 -110
+B bunk_bed north -19 5 -109
+B sofa south -17 5 -110
+B bunk_bed north -13 5 -109
+B sofa south -11 5 -110
+B office_table south -24 5 -100
+B office_table south -18 5 -100
+B office_table south -12 5 -100
+B fridge south -9 5 -111
+B bunk_bed north -25 9 -109
+B sofa south -23 9 -110
+B bunk_bed north -19 9 -109
+B sofa south -17 9 -110
+B bunk_bed north -13 9 -109
+B sofa south -11 9 -110
+B office_table south -24 9 -100
+B office_table south -18 9 -100
+B office_table south -12 9 -100
+B fridge south -9 9 -111
+B bunk_bed north -25 13 -109
+B sofa south -23 13 -110
+B bunk_bed north -19 13 -109
+B sofa south -17 13 -110
+B bunk_bed north -13 13 -109
+B sofa south -11 13 -110
+B office_table south -24 13 -100
+B office_table south -18 13 -100
+B office_table south -12 13 -100
+B fridge south -9 13 -111
+B bunk_bed north -25 17 -109
+B sofa south -23 17 -110
+B bunk_bed north -19 17 -109
+B sofa south -17 17 -110
+B bunk_bed north -13 17 -109
+B sofa south -11 17 -110
+B office_table south -24 17 -100
+B office_table south -18 17 -100
+B office_table south -12 17 -100
+B fridge south -9 17 -111
+B bench south -26 1 -92
+F mc:birch_log -26 1 -86 -26 4 -86
+F mc:birch_leaves[persistent=true] -28 4 -88 -24 5 -84
+F mc:birch_leaves[persistent=true] -27 6 -87 -25 6 -85
+F mc:birch_log -26 4 -86 -26 5 -86
+B bench south -20 1 -92
+F mc:birch_log -20 1 -86 -20 4 -86
+F mc:birch_leaves[persistent=true] -22 4 -88 -18 5 -84
+F mc:birch_leaves[persistent=true] -21 6 -87 -19 6 -85
+F mc:birch_log -20 4 -86 -20 5 -86
+B bench south -14 1 -92
+F mc:birch_log -14 1 -86 -14 4 -86
+F mc:birch_leaves[persistent=true] -16 4 -88 -12 5 -84
+F mc:birch_leaves[persistent=true] -15 6 -87 -13 6 -85
+F mc:birch_log -14 4 -86 -14 5 -86
+B bench south -8 1 -92
+F mc:birch_log -8 1 -86 -8 4 -86
+F mc:birch_leaves[persistent=true] -10 4 -88 -6 5 -84
+F mc:birch_leaves[persistent=true] -9 6 -87 -7 6 -85
+F mc:birch_log -8 4 -86 -8 5 -86
+E villager -18 1 -90
+F asphalt 6 0 -114 30 0 -82
+F mc:smooth_stone 7 0 -112 29 0 -96
+F mc:red_concrete 7 1 -112 29 6 -112
+F mc:white_concrete 7 7 -112 29 7 -112
+F mc:red_concrete 7 1 -96 29 6 -96
+F mc:white_concrete 7 7 -96 29 7 -96
+F mc:red_concrete 7 1 -112 7 6 -96
+F mc:white_concrete 7 7 -112 7 7 -96
+F mc:red_concrete 29 1 -112 29 6 -96
+F mc:white_concrete 29 7 -112 29 7 -96
+F mc:light_blue_stained_glass 9 2 -112 10 6 -112
+F mc:light_blue_stained_glass 9 2 -96 10 6 -96
+F mc:light_blue_stained_glass 12 2 -112 13 6 -112
+F mc:light_blue_stained_glass 12 2 -96 13 6 -96
+F mc:light_blue_stained_glass 15 2 -112 16 6 -112
+F mc:light_blue_stained_glass 15 2 -96 16 6 -96
+F mc:light_blue_stained_glass 18 2 -112 19 6 -112
+F mc:light_blue_stained_glass 18 2 -96 19 6 -96
+F mc:light_blue_stained_glass 21 2 -112 22 6 -112
+F mc:light_blue_stained_glass 21 2 -96 22 6 -96
+F mc:light_blue_stained_glass 24 2 -112 25 6 -112
+F mc:light_blue_stained_glass 24 2 -96 25 6 -96
+F mc:light_blue_stained_glass 27 2 -112 28 6 -112
+F mc:light_blue_stained_glass 27 2 -96 28 6 -96
+F mc:light_blue_stained_glass 7 2 -110 7 6 -109
+F mc:light_blue_stained_glass 29 2 -110 29 6 -109
+F mc:light_blue_stained_glass 7 2 -107 7 6 -106
+F mc:light_blue_stained_glass 29 2 -107 29 6 -106
+F mc:light_blue_stained_glass 7 2 -104 7 6 -103
+F mc:light_blue_stained_glass 29 2 -104 29 6 -103
+F mc:light_blue_stained_glass 7 2 -101 7 6 -100
+F mc:light_blue_stained_glass 29 2 -101 29 6 -100
+F mc:light_blue_stained_glass 7 2 -98 7 6 -97
+F mc:light_blue_stained_glass 29 2 -98 29 6 -97
+F mc:smooth_stone 7 7 -112 29 7 -96
+F mc:white_concrete 7 8 -112 29 8 -112
+F mc:white_concrete 7 8 -96 29 8 -96
+F mc:white_concrete 7 8 -112 7 8 -96
+F mc:white_concrete 29 8 -112 29 8 -96
+F mc:glowstone 10 7 -109 10 7 -109
+F mc:glowstone 10 7 -104 10 7 -104
+F mc:glowstone 10 7 -99 10 7 -99
+F mc:glowstone 15 7 -109 15 7 -109
+F mc:glowstone 15 7 -104 15 7 -104
+F mc:glowstone 15 7 -99 15 7 -99
+F mc:glowstone 20 7 -109 20 7 -109
+F mc:glowstone 20 7 -104 20 7 -104
+F mc:glowstone 20 7 -99 20 7 -99
+F mc:glowstone 25 7 -109 25 7 -109
+F mc:glowstone 25 7 -104 25 7 -104
+F mc:glowstone 25 7 -99 25 7 -99
+T 17 6 -95 ПОЖАРНАЯ ЧАСТЬ|01
+F mc:air 10 1 -96 15 4 -96
+B fire_truck south 13 1 -103
+F mc:air 21 1 -96 26 4 -96
+B fire_truck south 24 1 -103
+B locker south 9 1 -111
+B fire_cabinet south 11 1 -111
+B locker south 13 1 -111
+B fire_cabinet south 15 1 -111
+B locker south 17 1 -111
+B fire_cabinet south 19 1 -111
+B locker south 21 1 -111
+B fire_cabinet south 23 1 -111
+B locker south 25 1 -111
+B fire_cabinet south 27 1 -111
+F mc:red_concrete 27 8 -111 28 14 -110
+F mc:glowstone 27 15 -111 28 15 -110
+F mc:coarse_dirt 42 0 -114 62 0 -96
+F mc:iron_block 44 1 -112 44 7 -112
+F mc:iron_block 44 1 -104 44 7 -104
+F mc:iron_block 50 1 -112 50 7 -112
+F mc:iron_block 50 1 -104 50 7 -104
+F mc:iron_block 56 1 -112 56 7 -112
+F mc:iron_block 56 1 -104 56 7 -104
+F mc:smooth_stone 44 4 -112 56 4 -104
+F mc:smooth_stone 44 8 -112 50 8 -104
+F mc:yellow_concrete 60 1 -100 60 20 -100
+F mc:yellow_concrete 46 21 -100 62 21 -100
+F mc:iron_bars 48 14 -100 48 20 -100
+F mc:iron_block 48 13 -100 48 13 -100
+B excavator south 47 1 -99
+B forklift west 55 1 -101
+B truck west 53 1 -108
+F mc:barrel 58 1 -112 61 2 -110
+F mc:hay_block 57 1 -106 58 1 -106
+B road_barrier south 43 1 -95
+B road_barrier south 46 1 -95
+B road_barrier south 49 1 -95
+B road_barrier south 52 1 -95
+B road_barrier south 55 1 -95
+B road_barrier south 58 1 -95
+B road_barrier south 61 1 -95
+F asphalt 42 0 -93 62 0 -82
+F marking_white 43 0 -93 43 0 -86
+F marking_white 48 0 -93 48 0 -86
+F marking_white 53 0 -93 53 0 -86
+F marking_white 58 0 -93 58 0 -86
+B car north 45 1 -89
+B bus north 50 1 -89
+B jeep north 55 1 -89
+B car north 60 1 -89
+F mc:glass 7 1 -6 14 3 -6
+F mc:smooth_stone_slab 7 4 -7 14 4 -5
+B bench south 9 1 -5
+B bench south 11 1 -5
+B bench south 13 1 -5
+B bus east 20 1 -35
+F mc:stone_bricks -9 1 -4 -7 4 -4
+T -8 3 -3 ГОРОД|СЕВЕРНЫЙ|население: мало
+F mc:oak_log -62 1 -4 -62 4 -4
+F mc:oak_leaves[persistent=true] -64 4 -6 -60 5 -2
+F mc:oak_leaves[persistent=true] -63 6 -5 -61 6 -3
+F mc:oak_log -62 4 -4 -62 5 -4
+F mc:oak_log -54 1 -4 -54 4 -4
+F mc:oak_leaves[persistent=true] -56 4 -6 -52 5 -2
+F mc:oak_leaves[persistent=true] -55 6 -5 -53 6 -3
+F mc:oak_log -54 4 -4 -54 5 -4
+F mc:oak_log -46 1 -4 -46 4 -4
+F mc:oak_leaves[persistent=true] -48 4 -6 -44 5 -2
+F mc:oak_leaves[persistent=true] -47 6 -5 -45 6 -3
+F mc:oak_log -46 4 -4 -46 5 -4
+F mc:oak_log -22 1 -4 -22 4 -4
+F mc:oak_leaves[persistent=true] -24 4 -6 -20 5 -2
+F mc:oak_leaves[persistent=true] -23 6 -5 -21 6 -3
+F mc:oak_log -22 4 -4 -22 5 -4
+F mc:oak_log -14 1 -4 -14 4 -4
+F mc:oak_leaves[persistent=true] -16 4 -6 -12 5 -2
+F mc:oak_leaves[persistent=true] -15 6 -5 -13 6 -3
+F mc:oak_log -14 4 -4 -14 5 -4
+F mc:oak_log 10 1 -4 10 4 -4
+F mc:oak_leaves[persistent=true] 8 4 -6 12 5 -2
+F mc:oak_leaves[persistent=true] 9 6 -5 11 6 -3
+F mc:oak_log 10 4 -4 10 5 -4
+F mc:oak_log 18 1 -4 18 4 -4
+F mc:oak_leaves[persistent=true] 16 4 -6 20 5 -2
+F mc:oak_leaves[persistent=true] 17 6 -5 19 6 -3
+F mc:oak_log 18 4 -4 18 5 -4
+F mc:oak_log 26 1 -4 26 4 -4
+F mc:oak_leaves[persistent=true] 24 4 -6 28 5 -2
+F mc:oak_leaves[persistent=true] 25 6 -5 27 6 -3
+F mc:oak_log 26 4 -4 26 5 -4
+F mc:oak_log 50 1 -4 50 4 -4
+F mc:oak_leaves[persistent=true] 48 4 -6 52 5 -2
+F mc:oak_leaves[persistent=true] 49 6 -5 51 6 -3
+F mc:oak_log 50 4 -4 50 5 -4
+F mc:oak_log 58 1 -4 58 4 -4
+F mc:oak_leaves[persistent=true] 56 4 -6 60 5 -2
+F mc:oak_leaves[persistent=true] 57 6 -5 59 6 -3
+F mc:oak_log 58 4 -4 58 5 -4
+E villager -3 1 -12
+E villager 3 1 -60
+E villager -33 1 -90
+E villager 39 1 -20

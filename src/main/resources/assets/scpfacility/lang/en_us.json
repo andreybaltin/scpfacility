@@ -545,5 +545,8 @@
  "site.scpfacility.event.issued": "Issued: %s",
  "site.scpfacility.event.recontain": "Objects recontained",
  "screen.scpfacility.rockets": "Rockets: %s  (left click)",
- "entity.scpfacility.rocket": "Rocket"
+ "entity.scpfacility.rocket": "Rocket",
+ "block.scpfacility.city_builder": "City builder",
+ "message.scpfacility.city_confirm": "Click again to build a town north of this block (133x115 blocks, everything there is removed).",
+ "message.scpfacility.city_built": "The town is built."
 }

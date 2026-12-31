@@ -18,8 +18,15 @@ import java.util.UUID;
 public class BuilderBlock extends Block {
     private final Map<UUID, Long> confirm = new HashMap<>();
 
+    private final boolean city;
+
     public BuilderBlock(Properties properties) {
+        this(properties, false);
+    }
+
+    public BuilderBlock(Properties properties, boolean city) {
         super(properties);
+        this.city = city;
     }
 
     @Override
@@ -34,10 +41,10 @@ public class BuilderBlock extends Block {
             message = "message.scpfacility.bad_height";
         } else if (asked == null || world.getGameTime() - asked > 200) {
             confirm.put(player.getUUID(), world.getGameTime());
-            message = "message.scpfacility.confirm";
+            message = city ? "message.scpfacility.city_confirm" : "message.scpfacility.confirm";
         } else {
             confirm.remove(player.getUUID());
-            message = BaseBuilder.start((ServerWorld) world, pos, player.getUUID())
+            message = BaseBuilder.start((ServerWorld) world, pos, player.getUUID(), city)
                     ? "message.scpfacility.building" : "message.scpfacility.busy";
         }
         player.displayClientMessage(new TranslationTextComponent(message), false);

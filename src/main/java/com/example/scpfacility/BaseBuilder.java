@@ -39,6 +39,8 @@ public class BaseBuilder {
     private final BlockPos origin;
     private final UUID owner;
     private int lift;
+    /** The town instead of the facility. */
+    private boolean city;
     private static final int MIN_HEIGHT = 8;
     private int line;
     /** Cursor inside the current box. */
@@ -52,18 +54,23 @@ public class BaseBuilder {
     }
 
     public static boolean start(ServerWorld world, BlockPos builderPos, UUID owner) {
+        return start(world, builderPos, owner, false);
+    }
+
+    public static boolean start(ServerWorld world, BlockPos builderPos, UUID owner, boolean city) {
         if (RUNNING.containsKey(world)) return false;
-        InputStream in = BaseBuilder.class.getResourceAsStream("/data/scpfacility/base.txt");
+        InputStream in = BaseBuilder.class.getResourceAsStream(city ? "/data/scpfacility/city.txt" : "/data/scpfacility/base.txt");
         if (in == null) return false;
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
             // the gate ends up three blocks north of the builder block
             BlockPos origin = builderPos.offset(0, -1, -5);
             // floor -1 needs solid depth; on flat worlds the whole site is raised on an earth terrace
-            int lift = Math.max(0, MIN_HEIGHT - origin.getY());
+            int lift = city ? 0 : Math.max(0, MIN_HEIGHT - origin.getY());
             BaseBuilder job = new BaseBuilder(reader.lines().collect(Collectors.toList()), origin.above(lift), owner);
             job.lift = lift;
+            job.city = city;
             RUNNING.put(world, job);
-            FacilityData.get(world).rooms.clear();
+            if (!city) FacilityData.get(world).rooms.clear();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -78,12 +85,27 @@ public class BaseBuilder {
         if (job.line >= job.lines.size()) {
             RUNNING.remove(world);
             job.stairsUp(world);
-            org.apache.logging.log4j.LogManager.getLogger(ScpFacility.ID).info("Facility built: {} steps", job.lines.size());
+            if (job.city) job.forgetPoints(world);
+            org.apache.logging.log4j.LogManager.getLogger(ScpFacility.ID).info("{} built: {} steps",
+                    job.city ? "City" : "Facility", job.lines.size());
             ServerPlayerEntity player = world.getServer().getPlayerList().getPlayer(job.owner);
             if (player != null && job.lift > 0) {
                 player.teleportTo(job.origin.getX() + 0.5, job.origin.getY() + 1, job.origin.getZ() - 2.5);
             }
-            if (player != null) player.displayClientMessage(new TranslationTextComponent("message.scpfacility.built"), false);
+            if (player != null) {
+                player.displayClientMessage(new TranslationTextComponent(job.city ? "message.scpfacility.city_built"
+                        : "message.scpfacility.built"), false);
+            }
+        }
+    }
+
+    private void forgetPoints(ServerWorld world) {
+        FacilityData data = FacilityData.get(world);
+        for (String text : lines) {
+            String[] p = text.split(" ");
+            if (!p[0].equals("B")) continue;
+            BlockPos pos = at(p, 3);
+            for (String kind : new String[]{"vehicle", "bed", "medbed"}) data.removePoint(kind, pos);
         }
     }
 
@@ -108,7 +130,26 @@ public class BaseBuilder {
                 new net.minecraft.util.ResourceLocation(ScpFacility.ID, name)).defaultBlockState();
     }
 
+    /** "mc:oak_door[half=upper]": any block of the game, with the given properties. */
+    private static BlockState vanilla(String code) {
+        String[] parts = code.substring(3).split("[\\[\\]]");
+        BlockState state = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+                new net.minecraft.util.ResourceLocation(parts[0])).defaultBlockState();
+        if (parts.length > 1) {
+            for (String pair : parts[1].split(",")) {
+                String[] kv = pair.split("=");
+                state = with(state, state.getBlock().getStateDefinition().getProperty(kv[0]), kv[1]);
+            }
+        }
+        return state;
+    }
+
+    private static <T extends Comparable<T>> BlockState with(BlockState state, net.minecraft.state.Property<T> property, String value) {
+        return property.getValue(value).map(v -> state.setValue(property, v)).orElse(state);
+    }
+
     private static BlockState block(String code) {
+        if (code.startsWith("mc:")) return vanilla(code);
         switch (code) {
             case "grass": return Blocks.GRASS_BLOCK.defaultBlockState();
             case "road": return mod("asphalt");
@@ -141,6 +182,14 @@ public class BaseBuilder {
         FacilityData data = FacilityData.get(world);
         switch (p[0]) {
             case "A": clearStep(world, p); return;
+            case "E": {
+                // "E entity x y z": a creature of the game itself
+                net.minecraft.entity.EntityType<?> type = net.minecraftforge.registries.ForgeRegistries.ENTITIES.getValue(
+                        new net.minecraft.util.ResourceLocation(p[1]));
+                type.spawn(world, (net.minecraft.item.ItemStack) null, null, at(p, 2),
+                        net.minecraft.entity.SpawnReason.STRUCTURE, false, false);
+                break;
+            }
             case "R": {
                 // "R floor x1 z1 x2 z2 name"
                 data.rooms.add(p[1] + " " + (origin.getX() + Integer.parseInt(p[2])) + " " + (origin.getZ() + Integer.parseInt(p[3])) + " "
@@ -201,6 +250,8 @@ public class BaseBuilder {
     /** "A x1 z1 x2 z2": remove everything above the ground and put earth under it. */
     private void clearStep(ServerWorld world, String[] p) {
         int x1 = Integer.parseInt(p[1]), z1 = Integer.parseInt(p[2]), x2 = Integer.parseInt(p[3]), z2 = Integer.parseInt(p[4]);
+        // "A x1 z1 x2 z2 [height]"
+        int height = p.length > 5 ? Integer.parseInt(p[5]) : CLEAR_HEIGHT;
         if (!inBox) {
             x = x1;
             y = 0;
@@ -216,7 +267,7 @@ public class BaseBuilder {
             }
         }
         if (!world.getBlockState(pos).isAir()) world.setBlock(pos, Blocks.AIR.defaultBlockState(), 18);
-        if (++y > CLEAR_HEIGHT || pos.getY() >= 255) {
+        if (++y > height || pos.getY() >= 255) {
             y = 0;
             if (++x > x2) {
                 x = x1;
@@ -240,7 +291,7 @@ public class BaseBuilder {
             inBox = true;
         }
         BlockState state = block(p[1]);
-        world.setBlock(origin.offset(x, y, z), state, state.is(Blocks.IRON_BARS) ? 3 : 18);
+        world.setBlock(origin.offset(x, y, z), state, state.getBlock() instanceof net.minecraft.block.FourWayBlock ? 3 : 18);
         if (++x > x2) {
             x = x1;
             if (++z > z2) {

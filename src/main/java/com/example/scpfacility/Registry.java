@@ -66,6 +66,7 @@ public class Registry {
     /** The card of older versions is now the top level. */
     public static final RegistryObject<Item> KEYCARD = card("keycard", 5);
     public static final RegistryObject<Block> BUILDER = block("base_builder", new BuilderBlock(metal()));
+    public static final RegistryObject<Block> CITY_BUILDER = block("city_builder", new BuilderBlock(metal(), true));
     public static final RegistryObject<Block> TRANSPORT_PLANE = block("transport_plane", new VehicleBlock("transport_plane", metal().noOcclusion()));
     public static final RegistryObject<Block> FIGHTER_JET = block("fighter_jet", new VehicleBlock("fighter_jet", metal().noOcclusion()));
     public static final RegistryObject<Block> HELICOPTER = block("helicopter", new VehicleBlock("helicopter", metal().noOcclusion()));
