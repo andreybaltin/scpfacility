@@ -543,5 +543,7 @@
  "site.scpfacility.event.doors_open": "All doors opened",
  "site.scpfacility.event.doors_close": "All doors closed",
  "site.scpfacility.event.issued": "Issued: %s",
- "site.scpfacility.event.recontain": "Objects recontained"
+ "site.scpfacility.event.recontain": "Objects recontained",
+ "screen.scpfacility.rockets": "Rockets: %s  (left click)",
+ "entity.scpfacility.rocket": "Rocket"
 }

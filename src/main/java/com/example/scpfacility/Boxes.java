@@ -66,6 +66,10 @@ public class Boxes {
     public static class Pose {
         float swing, walk, amount, headYaw, headPitch, age, attack, rotor, wheel;
         boolean alive, angry;
+        /** Vehicles: landing gear folded 0-1, front wheel angle, excavator arm and forks 0-1. */
+        float gear, steer, arm, fork;
+        boolean lights;
+        int rockets = 6;
     }
 
     /** A still model. */
@@ -80,12 +84,14 @@ public class Boxes {
     public static void draw(String name, MatrixStack stack, IRenderTypeBuffer buffers, int light, int overlay, Pose pose) {
         List<Box> boxes = CACHE.computeIfAbsent(name, Boxes::load);
         for (Box box : boxes) {
+            // a fired rocket is gone from its pylon until the next one is hung
+            if (box.part >= 30 && box.part - 30 >= pose.rockets) continue;
             IVertexBuilder out = buffers.getBuffer(RenderType.entityCutoutNoCull(
                     MATERIALS.computeIfAbsent(box.material, m -> new ResourceLocation(ScpFacility.ID, "textures/entity/mat_" + m + ".png"))));
             stack.pushPose();
             if (box.part != 0) {
                 // a shin or forearm first follows the limb it hangs from
-                int parent = box.part >= 11 && box.part <= 15 ? box.part - 10 : 0;
+                int parent = box.part >= 11 && box.part <= 15 ? box.part - 10 : box.part == 20 ? 19 : 0;
                 if (parent != 0) {
                     for (Box other : boxes) {
                         if (other.part == parent) {
@@ -96,7 +102,15 @@ public class Boxes {
                 }
                 animate(name, stack, box, pose);
             }
-            box(stack, out, box, light, overlay);
+            float glow = 1;
+            int lit = light;
+            if (box.part == 22 && pose.lights) {
+                // the two halves of the light bar flash in turn
+                boolean on = ((int) (pose.age / 4) & 1) == (box.b[0] + box.b[3] < 0 ? 0 : 1);
+                glow = on ? 1.6F : 0.35F;
+                lit = on ? 0xF000F0 : light;
+            }
+            box(stack, out, box, glow, lit, overlay);
             stack.popPose();
         }
     }
@@ -181,14 +195,30 @@ public class Boxes {
                 break;
             case 10:
                 x = pose.wheel;
+                // front wheels turn with the steering; folded gear goes up into the body
+                if (box.pivotZ < 0) y = pose.steer;
+                if (pose.gear > 0) stack.translate(0, pose.gear * 0.9F, 0);
                 break;
+            case 18:
+                stack.translate(0, pose.gear * 0.9F, 0);
+                return;
+            case 19:
+                x = pose.arm * 35;
+                break;
+            case 20:
+                x = -pose.arm * 50;
+                break;
+            case 21:
+                stack.translate(0, pose.fork * 1.6F, 0);
+                return;
             case 17:
                 z = pose.rotor;
                 break;
             default:
                 return;
         }
-        float px = part == 17 ? box.pivotZ : 0;
+        // a wheel is steered about its own middle
+        float px = part == 17 ? box.pivotZ : part == 10 ? (box.b[0] + box.b[3] < 0 ? -1 : 1) * Math.abs(box.b[0] + box.b[3]) / 2 : 0;
         float pz = part == 17 ? 0 : box.pivotZ;
         stack.translate(px, box.pivotY, pz);
         if (z != 0) stack.mulPose(Vector3f.ZP.rotationDegrees(z));
@@ -197,14 +227,14 @@ public class Boxes {
         stack.translate(-px, -box.pivotY, -pz);
     }
 
-    private static void box(MatrixStack stack, IVertexBuilder out, Box box, int light, int overlay) {
+    private static void box(MatrixStack stack, IVertexBuilder out, Box box, float glow, int light, int overlay) {
         float x1 = box.b[0], y1 = box.b[1], z1 = box.b[2], x2 = box.b[3], y2 = box.b[4], z2 = box.b[5];
-        quad(stack, out, box, 0, 1, 0, light, overlay, x1, y2, z1, x2, y2, z1, x2, y2, z2, x1, y2, z2);
-        quad(stack, out, box, 0, -1, 0, light, overlay, x1, y1, z1, x2, y1, z1, x2, y1, z2, x1, y1, z2);
-        quad(stack, out, box, 0, 0, -1, light, overlay, x1, y2, z1, x2, y2, z1, x2, y1, z1, x1, y1, z1);
-        quad(stack, out, box, 0, 0, 1, light, overlay, x1, y2, z2, x2, y2, z2, x2, y1, z2, x1, y1, z2);
-        quad(stack, out, box, -1, 0, 0, light, overlay, x1, y2, z1, x1, y2, z2, x1, y1, z2, x1, y1, z1);
-        quad(stack, out, box, 1, 0, 0, light, overlay, x2, y2, z1, x2, y2, z2, x2, y1, z2, x2, y1, z1);
+        quad(stack, out, box, glow, 0, 1, 0, light, overlay, x1, y2, z1, x2, y2, z1, x2, y2, z2, x1, y2, z2);
+        quad(stack, out, box, glow, 0, -1, 0, light, overlay, x1, y1, z1, x2, y1, z1, x2, y1, z2, x1, y1, z2);
+        quad(stack, out, box, glow, 0, 0, -1, light, overlay, x1, y2, z1, x2, y2, z1, x2, y1, z1, x1, y1, z1);
+        quad(stack, out, box, glow, 0, 0, 1, light, overlay, x1, y2, z2, x2, y2, z2, x2, y1, z2, x1, y1, z2);
+        quad(stack, out, box, glow, -1, 0, 0, light, overlay, x1, y2, z1, x1, y2, z2, x1, y1, z2, x1, y1, z1);
+        quad(stack, out, box, glow, 1, 0, 0, light, overlay, x2, y2, z1, x2, y2, z2, x2, y1, z2, x2, y1, z1);
     }
 
     private static void quad(MatrixStack stack, IVertexBuilder out, Box box, float nx, float ny, float nz,
@@ -215,7 +245,7 @@ public class Boxes {
         float wide = Math.abs(p[3] - p[0]) + Math.abs(p[4] - p[1]) + Math.abs(p[5] - p[2]);
         float high = Math.abs(p[9] - p[0]) + Math.abs(p[10] - p[1]) + Math.abs(p[11] - p[2]);
         for (int i = 0; i < 4; i++) {
-            float shade = ny > 0 ? 1.08F : ny < 0 ? 0.68F : i < 2 ? 1.0F : 0.78F;
+            float shade = glow * (ny > 0 ? 1.08F : ny < 0 ? 0.68F : i < 2 ? 1.0F : 0.78F);
             out.vertex(pose, p[i * 3], p[i * 3 + 1], p[i * 3 + 2])
                     .color(Math.min(255, (int) (box.r * shade)), (int) Math.min(255, box.g * shade), (int) Math.min(255, box.bl * shade), 255)
                     .uv(i == 1 || i == 2 ? wide : 0, i > 1 ? high : 0).overlayCoords(overlay).uv2(light)

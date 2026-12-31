@@ -19,6 +19,9 @@ public class Creatures {
     public static final Map<AnomalyEntity.Kind, RegistryObject<EntityType<AnomalyEntity>>> ANOMALIES = new EnumMap<>(AnomalyEntity.Kind.class);
     public static final Map<NpcEntity.Role, RegistryObject<EntityType<NpcEntity>>> STAFF = new EnumMap<>(NpcEntity.Role.class);
 
+    public static final RegistryObject<EntityType<RocketEntity>> ROCKET = ENTITIES.register("rocket", () -> EntityType.Builder
+            .<RocketEntity>of(RocketEntity::new, EntityClassification.MISC)
+            .sized(0.4F, 0.4F).clientTrackingRange(12).updateInterval(20).build("rocket"));
     public static final Map<VehicleEntity.Model, RegistryObject<EntityType<VehicleEntity>>> VEHICLES = new EnumMap<>(VehicleEntity.Model.class);
 
     static void init() {

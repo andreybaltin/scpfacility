@@ -27,6 +27,7 @@ public class ClientSetup {
         ClientRegistry.bindTileEntityRenderer(Registry.CAMERA_TILE.get(), CameraRenderer::new);
         ClientRegistry.bindTileEntityRenderer(Registry.GARAGE_DOOR_TILE.get(), GarageDoorRenderer::new);
         Creatures.ANOMALIES.values().forEach(type -> RenderingRegistry.registerEntityRenderingHandler(type.get(), Renderers.Anomaly::new));
+        RenderingRegistry.registerEntityRenderingHandler(Creatures.ROCKET.get(), Renderers.Rocket::new);
         Creatures.VEHICLES.values().forEach(type -> RenderingRegistry.registerEntityRenderingHandler(type.get(), Renderers.Vehicle::new));
         Creatures.STAFF.values().forEach(type -> RenderingRegistry.registerEntityRenderingHandler(type.get(), Renderers.Staff::new));
         net.minecraft.client.renderer.RenderTypeLookup.setRenderLayer(

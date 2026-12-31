@@ -543,5 +543,7 @@
  "site.scpfacility.event.doors_open": "Все двери открыты",
  "site.scpfacility.event.doors_close": "Все двери закрыты",
  "site.scpfacility.event.issued": "Выдано: %s",
- "site.scpfacility.event.recontain": "Объекты возвращены в камеры"
+ "site.scpfacility.event.recontain": "Объекты возвращены в камеры",
+ "screen.scpfacility.rockets": "Ракеты: %s  (левая кнопка мыши)",
+ "entity.scpfacility.rocket": "Ракета"
 }

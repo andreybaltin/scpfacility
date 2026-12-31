@@ -39,15 +39,16 @@ say "facility doors open" 10
 say "facility doors close" 10
 say "summon tnt 0 11 -40" 20
 say "execute positioned 0 9 -60 run facility status" 3
-for v in car bus helicopter transport_plane; do say "summon scpfacility:vehicle_$v 0 13 30"; done
+for v in car bus helicopter transport_plane fighter_jet excavator forklift; do say "summon scpfacility:vehicle_$v 0 13 30"; done
 sleep 10
+say "summon scpfacility:rocket 0 30 30 {Motion:[0.0,-1.0,0.0]}" 5
 say "save-all" 10
 say "stop"
 wait $server || true
 echo '--- results ---'
 # Forge's own config watcher sometimes reads a half-written file: not ours
 grep -vE 'nightconfig|FileWatcher' server.log > clean.log
-grep -E 'system |experiment |mission [a-z]+ |refused|staff |intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
+grep -E 'rocket |system |experiment |mission [a-z]+ |refused|staff |intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
 if grep -nE 'Exception|Caught error|crash-report|Encountered an unexpected|/ERROR\].*scpfacility|Could not|Unable to summon' clean.log; then
   echo 'server log has problems'; grep -n -A25 -m3 'Exception' clean.log; exit 1
 fi
@@ -60,6 +61,7 @@ grep -qE 'system page map rows=[0-9]+ rooms=[1-9]' server.log
 grep -qE 'system page dashboard rows=[1-9]' server.log
 grep -qE 'system run test scp_999 observe: ok' server.log
 grep -qE 'experiment [a-z0-9_]+ observe done' server.log
+grep -q 'rocket exploded' server.log
 # only Class-D may be inside the cells, and the guards must have brought some there
 grep 'intruders=' server.log | tail -n 1 | grep -q 'intruders=0 '
 grep -qE 'prisoners_in_cells=[1-9]' server.log

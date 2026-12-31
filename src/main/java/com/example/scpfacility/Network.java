@@ -85,6 +85,7 @@ public class Network {
         registerKeypad();
         registerGear();
         registerSite();
+        registerVehicle();
         CHANNEL.registerMessage(0, Press.class, Press::write, Press::read, (message, context) -> {
             context.get().enqueueWork(() -> handle(message, context.get().getSender()));
             context.get().setPacketHandled(true);
@@ -227,6 +228,30 @@ public class Network {
         SitePage page = SiteSystem.page(world, at, level, section);
         page.at = new SitePage.BlockRef(terminal);
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SiteReply(page, open));
+    }
+
+    /** Client to server from the driver: 0 fire a rocket, 1 raise, 2 lower. */
+    public static class VehicleAction {
+        final int action;
+
+        VehicleAction(int action) {
+            this.action = action;
+        }
+    }
+
+    private static void registerVehicle() {
+        CHANNEL.registerMessage(11, VehicleAction.class, (message, buf) -> buf.writeByte(message.action),
+                buf -> new VehicleAction(buf.readByte()), (message, context) -> {
+                    context.get().enqueueWork(() -> {
+                        ServerPlayerEntity sender = context.get().getSender();
+                        if (sender == null || !(sender.getVehicle() instanceof VehicleEntity)) return;
+                        VehicleEntity vehicle = (VehicleEntity) sender.getVehicle();
+                        if (vehicle.getControllingPassenger() != sender) return;
+                        if (message.action == 0) vehicle.fire(sender);
+                        else vehicle.raise(message.action == 1);
+                    });
+                    context.get().setPacketHandled(true);
+                });
     }
 
     private static void registerSite() {
