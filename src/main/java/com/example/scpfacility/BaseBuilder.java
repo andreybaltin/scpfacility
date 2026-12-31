@@ -38,6 +38,8 @@ public class BaseBuilder {
     private final List<String> lines;
     private final BlockPos origin;
     private final UUID owner;
+    private int lift;
+    private static final int MIN_HEIGHT = 8;
     private int line;
     /** Cursor inside the current box. */
     private int x, y, z;
@@ -55,7 +57,13 @@ public class BaseBuilder {
         if (in == null) return false;
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
             // the gate ends up three blocks north of the builder block
-            RUNNING.put(world, new BaseBuilder(reader.lines().collect(Collectors.toList()), builderPos.offset(0, -1, -5), owner));
+            BlockPos origin = builderPos.offset(0, -1, -5);
+            // floor -1 needs solid depth; on flat worlds the whole site is raised on an earth terrace
+            int lift = Math.max(0, MIN_HEIGHT - origin.getY());
+            BaseBuilder job = new BaseBuilder(reader.lines().collect(Collectors.toList()), origin.above(lift), owner);
+            job.lift = lift;
+            RUNNING.put(world, job);
+            FacilityData.get(world).rooms.clear();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -69,9 +77,25 @@ public class BaseBuilder {
         while (job.line < job.lines.size() && System.nanoTime() < end) job.step(world);
         if (job.line >= job.lines.size()) {
             RUNNING.remove(world);
+            job.stairsUp(world);
             org.apache.logging.log4j.LogManager.getLogger(ScpFacility.ID).info("Facility built: {} steps", job.lines.size());
             ServerPlayerEntity player = world.getServer().getPlayerList().getPlayer(job.owner);
+            if (player != null && job.lift > 0) {
+                player.teleportTo(job.origin.getX() + 0.5, job.origin.getY() + 1, job.origin.getZ() - 2.5);
+            }
             if (player != null) player.displayClientMessage(new TranslationTextComponent("message.scpfacility.built"), false);
+        }
+    }
+
+    /** A raised site gets steps up to its gate. */
+    private void stairsUp(ServerWorld world) {
+        for (int k = 0; k < lift; k++) {
+            for (int dx = -5; dx <= 4; dx++) {
+                BlockPos step = origin.offset(dx, -k, 5 + k);
+                world.setBlock(step, mod("stairs_n"), 3);
+                for (int up = 1; up <= 3; up++) world.setBlock(step.above(up), Blocks.AIR.defaultBlockState(), 3);
+                for (int down = 1; down <= lift - k; down++) world.setBlock(step.below(down), Blocks.DIRT.defaultBlockState(), 2);
+            }
         }
     }
 
@@ -112,10 +136,18 @@ public class BaseBuilder {
     /** One block of a box, or one whole special object. */
     private void step(ServerWorld world) {
         String text = lines.get(line);
-        String[] p = text.split(" ", text.startsWith("T ") ? 5 : text.startsWith("C ") ? 6 : 7);
+        String[] p = text.split(" ", text.startsWith("T ") || text.startsWith("R ") ? 7 - (text.startsWith("T ") ? 2 : 0)
+                : text.startsWith("C ") ? 6 : 7);
         FacilityData data = FacilityData.get(world);
         switch (p[0]) {
             case "A": clearStep(world, p); return;
+            case "R": {
+                // "R floor x1 z1 x2 z2 name"
+                data.rooms.add(p[1] + " " + (origin.getX() + Integer.parseInt(p[2])) + " " + (origin.getZ() + Integer.parseInt(p[3])) + " "
+                        + (origin.getX() + Integer.parseInt(p[4])) + " " + (origin.getZ() + Integer.parseInt(p[5])) + " " + p[6]);
+                data.setDirty();
+                break;
+            }
             case "F": fillStep(world, p); return;
             case "D": gate(world, data, p); break;
             case "H": door(world, data, p); break;
@@ -176,7 +208,13 @@ public class BaseBuilder {
             inBox = true;
         }
         BlockPos pos = origin.offset(x, y, z);
-        if (y == 0) world.setBlock(pos.below(), Blocks.DIRT.defaultBlockState(), 18);
+        if (y == 0) {
+            world.setBlock(pos.below(), Blocks.DIRT.defaultBlockState(), 18);
+            // the terrace under a raised site
+            for (int down = 2; down <= lift + 1 && pos.getY() - down > 0; down++) {
+                world.setBlock(pos.below(down), Blocks.DIRT.defaultBlockState(), 18);
+            }
+        }
         if (!world.getBlockState(pos).isAir()) world.setBlock(pos, Blocks.AIR.defaultBlockState(), 18);
         if (++y > CLEAR_HEIGHT || pos.getY() >= 255) {
             y = 0;

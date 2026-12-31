@@ -154,5 +154,35 @@
   "sounds": [
    "scpfacility:radio_receive"
   ]
+ },
+ "voice_red": {
+  "subtitle": "subtitles.scpfacility.voice_red",
+  "sounds": [
+   "scpfacility:voice_red"
+  ]
+ },
+ "voice_evac": {
+  "subtitle": "subtitles.scpfacility.voice_evac",
+  "sounds": [
+   "scpfacility:voice_evac"
+  ]
+ },
+ "voice_yellow": {
+  "subtitle": "subtitles.scpfacility.voice_yellow",
+  "sounds": [
+   "scpfacility:voice_yellow"
+  ]
+ },
+ "test_start": {
+  "subtitle": "subtitles.scpfacility.test_start",
+  "sounds": [
+   "scpfacility:test_start"
+  ]
+ },
+ "test_end": {
+  "subtitle": "subtitles.scpfacility.test_end",
+  "sounds": [
+   "scpfacility:test_end"
+  ]
  }
 }

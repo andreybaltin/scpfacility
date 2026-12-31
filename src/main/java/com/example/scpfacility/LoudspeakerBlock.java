@@ -20,11 +20,10 @@ public class LoudspeakerBlock extends FixtureBlock {
         boolean on = data.alarm() || world.hasNeighborSignal(pos);
         boolean was = state.getValue(BlockStateProperties.LIT);
         if (on != was) world.setBlock(pos, state.setValue(BlockStateProperties.LIT, on), 2);
-        if (on && (!was || world.getGameTime() / 20 % 30 == 0)) {
-            world.playSound(null, pos, data.lockdown() ? Registry.ANNOUNCE_LOCKDOWN.get() : Registry.ANNOUNCE_ALARM.get(),
-                    SoundCategory.BLOCKS, 2.5F, 1.0F);
-        } else if (!on && was) {
-            world.playSound(null, pos, Registry.ANNOUNCE_CLEAR.get(), SoundCategory.BLOCKS, 2.5F, 1.0F);
+        // the facility's own alarm is announced by Announcer.alarm; a redstone signal speaks here
+        boolean wired = !data.alarm() && world.hasNeighborSignal(pos);
+        if (wired && (!was || world.getGameTime() / 20 % 30 == 0)) {
+            world.playSound(null, pos, Registry.ANNOUNCE_ALARM.get(), SoundCategory.BLOCKS, 2.5F, 1.0F);
         }
         world.getBlockTicks().scheduleTick(pos, this, 20);
     }

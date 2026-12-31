@@ -21,21 +21,25 @@ wait_for 'Facility built' 600
 sleep 30
 say "execute if entity @e[type=scpfacility:npc_guard]"
 sleep 120
-say "execute positioned 0 4 -60 run facility status" 30
-say "execute positioned 0 4 -60 run facility status" 3
-say "execute positioned 0 4 -60 run facility mission patrol" 100
-say "execute positioned 0 4 -60 run facility mission recon" 250
-for a in quartz_crab lantern_wisp magnet_knot ink_slug spring_hopper moss_giant frost_shade; do say "summon scpfacility:$a -40 4 -95"; done
+say "execute positioned 0 9 -60 run facility status" 30
+say "execute positioned 0 9 -60 run facility status" 3
+say "execute positioned 0 9 -60 run facility mission patrol" 100
+say "execute positioned 0 9 -60 run facility mission recon" 250
+# the facility system: pages and actions, and one experiment
+for p in dashboard map map:2 map:-1 database database:scp_173 labs security doors reactor medical mtf armory missions stats log o5; do say "facility system $p"; done
+say "execute positioned 0 9 -60 run facility run test scp_999 observe" 120
+say "execute positioned 0 9 -60 run facility system log" 3
+for a in quartz_crab lantern_wisp magnet_knot ink_slug spring_hopper moss_giant frost_shade; do say "summon scpfacility:$a -40 9 -95"; done
 sleep 60
 say "facility alarm on" 30
 say "facility lockdown on" 90
-say "execute positioned 0 4 -60 run facility status" 3
+say "execute positioned 0 9 -60 run facility status" 3
 say "facility lockdown off"
 say "facility doors open" 10
 say "facility doors close" 10
-say "summon tnt 0 6 -40" 20
-say "execute positioned 0 4 -60 run facility status" 3
-for v in car bus helicopter transport_plane; do say "summon scpfacility:vehicle_$v 0 8 30"; done
+say "summon tnt 0 11 -40" 20
+say "execute positioned 0 9 -60 run facility status" 3
+for v in car bus helicopter transport_plane; do say "summon scpfacility:vehicle_$v 0 13 30"; done
 sleep 10
 say "save-all" 10
 say "stop"
@@ -43,7 +47,7 @@ wait $server || true
 echo '--- results ---'
 # Forge's own config watcher sometimes reads a half-written file: not ours
 grep -vE 'nightconfig|FileWatcher' server.log > clean.log
-grep -E 'mission [a-z]+ |refused|staff |intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
+grep -E 'system |experiment |mission [a-z]+ |refused|staff |intruders=|Facility built|Test passed|Test failed|Unknown|Incorrect' server.log || true
 if grep -nE 'Exception|Caught error|crash-report|Encountered an unexpected|/ERROR\].*scpfacility|Could not|Unable to summon' clean.log; then
   echo 'server log has problems'; grep -n -A25 -m3 'Exception' clean.log; exit 1
 fi
@@ -51,6 +55,11 @@ grep -q 'Test passed' server.log
 # teams leave on missions and come back
 grep -qE 'mission patrol (done|failed)' server.log
 grep -qE 'mission recon (done|failed)' server.log
+# the terminal answers and the experiment runs to its end
+grep -qE 'system page map rows=[0-9]+ rooms=[1-9]' server.log
+grep -qE 'system page dashboard rows=[1-9]' server.log
+grep -qE 'system run test scp_999 observe: ok' server.log
+grep -qE 'experiment [a-z0-9_]+ observe done' server.log
 # only Class-D may be inside the cells, and the guards must have brought some there
 grep 'intruders=' server.log | tail -n 1 | grep -q 'intruders=0 '
 grep -qE 'prisoners_in_cells=[1-9]' server.log

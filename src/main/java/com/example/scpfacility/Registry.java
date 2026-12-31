@@ -114,7 +114,8 @@ public class Registry {
     private static final java.util.Map<String, RegistryObject<SoundEvent>> VOICES = new java.util.HashMap<>();
     static {
         for (String name : new String[]{"voice_hour6", "voice_hour7", "voice_hour8", "voice_hour12", "voice_hour13", "voice_hour18",
-                "voice_hour19", "voice_hour22", "mission_start", "mission_done", "mission_failed", "empty", "radio_send", "radio_receive"}) {
+                "voice_hour19", "voice_hour22", "mission_start", "mission_done", "mission_failed", "empty", "radio_send", "radio_receive",
+                "voice_red", "voice_evac", "voice_yellow", "test_start", "test_end"}) {
             VOICES.put(name, sound(name));
         }
     }
@@ -137,6 +138,12 @@ public class Registry {
         ITEMS.register("baton", () -> new SwordItem(ItemTier.IRON, 2, -2.0F, new Item.Properties().tab(TAB)));
         ITEMS.register("wrench", () -> new SwordItem(ItemTier.STONE, 2, -2.6F, new Item.Properties().tab(TAB)));
 
+        for (String part : new String[]{"part_magazine", "part_shell", "part_hand"}) {
+            ITEMS.register(part, () -> new Item(new Item.Properties()));
+        }
+        ITEMS.register("tablet", () -> new TabletItem(new Item.Properties().tab(TAB).stacksTo(1)));
+        block("site_terminal", new TerminalBlock(metal().noOcclusion().lightLevel(s -> 7)));
+        block("stairs_n", new net.minecraft.block.StairsBlock(net.minecraft.block.Blocks.STONE::defaultBlockState, metal()));
         ITEMS.register("radio", () -> new RadioItem(new Item.Properties().tab(TAB).stacksTo(1)));
 
         Terrain.init();

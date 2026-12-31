@@ -77,13 +77,14 @@ public class Network {
         return player.distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5) <= 64 && player.getLevel().hasChunkAt(at);
     }
 
-    private static final String VERSION = "4";
+    private static final String VERSION = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ScpFacility.ID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     public static void register() {
         registerKeypad();
         registerGear();
+        registerSite();
         CHANNEL.registerMessage(0, Press.class, Press::write, Press::read, (message, context) -> {
             context.get().enqueueWork(() -> handle(message, context.get().getSender()));
             context.get().setPacketHandled(true);
@@ -181,6 +182,74 @@ public class Network {
                         ServerPlayerEntity sender = context.get().getSender();
                         if (sender != null) Radio.handle(sender, message.call, message.text);
                     });
+                    context.get().setPacketHandled(true);
+                });
+    }
+
+    /** Client to server: show a section, or run a command and show it again. */
+    public static class SiteRequest {
+        final long terminal;
+        final String section, command;
+
+        SiteRequest(long terminal, String section, String command) {
+            this.terminal = terminal;
+            this.section = section;
+            this.command = command;
+        }
+    }
+
+    /** Server to client: a page of the facility system. */
+    public static class SiteReply {
+        final SitePage page;
+        final boolean open;
+
+        SiteReply(SitePage page, boolean open) {
+            this.page = page;
+            this.open = open;
+        }
+    }
+
+    /** Checks that the player really is at the terminal or holds the tablet, then answers. */
+    static void sendPage(ServerPlayerEntity player, long terminal, String section, String command, boolean open) {
+        ServerWorld world = player.getLevel();
+        BlockPos at = terminal == 0 ? player.blockPosition() : BlockPos.of(terminal);
+        boolean allowed = terminal == 0
+                ? player.getMainHandItem().getItem() instanceof TabletItem || player.getOffhandItem().getItem() instanceof TabletItem
+                : near(player, at) && world.getBlockState(at).getBlock() instanceof TerminalBlock;
+        if (!allowed) return;
+        int level = Cards.level(player);
+        if (!command.isEmpty()) {
+            net.minecraft.util.text.ITextComponent problem = SiteSystem.act(world, at, player, level, command);
+            if (problem != null) player.displayClientMessage(problem, false);
+            // the camera view takes over the screen
+            if (command.startsWith("camera ")) return;
+        }
+        SitePage page = SiteSystem.page(world, at, level, section);
+        page.at = new SitePage.BlockRef(terminal);
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SiteReply(page, open));
+    }
+
+    private static void registerSite() {
+        CHANNEL.registerMessage(9, SiteRequest.class, (message, buf) -> {
+                    buf.writeLong(message.terminal);
+                    buf.writeUtf(message.section, 64);
+                    buf.writeUtf(message.command, 128);
+                }, buf -> new SiteRequest(buf.readLong(), buf.readUtf(64), buf.readUtf(128)), (message, context) -> {
+                    context.get().enqueueWork(() -> {
+                        ServerPlayerEntity sender = context.get().getSender();
+                        if (sender != null) sendPage(sender, message.terminal, message.section, message.command, false);
+                    });
+                    context.get().setPacketHandled(true);
+                });
+        CHANNEL.registerMessage(10, SiteReply.class, (message, buf) -> {
+                    buf.writeBoolean(message.open);
+                    message.page.write(buf);
+                }, buf -> {
+                    boolean open = buf.readBoolean();
+                    return new SiteReply(SitePage.read(buf), open);
+                }, (message, context) -> {
+                    context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                            () -> () -> SiteScreen.receive(message.page, message.open)));
                     context.get().setPacketHandled(true);
                 });
     }

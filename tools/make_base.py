@@ -302,6 +302,73 @@ for i in range(5): add(f'N npc_scientist {-56+i*8} 1 {mid(5)}')
 for i in range(6): add(f'N npc_mtf {-70+i*3} 1 {mid(3)}')
 for i in range(2): add(f'N npc_medic {8+i*4} 1 {mid(3)}')
 for i in range(3): add(f'N npc_engineer {44+i*4} 1 {mid(2)}')
+# ---- map of rooms: "R floor x1 z1 x2 z2 name"
+for r,row in enumerate(PLAN_ROWS):
+    z1=NZ+1+r*STEP
+    if r==0:
+        for n in range(16):
+            a=XW[n//2] if n<8 else XE[(n-8)//2]
+            left=a+(n%2)*9; add(f'R 1 {left} {z1} {left+(9 if n%2==0 else 10)} {z1+DEPTH} {TITLES[n]}')
+    else:
+        slots=[(XW[i],XW[i+1]) for i in range(4)]+[(XE[i],XE[i+1]) for i in range(4)]
+        rr=['cells',None,None,None]+row[1:] if r==1 else list(row)
+        if r==5: rr=rr[:2]+[('ПУНКТ УПРАВЛЕНИЯ',4,'command','x'),None]+rr[4:]; slots[2]=(-42,-4); slots[6]=(42,80)
+        for i,(a,b) in enumerate(slots):
+            spec=rr[i] if i<len(rr) else None
+            if spec=='cells': add(f'R 1 {a} {z1} {a+76} {z1+DEPTH} Камеры D-класса')
+            elif spec: add(f'R 1 {a} {z1} {b} {z1+DEPTH} {spec[0]}')
+# ---- extra floors: built like the rows of the ground floor, then moved up or down
+def shift(line,dy):
+    p=line.split(' ')
+    at={'F':(3,6),'B':(4,),'C':(2,),'S':(2,),'K':(2,),'T':(2,),'D':(4,),'H':(4,),'G':(4,),'N':(3,),'J':(3,)}.get(p[0],())
+    for i in at: p[i]=str(int(p[i])+dy)
+    return ' '.join(p)
+def level(dy,number,rows):
+    start=len(OUT)
+    z_first=NZ+1+rows[0][0]*STEP; z_last=NZ+1+rows[-1][0]*STEP+DEPTH+CORR
+    F('floor',-43,0,z_first-1,43,0,z_last+1)
+    if dy<0: F('air',-42,1,z_first,42,5,z_last)
+    for x1,z1,x2,z2 in [(-43,z_first-1,43,z_first-1),(-43,z_last+1,43,z_last+1),(-43,z_first-1,-43,z_last+1),(43,z_first-1,43,z_last+1)]:
+        F('wall_concrete',x1,1,z1,x2,H if dy>0 else H-1,z2)
+    top=H+1 if dy>0 else H
+    if dy>0: F('roof',-43,top,z_first-1,43,top,z_last+1)
+    for r,specs in rows:
+        z1=NZ+1+r*STEP; z2=z1+DEPTH-1; wall=z2+1; c1=wall+1; c2=c1+CORR-1
+        high=H if dy>0 else H-1
+        F('floor_steel',-42,0,c1,42,0,c2)
+        for (a,b),(name,lv,kind,mat) in zip([(-42,-23),(-23,-4),(4,23),(23,42)],specs):
+            mid=(a+b)//2
+            for wx in (a,b): F(mat,wx,1,z1,wx,high,wall)
+            F(mat,a,1,wall,b,high,wall); F(mat,a,1,z1-1,b,high,z1-1)
+            door(mid,wall,lv,name,False); furnish(kind,a+1,z1,b-1,z2); stations(kind,a+1,z1,b-1,z2); side(a+1,z1,b-1,z2,*SIDES.get(kind,((),())))
+            for x in range(a+4,b-2,6):
+                for z in (z1+3,z1+10): B('ceiling_panel','down',x,high,z)
+            add(f'T {mid+2} 2 {c1} {name}|Допуск {lv}'); add(f'C {a+2} {high} {z2} north {name}'); add(f'R {number} {a} {z1} {b} {z1+DEPTH} {name}')
+        for x in range(-38,40,8): B('ceiling_panel','down',x,high,c1+2)
+        for z in range(z1+4,c2,8): B('ceiling_panel','down',0,high,z)
+        add(f'S -20 4 {c1} south'); B('loudspeaker','south',-17,4,c1); add(f'B waypoint_patrol north -24 1 {c1+2}'); add(f'B waypoint_patrol north 24 1 {c1+2}')
+        add(f'C -41 {high} {c1+2} east Этаж {number}: коридор')
+    for i in range(start,len(OUT)): OUT[i]=shift(OUT[i],dy)
+level(H+1,2,[(2,[('Аналитический отдел',3,'office','wall_panel'),('Узел связи',3,'server','wall_panel_dark'),('Кабинет директора',4,'office','wall_red'),('Архив 2',3,'office','wall_panel')]),
+             (3,[('Комната отдыха 2',1,'living','wall_panel'),('Буфет',1,'canteen','wall_panel'),('Лаборатория 4',3,'lab','wall_white'),('Лазарет 2',2,'med','wall_white')])])
+level(-6,-1,[(2,[('Аварийный реактор',4,'power','wall_hazard'),('Подземный склад',3,'store','wall_concrete'),('Бункер-укрытие',1,'living','wall_concrete'),('Серверный бункер',4,'server','wall_panel_dark')]),
+              (3,[('Арсенал МОГ',4,'armory','wall_panel_dark'),('Казарма глубокого резерва',4,'barracks','wall_panel_dark'),('Химическое хранилище',3,'chem','wall_hazard'),('Лаборатория Кетер',5,'lab','wall_red')])])
+# ---- stairs in the central corridor: up on the west side, down on the east side
+a=NZ+1+3*STEP+DEPTH+3
+F('air',-3,H+1,a-6,-2,H+1,a-2)
+for k in range(1,H+2): F('stairs_n',-3,k,a-(k-1),-2,k,a-(k-1))
+b=a-12
+F('air',2,0,b+1,3,0,b+5)
+for k in range(1,6):
+    F('stairs_n',2,-k,b+k,3,-k,b+k)
+# openings from the central corridor into the extra floors are the corridors themselves
+add(f'B waypoint_patrol north 0 {H+2} {a-8}'); add(f'B waypoint_patrol north 0 -5 {b+8}')
+add(f'T -1 2 {a+2} ЛЕСТНИЦА|на 2 этаж'); add(f'T 1 2 {b-2} ЛЕСТНИЦА|на -1 этаж')
+# people who work on the other floors
+for row,y,roles in [(2,H+2,('scientist','scientist','guard','engineer')),(3,H+2,('scientist','medic','scientist','guard')),
+                    (2,-5,('mtf','guard','engineer','mechanic')),(3,-5,('mtf','mtf','scientist','scientist'))]:
+    for i,role in enumerate(roles): add(f'N npc_{role} {-33+i*21} {y} {NZ+1+row*STEP+DEPTH+3}')
+for k in range(2): add(f'B site_terminal south {-30+k*14} 1 {NZ+1+5*STEP+12}')
 open('src/main/resources/data/scpfacility/base.txt','w').write('\n'.join(OUT)+'\n')
 
 from PIL import Image,ImageDraw

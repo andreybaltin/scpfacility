@@ -96,6 +96,8 @@ public class NpcEntity extends CreatureEntity {
     long orderUntil;
     /** Number of the mission this person is gathering for, 0 if none. */
     int mission;
+    /** True while taking part in a test; the only time a prisoner follows an order. */
+    boolean experiment;
 
     boolean testing() {
         return level.getGameTime() < testUntil;

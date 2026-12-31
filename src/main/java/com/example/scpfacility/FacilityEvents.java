@@ -52,7 +52,11 @@ public class FacilityEvents {
     @SubscribeEvent
     public static void onMissions(TickEvent.WorldTickEvent event) {
         if (event.phase == TickEvent.Phase.END && event.world instanceof ServerWorld && event.world.getGameTime() % 20 == 0) {
+            FacilityData.get((ServerWorld) event.world).clock(event.world.getDayTime());
             Missions.tick((ServerWorld) event.world);
+            Announcer.alarm((ServerWorld) event.world);
+            Experiments.tick((ServerWorld) event.world);
+            Plant.tick((ServerWorld) event.world);
         }
     }
 

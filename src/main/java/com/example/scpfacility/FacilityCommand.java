@@ -47,6 +47,12 @@ public class FacilityCommand {
                     }
                     return 0;
                 })))
+                .then(Commands.literal("system").then(Commands.argument("section",
+                        com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> site(c.getSource(),
+                        com.mojang.brigadier.arguments.StringArgumentType.getString(c, "section"), ""))))
+                .then(Commands.literal("run").then(Commands.argument("command",
+                        com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> site(c.getSource(), "",
+                        com.mojang.brigadier.arguments.StringArgumentType.getString(c, "command")))))
                 .then(Commands.literal("status").executes(c -> report(c.getSource()))));
     }
 
@@ -61,6 +67,26 @@ public class FacilityCommand {
                     action.accept(c.getSource().getLevel(), false);
                     return report(c.getSource());
                 }));
+    }
+
+    /** The facility system from the console or a command: run one action, or print a section. */
+    private static int site(CommandSource source, String section, String command) {
+        net.minecraft.util.math.BlockPos at = new net.minecraft.util.math.BlockPos(source.getPosition());
+        net.minecraft.entity.player.ServerPlayerEntity player = source.getEntity() instanceof net.minecraft.entity.player.ServerPlayerEntity
+                ? (net.minecraft.entity.player.ServerPlayerEntity) source.getEntity() : null;
+        org.apache.logging.log4j.Logger log = org.apache.logging.log4j.LogManager.getLogger(ScpFacility.ID);
+        if (!command.isEmpty()) {
+            net.minecraft.util.text.ITextComponent problem = SiteSystem.act(source.getLevel(), at, player, 5, command);
+            log.info("system run {}: {}", command, problem == null ? "ok" : problem.getString());
+            if (problem != null) source.sendFailure(problem);
+            return problem == null ? 1 : 0;
+        }
+        SitePage page = SiteSystem.page(source.getLevel(), at, 5, section);
+        log.info("system page {} rows={} rooms={} dots={}", page.section, page.rows.size(), page.rooms.size(), page.dots.size());
+        for (SitePage.Row row : page.rows) {
+            source.sendSuccess(new StringTextComponent("").append(row.text).append(" ").append(row.value), false);
+        }
+        return page.rows.size();
     }
 
     private static int report(CommandSource source) {

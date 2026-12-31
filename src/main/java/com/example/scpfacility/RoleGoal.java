@@ -55,7 +55,8 @@ public class RoleGoal extends Goal {
             }
         }
         npc.working = false;
-        if (npc.role() != NpcEntity.Role.CLASS_D && world.getGameTime() < npc.orderUntil) {
+        if (world.getGameTime() >= npc.orderUntil) npc.experiment = false;
+        if ((npc.role() != NpcEntity.Role.CLASS_D || npc.experiment) && world.getGameTime() < npc.orderUntil) {
             order(data);
             return;
         }
@@ -321,7 +322,7 @@ public class RoleGoal extends Goal {
         npc.stand();
         npc.chat = 0;
         npc.station = null;
-        npc.task(npc.mission != 0 ? "mission" : "order");
+        npc.task(npc.experiment ? "test" : npc.mission != 0 ? "mission" : "order");
         if (!close(npc.orderPos, 4)) travel(data, npc.orderPos, 1.1);
         else wander(npc.orderPos, 2);
     }

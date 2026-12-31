@@ -5205,3 +5205,1050 @@ N npc_medic 12 1 -73
 N npc_engineer 44 1 -96
 N npc_engineer 48 1 -96
 N npc_engineer 52 1 -96
+R 1 -80 -161 -71 -145 SCP-173
+R 1 -71 -161 -61 -145 SCP-049
+R 1 -61 -161 -52 -145 SCP-096
+R 1 -52 -161 -42 -145 SCP-106
+R 1 -42 -161 -33 -145 SCP-682
+R 1 -33 -161 -23 -145 SCP-939
+R 1 -23 -161 -14 -145 SCP-999
+R 1 -14 -161 -4 -145 Кварцевый краб
+R 1 4 -161 13 -145 Огонёк
+R 1 13 -161 23 -145 Магнит. клубок
+R 1 23 -161 32 -145 Черн. слизень
+R 1 32 -161 42 -145 Прыгун
+R 1 42 -161 51 -145 Мшистый великан
+R 1 51 -161 61 -145 Инеевая тень
+R 1 61 -161 70 -145 Тёплый камень
+R 1 70 -161 80 -145 Стекл. олень
+R 1 -80 -138 -4 -122 Камеры D-класса
+R 1 4 -138 23 -122 Лаборатория 1
+R 1 23 -138 42 -122 Лаборатория 2
+R 1 42 -138 61 -122 Архив
+R 1 61 -138 80 -122 Секретный блок
+R 1 -80 -115 -61 -99 Центр управления
+R 1 -61 -115 -42 -99 Серверная
+R 1 -42 -115 -23 -99 Администрация
+R 1 -23 -115 -4 -99 Офисы
+R 1 4 -115 23 -99 Реактор
+R 1 23 -115 42 -99 Генераторы
+R 1 42 -115 61 -99 Мастерская
+R 1 61 -115 80 -99 Склад материалов
+R 1 -80 -92 -61 -76 Казармы МОГ
+R 1 -61 -92 -42 -76 Оружейная
+R 1 -42 -92 -23 -76 Охрана
+R 1 -23 -92 -4 -76 Комната отдыха
+R 1 4 -92 23 -76 Медблок
+R 1 23 -92 42 -76 Изолятор
+R 1 42 -92 61 -76 Химзона
+R 1 61 -92 80 -76 Лаборатория 3
+R 1 -80 -69 -61 -53 Жилой блок 1
+R 1 -61 -69 -42 -53 Жилой блок 2
+R 1 -42 -69 -23 -53 Столовая
+R 1 -23 -69 -4 -53 Учебный класс
+R 1 4 -69 23 -53 Склад A
+R 1 23 -69 42 -53 Склад B
+R 1 42 -69 61 -53 Тех. площадка
+R 1 61 -69 80 -53 Укрытие
+R 1 -80 -46 -61 -30 Приёмная
+R 1 -61 -46 -42 -30 Пост охраны
+R 1 -42 -46 -4 -30 ПУНКТ УПРАВЛЕНИЯ
+R 1 4 -46 23 -30 Служебный блок
+R 1 23 -46 42 -30 Уборка
+R 1 42 -46 80 -30 Гараж
+F floor -43 7 -116 43 7 -70
+F wall_concrete -43 8 -116 43 13 -116
+F wall_concrete -43 8 -70 43 13 -70
+F wall_concrete -43 8 -116 -43 13 -70
+F wall_concrete 43 8 -116 43 13 -70
+F roof -43 14 -116 43 14 -70
+F floor_steel -42 7 -98 42 7 -94
+F wall_panel -42 8 -115 -42 13 -99
+F wall_panel -23 8 -115 -23 13 -99
+F wall_panel -42 8 -99 -23 13 -99
+F wall_panel -42 8 -116 -23 13 -116
+F air -33 8 -99 -33 9 -99
+H south 3 -33 8 -99 Аналитический отдел
+B office_table south -40 8 -114
+B office_table south -36 8 -114
+B office_table south -32 8 -114
+B office_table south -28 8 -114
+B computer south -40 9 -114
+B computer south -36 9 -114
+B computer south -32 9 -114
+B computer south -28 9 -114
+B office_chair north -40 8 -113
+B office_chair north -36 8 -113
+B office_chair north -32 8 -113
+B office_chair north -28 8 -113
+B office_table south -40 8 -109
+B office_table south -36 8 -109
+B office_table south -32 8 -109
+B office_table south -28 8 -109
+B computer south -40 9 -109
+B computer south -36 9 -109
+B computer south -32 9 -109
+B computer south -28 9 -109
+B office_chair north -40 8 -108
+B office_chair north -36 8 -108
+B office_chair north -32 8 -108
+B office_chair north -28 8 -108
+B office_table south -40 8 -104
+B office_table south -36 8 -104
+B office_table south -32 8 -104
+B office_table south -28 8 -104
+B computer south -40 9 -104
+B computer south -36 9 -104
+B computer south -32 9 -104
+B computer south -28 9 -104
+B office_chair north -40 8 -103
+B office_chair north -36 8 -103
+B office_chair north -32 8 -103
+B office_chair north -28 8 -103
+B filing_cabinet south -40 8 -115
+B filing_cabinet south -38 8 -115
+B filing_cabinet south -36 8 -115
+B filing_cabinet south -34 8 -115
+B filing_cabinet south -32 8 -115
+B filing_cabinet south -30 8 -115
+B filing_cabinet south -28 8 -115
+B filing_cabinet south -26 8 -115
+J scientist -40 8 -113
+J scientist -36 8 -113
+J scientist -32 8 -113
+J scientist -28 8 -113
+J scientist -40 8 -108
+J scientist -32 8 -108
+B notice_board east -41 10 -113
+B water_cooler east -41 8 -111
+B potted_plant east -41 8 -109
+B archive_shelf east -41 8 -107
+B archive_shelf east -41 8 -105
+B trash_bin east -41 8 -103
+B wall_clock west -24 10 -113
+B potted_plant west -24 8 -111
+B bench west -24 8 -109
+B whiteboard west -24 10 -107
+B water_cooler west -24 8 -105
+B ceiling_panel down -38 13 -112
+B ceiling_panel down -38 13 -105
+B ceiling_panel down -32 13 -112
+B ceiling_panel down -32 13 -105
+B ceiling_panel down -26 13 -112
+B ceiling_panel down -26 13 -105
+T -31 9 -98 Аналитический отдел|Допуск 3
+C -40 13 -100 north Аналитический отдел
+R 2 -42 -115 -23 -99 Аналитический отдел
+F wall_panel_dark -23 8 -115 -23 13 -99
+F wall_panel_dark -4 8 -115 -4 13 -99
+F wall_panel_dark -23 8 -99 -4 13 -99
+F wall_panel_dark -23 8 -116 -4 13 -116
+F air -14 8 -99 -14 9 -99
+H south 3 -14 8 -99 Узел связи
+B server_rack south -21 8 -114
+B server_rack south -19 8 -114
+B server_rack south -17 8 -114
+B server_rack south -15 8 -114
+B server_rack south -13 8 -114
+B server_rack south -11 8 -114
+B server_rack south -9 8 -114
+B server_rack south -7 8 -114
+B server_rack south -21 8 -110
+B server_rack south -19 8 -110
+B server_rack south -17 8 -110
+B server_rack south -15 8 -110
+B server_rack south -13 8 -110
+B server_rack south -11 8 -110
+B server_rack south -9 8 -110
+B server_rack south -7 8 -110
+B server_rack south -21 8 -106
+B server_rack south -19 8 -106
+B server_rack south -17 8 -106
+B server_rack south -15 8 -106
+B server_rack south -13 8 -106
+B server_rack south -11 8 -106
+B server_rack south -9 8 -106
+B server_rack south -7 8 -106
+J engineer -21 8 -113
+J scientist -19 8 -109
+B fire_cabinet east -22 10 -113
+B trash_bin east -22 8 -111
+B wall_clock west -5 10 -113
+B water_cooler west -5 8 -111
+B ceiling_panel down -19 13 -112
+B ceiling_panel down -19 13 -105
+B ceiling_panel down -13 13 -112
+B ceiling_panel down -13 13 -105
+B ceiling_panel down -7 13 -112
+B ceiling_panel down -7 13 -105
+T -12 9 -98 Узел связи|Допуск 3
+C -21 13 -100 north Узел связи
+R 2 -23 -115 -4 -99 Узел связи
+F wall_red 4 8 -115 4 13 -99
+F wall_red 23 8 -115 23 13 -99
+F wall_red 4 8 -99 23 13 -99
+F wall_red 4 8 -116 23 13 -116
+F air 13 8 -99 13 9 -99
+H south 4 13 8 -99 Кабинет директора
+B office_table south 6 8 -114
+B office_table south 10 8 -114
+B office_table south 14 8 -114
+B office_table south 18 8 -114
+B computer south 6 9 -114
+B computer south 10 9 -114
+B computer south 14 9 -114
+B computer south 18 9 -114
+B office_chair north 6 8 -113
+B office_chair north 10 8 -113
+B office_chair north 14 8 -113
+B office_chair north 18 8 -113
+B office_table south 6 8 -109
+B office_table south 10 8 -109
+B office_table south 14 8 -109
+B office_table south 18 8 -109
+B computer south 6 9 -109
+B computer south 10 9 -109
+B computer south 14 9 -109
+B computer south 18 9 -109
+B office_chair north 6 8 -108
+B office_chair north 10 8 -108
+B office_chair north 14 8 -108
+B office_chair north 18 8 -108
+B office_table south 6 8 -104
+B office_table south 10 8 -104
+B office_table south 14 8 -104
+B office_table south 18 8 -104
+B computer south 6 9 -104
+B computer south 10 9 -104
+B computer south 14 9 -104
+B computer south 18 9 -104
+B office_chair north 6 8 -103
+B office_chair north 10 8 -103
+B office_chair north 14 8 -103
+B office_chair north 18 8 -103
+B filing_cabinet south 6 8 -115
+B filing_cabinet south 8 8 -115
+B filing_cabinet south 10 8 -115
+B filing_cabinet south 12 8 -115
+B filing_cabinet south 14 8 -115
+B filing_cabinet south 16 8 -115
+B filing_cabinet south 18 8 -115
+B filing_cabinet south 20 8 -115
+J scientist 6 8 -113
+J scientist 10 8 -113
+J scientist 14 8 -113
+J scientist 18 8 -113
+J scientist 6 8 -108
+J scientist 14 8 -108
+B notice_board east 5 10 -113
+B water_cooler east 5 8 -111
+B potted_plant east 5 8 -109
+B archive_shelf east 5 8 -107
+B archive_shelf east 5 8 -105
+B trash_bin east 5 8 -103
+B wall_clock west 22 10 -113
+B potted_plant west 22 8 -111
+B bench west 22 8 -109
+B whiteboard west 22 10 -107
+B water_cooler west 22 8 -105
+B ceiling_panel down 8 13 -112
+B ceiling_panel down 8 13 -105
+B ceiling_panel down 14 13 -112
+B ceiling_panel down 14 13 -105
+B ceiling_panel down 20 13 -112
+B ceiling_panel down 20 13 -105
+T 15 9 -98 Кабинет директора|Допуск 4
+C 6 13 -100 north Кабинет директора
+R 2 4 -115 23 -99 Кабинет директора
+F wall_panel 23 8 -115 23 13 -99
+F wall_panel 42 8 -115 42 13 -99
+F wall_panel 23 8 -99 42 13 -99
+F wall_panel 23 8 -116 42 13 -116
+F air 32 8 -99 32 9 -99
+H south 3 32 8 -99 Архив 2
+B office_table south 25 8 -114
+B office_table south 29 8 -114
+B office_table south 33 8 -114
+B office_table south 37 8 -114
+B computer south 25 9 -114
+B computer south 29 9 -114
+B computer south 33 9 -114
+B computer south 37 9 -114
+B office_chair north 25 8 -113
+B office_chair north 29 8 -113
+B office_chair north 33 8 -113
+B office_chair north 37 8 -113
+B office_table south 25 8 -109
+B office_table south 29 8 -109
+B office_table south 33 8 -109
+B office_table south 37 8 -109
+B computer south 25 9 -109
+B computer south 29 9 -109
+B computer south 33 9 -109
+B computer south 37 9 -109
+B office_chair north 25 8 -108
+B office_chair north 29 8 -108
+B office_chair north 33 8 -108
+B office_chair north 37 8 -108
+B office_table south 25 8 -104
+B office_table south 29 8 -104
+B office_table south 33 8 -104
+B office_table south 37 8 -104
+B computer south 25 9 -104
+B computer south 29 9 -104
+B computer south 33 9 -104
+B computer south 37 9 -104
+B office_chair north 25 8 -103
+B office_chair north 29 8 -103
+B office_chair north 33 8 -103
+B office_chair north 37 8 -103
+B filing_cabinet south 25 8 -115
+B filing_cabinet south 27 8 -115
+B filing_cabinet south 29 8 -115
+B filing_cabinet south 31 8 -115
+B filing_cabinet south 33 8 -115
+B filing_cabinet south 35 8 -115
+B filing_cabinet south 37 8 -115
+B filing_cabinet south 39 8 -115
+J scientist 25 8 -113
+J scientist 29 8 -113
+J scientist 33 8 -113
+J scientist 37 8 -113
+J scientist 25 8 -108
+J scientist 33 8 -108
+B notice_board east 24 10 -113
+B water_cooler east 24 8 -111
+B potted_plant east 24 8 -109
+B archive_shelf east 24 8 -107
+B archive_shelf east 24 8 -105
+B trash_bin east 24 8 -103
+B wall_clock west 41 10 -113
+B potted_plant west 41 8 -111
+B bench west 41 8 -109
+B whiteboard west 41 10 -107
+B water_cooler west 41 8 -105
+B ceiling_panel down 27 13 -112
+B ceiling_panel down 27 13 -105
+B ceiling_panel down 33 13 -112
+B ceiling_panel down 33 13 -105
+B ceiling_panel down 39 13 -112
+B ceiling_panel down 39 13 -105
+T 34 9 -98 Архив 2|Допуск 3
+C 25 13 -100 north Архив 2
+R 2 23 -115 42 -99 Архив 2
+B ceiling_panel down -38 13 -96
+B ceiling_panel down -30 13 -96
+B ceiling_panel down -22 13 -96
+B ceiling_panel down -14 13 -96
+B ceiling_panel down -6 13 -96
+B ceiling_panel down 2 13 -96
+B ceiling_panel down 10 13 -96
+B ceiling_panel down 18 13 -96
+B ceiling_panel down 26 13 -96
+B ceiling_panel down 34 13 -96
+B ceiling_panel down 0 13 -111
+B ceiling_panel down 0 13 -103
+B ceiling_panel down 0 13 -95
+S -20 11 -98 south
+B loudspeaker south -17 11 -98
+B waypoint_patrol north -24 8 -96
+B waypoint_patrol north 24 8 -96
+C -41 13 -96 east Этаж 2: коридор
+F floor_steel -42 7 -75 42 7 -71
+F wall_panel -42 8 -92 -42 13 -76
+F wall_panel -23 8 -92 -23 13 -76
+F wall_panel -42 8 -76 -23 13 -76
+F wall_panel -42 8 -93 -23 13 -93
+F air -33 8 -76 -33 9 -76
+H south 1 -33 8 -76 Комната отдыха 2
+B bunk_bed north -40 8 -91
+B bunk_bed north -37 8 -91
+B sofa south -34 8 -92
+B bunk_bed north -31 8 -91
+B bunk_bed north -28 8 -91
+B sofa south -25 8 -92
+B bunk_bed north -40 8 -86
+B bunk_bed north -37 8 -86
+B sofa south -34 8 -87
+B bunk_bed north -31 8 -86
+B bunk_bed north -28 8 -86
+B sofa south -25 8 -87
+B office_table south -40 8 -82
+B office_table south -36 8 -82
+B office_table south -32 8 -82
+B office_table south -28 8 -82
+B office_chair north -40 8 -81
+B office_chair north -36 8 -81
+B office_chair north -32 8 -81
+B office_chair north -28 8 -81
+J rec -39 8 -89
+J rec -36 8 -89
+J rec -33 8 -89
+J rec -30 8 -89
+J rec -27 8 -89
+J rec -39 8 -84
+J rec -36 8 -84
+J rec -33 8 -84
+J rec -30 8 -84
+J rec -27 8 -84
+B potted_plant east -41 8 -90
+B vending_machine east -41 8 -88
+B bench east -41 8 -86
+B notice_board east -41 10 -84
+B water_cooler east -41 8 -82
+B wall_clock west -24 10 -90
+B bench west -24 8 -88
+B potted_plant west -24 8 -86
+B trash_bin west -24 8 -84
+B ceiling_panel down -38 13 -89
+B ceiling_panel down -38 13 -82
+B ceiling_panel down -32 13 -89
+B ceiling_panel down -32 13 -82
+B ceiling_panel down -26 13 -89
+B ceiling_panel down -26 13 -82
+T -31 9 -75 Комната отдыха 2|Допуск 1
+C -40 13 -77 north Комната отдыха 2
+R 2 -42 -92 -23 -76 Комната отдыха 2
+F wall_panel -23 8 -92 -23 13 -76
+F wall_panel -4 8 -92 -4 13 -76
+F wall_panel -23 8 -76 -4 13 -76
+F wall_panel -23 8 -93 -4 13 -93
+F air -14 8 -76 -14 9 -76
+H south 1 -14 8 -76 Буфет
+B office_table south -21 8 -90
+B office_table south -18 8 -90
+B office_table south -15 8 -90
+B office_table south -12 8 -90
+B office_table south -9 8 -90
+B office_table south -6 8 -90
+B office_chair north -21 8 -89
+B office_chair north -18 8 -89
+B office_chair north -15 8 -89
+B office_chair north -12 8 -89
+B office_chair north -9 8 -89
+B office_chair north -6 8 -89
+B office_table south -21 8 -86
+B office_table south -18 8 -86
+B office_table south -15 8 -86
+B office_table south -12 8 -86
+B office_table south -9 8 -86
+B office_table south -6 8 -86
+B office_chair north -21 8 -85
+B office_chair north -18 8 -85
+B office_chair north -15 8 -85
+B office_chair north -12 8 -85
+B office_chair north -9 8 -85
+B office_chair north -6 8 -85
+B office_table south -21 8 -82
+B office_table south -18 8 -82
+B office_table south -15 8 -82
+B office_table south -12 8 -82
+B office_table south -9 8 -82
+B office_table south -6 8 -82
+B office_chair north -21 8 -81
+B office_chair north -18 8 -81
+B office_chair north -15 8 -81
+B office_chair north -12 8 -81
+B office_chair north -9 8 -81
+B office_chair north -6 8 -81
+J eat -21 8 -89
+J eat -18 8 -89
+J eat -15 8 -89
+J eat -12 8 -89
+J eat -9 8 -89
+J eat -6 8 -89
+J eat -21 8 -85
+J eat -18 8 -85
+J eat -15 8 -85
+J eat -12 8 -85
+J eat -9 8 -85
+J eat -6 8 -85
+J eat -21 8 -81
+J eat -18 8 -81
+J eat -15 8 -81
+J eat -12 8 -81
+J eat -9 8 -81
+J eat -6 8 -81
+B vending_machine east -22 8 -90
+B vending_machine east -22 8 -88
+B fridge east -22 8 -86
+B fridge east -22 8 -84
+B water_cooler east -22 8 -82
+B trash_bin east -22 8 -80
+B wall_clock west -5 10 -90
+B potted_plant west -5 8 -88
+B bench west -5 8 -86
+B bench west -5 8 -84
+B potted_plant west -5 8 -82
+B trash_bin west -5 8 -80
+B ceiling_panel down -19 13 -89
+B ceiling_panel down -19 13 -82
+B ceiling_panel down -13 13 -89
+B ceiling_panel down -13 13 -82
+B ceiling_panel down -7 13 -89
+B ceiling_panel down -7 13 -82
+T -12 9 -75 Буфет|Допуск 1
+C -21 13 -77 north Буфет
+R 2 -23 -92 -4 -76 Буфет
+F wall_white 4 8 -92 4 13 -76
+F wall_white 23 8 -92 23 13 -76
+F wall_white 4 8 -76 23 13 -76
+F wall_white 4 8 -93 23 13 -93
+F air 13 8 -76 13 9 -76
+H south 3 13 8 -76 Лаборатория 4
+B lab_bench south 6 8 -92
+B centrifuge south 9 8 -92
+B lab_bench south 12 8 -92
+B chem_tank south 15 8 -92
+B lab_bench south 18 8 -92
+B centrifuge south 21 8 -92
+B lab_bench south 6 8 -86
+B lab_bench south 10 8 -86
+B lab_bench south 14 8 -86
+B lab_bench south 18 8 -86
+B office_chair north 6 8 -85
+B office_chair north 10 8 -85
+B office_chair north 14 8 -85
+B office_chair north 18 8 -85
+B shelf south 6 8 -81
+B shelf south 11 8 -81
+B shelf south 16 8 -81
+B shelf south 21 8 -81
+J scientist 6 8 -91
+J scientist 12 8 -91
+J scientist 6 8 -85
+J scientist 10 8 -85
+J scientist 14 8 -85
+J scientist 18 8 -85
+B whiteboard east 5 10 -90
+B specimen_tank east 5 8 -88
+B specimen_tank east 5 8 -86
+B fume_hood east 5 8 -84
+B fume_hood east 5 8 -82
+B trash_bin east 5 8 -80
+B wall_clock west 22 10 -90
+B gas_cylinders west 22 8 -88
+B fridge west 22 8 -86
+B first_aid west 22 10 -82
+B biohazard_barrel west 22 8 -80
+B ceiling_panel down 8 13 -89
+B ceiling_panel down 8 13 -82
+B ceiling_panel down 14 13 -89
+B ceiling_panel down 14 13 -82
+B ceiling_panel down 20 13 -89
+B ceiling_panel down 20 13 -82
+T 15 9 -75 Лаборатория 4|Допуск 3
+C 6 13 -77 north Лаборатория 4
+R 2 4 -92 23 -76 Лаборатория 4
+F wall_white 23 8 -92 23 13 -76
+F wall_white 42 8 -92 42 13 -76
+F wall_white 23 8 -76 42 13 -76
+F wall_white 23 8 -93 42 13 -93
+F air 32 8 -76 32 9 -76
+H south 2 32 8 -76 Лазарет 2
+B medical_bed north 25 8 -90
+B medical_bed north 28 8 -90
+B medical_bed north 31 8 -90
+B medical_bed north 34 8 -90
+B medical_bed north 37 8 -90
+B medical_bed north 40 8 -90
+B medical_bed north 25 8 -84
+B medical_bed north 28 8 -84
+B medical_bed north 31 8 -84
+B medical_bed north 34 8 -84
+B medical_bed north 37 8 -84
+B medical_bed north 40 8 -84
+B filing_cabinet south 25 8 -80
+B sink south 29 8 -80
+B filing_cabinet south 33 8 -80
+B sink south 37 8 -80
+J medic 26 8 -90
+J medic 29 8 -84
+B first_aid east 24 10 -90
+B fridge east 24 8 -88
+B water_cooler east 24 8 -86
+B trash_bin east 24 8 -82
+B wall_clock west 41 10 -90
+B potted_plant west 41 8 -88
+B bench west 41 8 -86
+B first_aid west 41 10 -84
+B ceiling_panel down 27 13 -89
+B ceiling_panel down 27 13 -82
+B ceiling_panel down 33 13 -89
+B ceiling_panel down 33 13 -82
+B ceiling_panel down 39 13 -89
+B ceiling_panel down 39 13 -82
+T 34 9 -75 Лазарет 2|Допуск 2
+C 25 13 -77 north Лазарет 2
+R 2 23 -92 42 -76 Лазарет 2
+B ceiling_panel down -38 13 -73
+B ceiling_panel down -30 13 -73
+B ceiling_panel down -22 13 -73
+B ceiling_panel down -14 13 -73
+B ceiling_panel down -6 13 -73
+B ceiling_panel down 2 13 -73
+B ceiling_panel down 10 13 -73
+B ceiling_panel down 18 13 -73
+B ceiling_panel down 26 13 -73
+B ceiling_panel down 34 13 -73
+B ceiling_panel down 0 13 -88
+B ceiling_panel down 0 13 -80
+B ceiling_panel down 0 13 -72
+S -20 11 -75 south
+B loudspeaker south -17 11 -75
+B waypoint_patrol north -24 8 -73
+B waypoint_patrol north 24 8 -73
+C -41 13 -73 east Этаж 2: коридор
+F floor -43 -6 -116 43 -6 -70
+F air -42 -5 -115 42 -1 -71
+F wall_concrete -43 -5 -116 43 -1 -116
+F wall_concrete -43 -5 -70 43 -1 -70
+F wall_concrete -43 -5 -116 -43 -1 -70
+F wall_concrete 43 -5 -116 43 -1 -70
+F floor_steel -42 -6 -98 42 -6 -94
+F wall_hazard -42 -5 -115 -42 -1 -99
+F wall_hazard -23 -5 -115 -23 -1 -99
+F wall_hazard -42 -5 -99 -23 -1 -99
+F wall_hazard -42 -5 -116 -23 -1 -116
+F air -33 -5 -99 -33 -4 -99
+H south 4 -33 -5 -99 Аварийный реактор
+B generator south -40 -5 -113
+B generator south -36 -5 -113
+B generator south -32 -5 -113
+B generator south -28 -5 -113
+B generator south -40 -5 -107
+B generator south -36 -5 -107
+B generator south -32 -5 -107
+B generator south -28 -5 -107
+B barrel_red south -40 -5 -102
+B barrel_red south -36 -5 -102
+B barrel_red south -32 -5 -102
+B barrel_red south -28 -5 -102
+J engineer -40 -5 -112
+J engineer -36 -5 -106
+B fire_cabinet east -41 -3 -113
+B gas_cylinders east -41 -5 -111
+B road_barrier east -41 -5 -109
+B road_barrier east -41 -5 -107
+B first_aid west -24 -3 -113
+B gas_cylinders west -24 -5 -111
+B gas_cylinders west -24 -5 -109
+B ceiling_panel down -38 -1 -112
+B ceiling_panel down -38 -1 -105
+B ceiling_panel down -32 -1 -112
+B ceiling_panel down -32 -1 -105
+B ceiling_panel down -26 -1 -112
+B ceiling_panel down -26 -1 -105
+T -31 -4 -98 Аварийный реактор|Допуск 4
+C -40 -1 -100 north Аварийный реактор
+R -1 -42 -115 -23 -99 Аварийный реактор
+F wall_concrete -23 -5 -115 -23 -1 -99
+F wall_concrete -4 -5 -115 -4 -1 -99
+F wall_concrete -23 -5 -99 -4 -1 -99
+F wall_concrete -23 -5 -116 -4 -1 -116
+F air -14 -5 -99 -14 -4 -99
+H south 3 -14 -5 -99 Подземный склад
+B shelf south -21 -5 -115
+B shelf south -18 -5 -115
+B crate south -15 -5 -115
+B shelf south -12 -5 -115
+B shelf south -9 -5 -115
+B crate south -6 -5 -115
+B pallet_boxes south -21 -5 -113
+B barrel_yellow south -17 -5 -113
+B pallet_boxes south -13 -5 -113
+B barrel_yellow south -9 -5 -113
+B shelf south -21 -5 -110
+B shelf south -18 -5 -110
+B crate south -15 -5 -110
+B shelf south -12 -5 -110
+B shelf south -9 -5 -110
+B crate south -6 -5 -110
+B pallet_boxes south -21 -5 -108
+B barrel_yellow south -17 -5 -108
+B pallet_boxes south -13 -5 -108
+B barrel_yellow south -9 -5 -108
+B shelf south -21 -5 -105
+B shelf south -18 -5 -105
+B crate south -15 -5 -105
+B shelf south -12 -5 -105
+B shelf south -9 -5 -105
+B crate south -6 -5 -105
+B pallet_boxes south -21 -5 -103
+B barrel_yellow south -17 -5 -103
+B pallet_boxes south -13 -5 -103
+B barrel_yellow south -9 -5 -103
+J engineer -21 -5 -114
+J guard -18 -5 -109
+B gas_cylinders east -22 -5 -113
+B gas_cylinders east -22 -5 -111
+B fire_cabinet east -22 -3 -107
+B archive_shelf west -5 -5 -113
+B archive_shelf west -5 -5 -111
+B road_barrier west -5 -5 -109
+B trash_bin west -5 -5 -107
+B ceiling_panel down -19 -1 -112
+B ceiling_panel down -19 -1 -105
+B ceiling_panel down -13 -1 -112
+B ceiling_panel down -13 -1 -105
+B ceiling_panel down -7 -1 -112
+B ceiling_panel down -7 -1 -105
+T -12 -4 -98 Подземный склад|Допуск 3
+C -21 -1 -100 north Подземный склад
+R -1 -23 -115 -4 -99 Подземный склад
+F wall_concrete 4 -5 -115 4 -1 -99
+F wall_concrete 23 -5 -115 23 -1 -99
+F wall_concrete 4 -5 -99 23 -1 -99
+F wall_concrete 4 -5 -116 23 -1 -116
+F air 13 -5 -99 13 -4 -99
+H south 1 13 -5 -99 Бункер-укрытие
+B bunk_bed north 6 -5 -114
+B bunk_bed north 9 -5 -114
+B sofa south 12 -5 -115
+B bunk_bed north 15 -5 -114
+B bunk_bed north 18 -5 -114
+B sofa south 21 -5 -115
+B bunk_bed north 6 -5 -109
+B bunk_bed north 9 -5 -109
+B sofa south 12 -5 -110
+B bunk_bed north 15 -5 -109
+B bunk_bed north 18 -5 -109
+B sofa south 21 -5 -110
+B office_table south 6 -5 -105
+B office_table south 10 -5 -105
+B office_table south 14 -5 -105
+B office_table south 18 -5 -105
+B office_chair north 6 -5 -104
+B office_chair north 10 -5 -104
+B office_chair north 14 -5 -104
+B office_chair north 18 -5 -104
+J rec 7 -5 -112
+J rec 10 -5 -112
+J rec 13 -5 -112
+J rec 16 -5 -112
+J rec 19 -5 -112
+J rec 7 -5 -107
+J rec 10 -5 -107
+J rec 13 -5 -107
+J rec 16 -5 -107
+J rec 19 -5 -107
+B potted_plant east 5 -5 -113
+B vending_machine east 5 -5 -111
+B bench east 5 -5 -109
+B notice_board east 5 -3 -107
+B water_cooler east 5 -5 -105
+B wall_clock west 22 -3 -113
+B bench west 22 -5 -111
+B potted_plant west 22 -5 -109
+B trash_bin west 22 -5 -107
+B ceiling_panel down 8 -1 -112
+B ceiling_panel down 8 -1 -105
+B ceiling_panel down 14 -1 -112
+B ceiling_panel down 14 -1 -105
+B ceiling_panel down 20 -1 -112
+B ceiling_panel down 20 -1 -105
+T 15 -4 -98 Бункер-укрытие|Допуск 1
+C 6 -1 -100 north Бункер-укрытие
+R -1 4 -115 23 -99 Бункер-укрытие
+F wall_panel_dark 23 -5 -115 23 -1 -99
+F wall_panel_dark 42 -5 -115 42 -1 -99
+F wall_panel_dark 23 -5 -99 42 -1 -99
+F wall_panel_dark 23 -5 -116 42 -1 -116
+F air 32 -5 -99 32 -4 -99
+H south 4 32 -5 -99 Серверный бункер
+B server_rack south 25 -5 -114
+B server_rack south 27 -5 -114
+B server_rack south 29 -5 -114
+B server_rack south 31 -5 -114
+B server_rack south 33 -5 -114
+B server_rack south 35 -5 -114
+B server_rack south 37 -5 -114
+B server_rack south 39 -5 -114
+B server_rack south 25 -5 -110
+B server_rack south 27 -5 -110
+B server_rack south 29 -5 -110
+B server_rack south 31 -5 -110
+B server_rack south 33 -5 -110
+B server_rack south 35 -5 -110
+B server_rack south 37 -5 -110
+B server_rack south 39 -5 -110
+B server_rack south 25 -5 -106
+B server_rack south 27 -5 -106
+B server_rack south 29 -5 -106
+B server_rack south 31 -5 -106
+B server_rack south 33 -5 -106
+B server_rack south 35 -5 -106
+B server_rack south 37 -5 -106
+B server_rack south 39 -5 -106
+J engineer 25 -5 -113
+J scientist 27 -5 -109
+B fire_cabinet east 24 -3 -113
+B trash_bin east 24 -5 -111
+B wall_clock west 41 -3 -113
+B water_cooler west 41 -5 -111
+B ceiling_panel down 27 -1 -112
+B ceiling_panel down 27 -1 -105
+B ceiling_panel down 33 -1 -112
+B ceiling_panel down 33 -1 -105
+B ceiling_panel down 39 -1 -112
+B ceiling_panel down 39 -1 -105
+T 34 -4 -98 Серверный бункер|Допуск 4
+C 25 -1 -100 north Серверный бункер
+R -1 23 -115 42 -99 Серверный бункер
+B ceiling_panel down -38 -1 -96
+B ceiling_panel down -30 -1 -96
+B ceiling_panel down -22 -1 -96
+B ceiling_panel down -14 -1 -96
+B ceiling_panel down -6 -1 -96
+B ceiling_panel down 2 -1 -96
+B ceiling_panel down 10 -1 -96
+B ceiling_panel down 18 -1 -96
+B ceiling_panel down 26 -1 -96
+B ceiling_panel down 34 -1 -96
+B ceiling_panel down 0 -1 -111
+B ceiling_panel down 0 -1 -103
+B ceiling_panel down 0 -1 -95
+S -20 -2 -98 south
+B loudspeaker south -17 -2 -98
+B waypoint_patrol north -24 -5 -96
+B waypoint_patrol north 24 -5 -96
+C -41 -1 -96 east Этаж -1: коридор
+F floor_steel -42 -6 -75 42 -6 -71
+F wall_panel_dark -42 -5 -92 -42 -1 -76
+F wall_panel_dark -23 -5 -92 -23 -1 -76
+F wall_panel_dark -42 -5 -76 -23 -1 -76
+F wall_panel_dark -42 -5 -93 -23 -1 -93
+F air -33 -5 -76 -33 -4 -76
+H south 4 -33 -5 -76 Арсенал МОГ
+B locker south -40 -5 -92
+B ammo_crate south -38 -5 -92
+B shelf south -36 -5 -92
+B locker south -34 -5 -92
+B ammo_crate south -32 -5 -92
+B shelf south -30 -5 -92
+B locker south -28 -5 -92
+B ammo_crate south -26 -5 -92
+B locker south -40 -5 -86
+B ammo_crate south -38 -5 -86
+B shelf south -36 -5 -86
+B locker south -34 -5 -86
+B ammo_crate south -32 -5 -86
+B shelf south -30 -5 -86
+B locker south -28 -5 -86
+B ammo_crate south -26 -5 -86
+J mtf -40 -5 -91
+J mtf -36 -5 -85
+J guard -38 -5 -91
+B fire_cabinet east -41 -3 -90
+B bench east -41 -5 -88
+B first_aid east -41 -3 -86
+B wall_clock west -24 -3 -90
+B road_barrier west -24 -5 -88
+B road_barrier west -24 -5 -86
+B ceiling_panel down -38 -1 -89
+B ceiling_panel down -38 -1 -82
+B ceiling_panel down -32 -1 -89
+B ceiling_panel down -32 -1 -82
+B ceiling_panel down -26 -1 -89
+B ceiling_panel down -26 -1 -82
+T -31 -4 -75 Арсенал МОГ|Допуск 4
+C -40 -1 -77 north Арсенал МОГ
+R -1 -42 -92 -23 -76 Арсенал МОГ
+F wall_panel_dark -23 -5 -92 -23 -1 -76
+F wall_panel_dark -4 -5 -92 -4 -1 -76
+F wall_panel_dark -23 -5 -76 -4 -1 -76
+F wall_panel_dark -23 -5 -93 -4 -1 -93
+F air -14 -5 -76 -14 -4 -76
+H south 4 -14 -5 -76 Казарма глубокого резерва
+B bunk_bed north -21 -5 -91
+B locker south -19 -5 -92
+B bunk_bed north -17 -5 -91
+B locker south -15 -5 -92
+B bunk_bed north -13 -5 -91
+B locker south -11 -5 -92
+B bunk_bed north -9 -5 -91
+B locker south -7 -5 -92
+B bunk_bed north -21 -5 -87
+B locker south -19 -5 -88
+B bunk_bed north -17 -5 -87
+B locker south -15 -5 -88
+B bunk_bed north -13 -5 -87
+B locker south -11 -5 -88
+B bunk_bed north -9 -5 -87
+B locker south -7 -5 -88
+B bunk_bed north -21 -5 -83
+B locker south -19 -5 -84
+B bunk_bed north -17 -5 -83
+B locker south -15 -5 -84
+B bunk_bed north -13 -5 -83
+B locker south -11 -5 -84
+B bunk_bed north -9 -5 -83
+B locker south -7 -5 -84
+B ammo_crate south -21 -5 -80
+B ammo_crate south -18 -5 -80
+B ammo_crate south -15 -5 -80
+B ammo_crate south -12 -5 -80
+B ammo_crate south -9 -5 -80
+B ammo_crate south -6 -5 -80
+J mtf -20 -5 -91
+J mtf -16 -5 -87
+B whiteboard east -22 -3 -90
+B water_cooler east -22 -5 -88
+B bench east -22 -5 -86
+B bench east -22 -5 -84
+B first_aid east -22 -3 -82
+B wall_clock west -5 -3 -90
+B notice_board west -5 -3 -88
+B fire_cabinet west -5 -3 -86
+B trash_bin west -5 -5 -84
+B ceiling_panel down -19 -1 -89
+B ceiling_panel down -19 -1 -82
+B ceiling_panel down -13 -1 -89
+B ceiling_panel down -13 -1 -82
+B ceiling_panel down -7 -1 -89
+B ceiling_panel down -7 -1 -82
+T -12 -4 -75 Казарма глубокого резерва|Допуск 4
+C -21 -1 -77 north Казарма глубокого резерва
+R -1 -23 -92 -4 -76 Казарма глубокого резерва
+F wall_hazard 4 -5 -92 4 -1 -76
+F wall_hazard 23 -5 -92 23 -1 -76
+F wall_hazard 4 -5 -76 23 -1 -76
+F wall_hazard 4 -5 -93 23 -1 -93
+F air 13 -5 -76 13 -4 -76
+H south 3 13 -5 -76 Химическое хранилище
+B chem_tank south 6 -5 -92
+B barrel_yellow south 9 -5 -92
+B barrel_red south 12 -5 -92
+B chem_tank south 15 -5 -92
+B barrel_yellow south 18 -5 -92
+B barrel_red south 21 -5 -92
+B chem_tank south 6 -5 -86
+B barrel_yellow south 9 -5 -86
+B barrel_red south 12 -5 -86
+B chem_tank south 15 -5 -86
+B barrel_yellow south 18 -5 -86
+B barrel_red south 21 -5 -86
+J scientist 6 -5 -91
+J scientist 9 -5 -85
+B biohazard_barrel east 5 -5 -90
+B biohazard_barrel east 5 -5 -88
+B gas_cylinders east 5 -5 -86
+B fume_hood east 5 -5 -84
+B fire_cabinet east 5 -3 -82
+B first_aid west 22 -3 -90
+B specimen_tank west 22 -5 -88
+B specimen_tank west 22 -5 -86
+B road_barrier west 22 -5 -84
+B ceiling_panel down 8 -1 -89
+B ceiling_panel down 8 -1 -82
+B ceiling_panel down 14 -1 -89
+B ceiling_panel down 14 -1 -82
+B ceiling_panel down 20 -1 -89
+B ceiling_panel down 20 -1 -82
+T 15 -4 -75 Химическое хранилище|Допуск 3
+C 6 -1 -77 north Химическое хранилище
+R -1 4 -92 23 -76 Химическое хранилище
+F wall_red 23 -5 -92 23 -1 -76
+F wall_red 42 -5 -92 42 -1 -76
+F wall_red 23 -5 -76 42 -1 -76
+F wall_red 23 -5 -93 42 -1 -93
+F air 32 -5 -76 32 -4 -76
+H south 5 32 -5 -76 Лаборатория Кетер
+B lab_bench south 25 -5 -92
+B centrifuge south 28 -5 -92
+B lab_bench south 31 -5 -92
+B chem_tank south 34 -5 -92
+B lab_bench south 37 -5 -92
+B centrifuge south 40 -5 -92
+B lab_bench south 25 -5 -86
+B lab_bench south 29 -5 -86
+B lab_bench south 33 -5 -86
+B lab_bench south 37 -5 -86
+B office_chair north 25 -5 -85
+B office_chair north 29 -5 -85
+B office_chair north 33 -5 -85
+B office_chair north 37 -5 -85
+B shelf south 25 -5 -81
+B shelf south 30 -5 -81
+B shelf south 35 -5 -81
+B shelf south 40 -5 -81
+J scientist 25 -5 -91
+J scientist 31 -5 -91
+J scientist 25 -5 -85
+J scientist 29 -5 -85
+J scientist 33 -5 -85
+J scientist 37 -5 -85
+B whiteboard east 24 -3 -90
+B specimen_tank east 24 -5 -88
+B specimen_tank east 24 -5 -86
+B fume_hood east 24 -5 -84
+B fume_hood east 24 -5 -82
+B trash_bin east 24 -5 -80
+B wall_clock west 41 -3 -90
+B gas_cylinders west 41 -5 -88
+B fridge west 41 -5 -86
+B first_aid west 41 -3 -82
+B biohazard_barrel west 41 -5 -80
+B ceiling_panel down 27 -1 -89
+B ceiling_panel down 27 -1 -82
+B ceiling_panel down 33 -1 -89
+B ceiling_panel down 33 -1 -82
+B ceiling_panel down 39 -1 -89
+B ceiling_panel down 39 -1 -82
+T 34 -4 -75 Лаборатория Кетер|Допуск 5
+C 25 -1 -77 north Лаборатория Кетер
+R -1 23 -92 42 -76 Лаборатория Кетер
+B ceiling_panel down -38 -1 -73
+B ceiling_panel down -30 -1 -73
+B ceiling_panel down -22 -1 -73
+B ceiling_panel down -14 -1 -73
+B ceiling_panel down -6 -1 -73
+B ceiling_panel down 2 -1 -73
+B ceiling_panel down 10 -1 -73
+B ceiling_panel down 18 -1 -73
+B ceiling_panel down 26 -1 -73
+B ceiling_panel down 34 -1 -73
+B ceiling_panel down 0 -1 -88
+B ceiling_panel down 0 -1 -80
+B ceiling_panel down 0 -1 -72
+S -20 -2 -75 south
+B loudspeaker south -17 -2 -75
+B waypoint_patrol north -24 -5 -73
+B waypoint_patrol north 24 -5 -73
+C -41 -1 -73 east Этаж -1: коридор
+F air -3 7 -79 -2 7 -75
+F stairs_n -3 1 -73 -2 1 -73
+F stairs_n -3 2 -74 -2 2 -74
+F stairs_n -3 3 -75 -2 3 -75
+F stairs_n -3 4 -76 -2 4 -76
+F stairs_n -3 5 -77 -2 5 -77
+F stairs_n -3 6 -78 -2 6 -78
+F stairs_n -3 7 -79 -2 7 -79
+F air 2 0 -84 3 0 -80
+F stairs_n 2 -1 -84 3 -1 -84
+F stairs_n 2 -2 -83 3 -2 -83
+F stairs_n 2 -3 -82 3 -3 -82
+F stairs_n 2 -4 -81 3 -4 -81
+F stairs_n 2 -5 -80 3 -5 -80
+B waypoint_patrol north 0 8 -81
+B waypoint_patrol north 0 -5 -77
+T -1 2 -71 ЛЕСТНИЦА|на 2 этаж
+T 1 2 -87 ЛЕСТНИЦА|на -1 этаж
+N npc_scientist -33 8 -96
+N npc_scientist -12 8 -96
+N npc_guard 9 8 -96
+N npc_engineer 30 8 -96
+N npc_scientist -33 8 -73
+N npc_medic -12 8 -73
+N npc_scientist 9 8 -73
+N npc_guard 30 8 -73
+N npc_mtf -33 -5 -96
+N npc_guard -12 -5 -96
+N npc_engineer 9 -5 -96
+N npc_mechanic 30 -5 -96
+N npc_mtf -33 -5 -73
+N npc_mtf -12 -5 -73
+N npc_scientist 9 -5 -73
+N npc_scientist 30 -5 -73
+B site_terminal south -30 1 -34
+B site_terminal south -16 1 -34

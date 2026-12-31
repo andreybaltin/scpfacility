@@ -44,7 +44,9 @@ public class SyncedBlock extends Block {
             world.setBlock(pos, state.setValue(BlockStateProperties.LIT, on), 2);
         }
         // the wail lasts just under 3 s, so start it every third second
-        if (siren && on && world.getGameTime() / 20 % 4 == 0) {
+        FacilityData data = FacilityData.get(world);
+        // first the voice says what has happened, only then the sirens wail
+        if (siren && on && world.getGameTime() / 20 % 4 == 0 && !(data.alarm() && data.voiceSpeaking(world.getGameTime()))) {
             world.playSound(null, pos, Registry.SIREN_SOUND.get(), SoundCategory.BLOCKS, 4.0F, 1.0F);
         }
         world.getBlockTicks().scheduleTick(pos, this, 20);

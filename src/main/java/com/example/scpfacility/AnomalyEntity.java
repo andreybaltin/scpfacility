@@ -74,7 +74,31 @@ public class AnomalyEntity extends CreatureEntity {
         return home;
     }
 
+    /** The chamber it was first put into, for bringing it back. */
+    BlockPos chamber;
+
+    /** Puts a loose anomaly back into its chamber. */
+    void recontain() {
+        if (chamber == null || home != null) return;
+        setTarget(null);
+        getNavigation().stop();
+        moveTo(chamber.getX() + 0.5, chamber.getY(), chamber.getZ() + 0.5, yRot, 0);
+        contain(chamber);
+        setHealth(getMaxHealth());
+    }
+
+    /** The chamber failed. */
+    void breakOut() {
+        home = null;
+        FacilityData data = FacilityData.get((ServerWorld) level);
+        data.count("breaches");
+        data.log("breach", getType().getDescription());
+        data.report(blockPosition());
+        data.setAlarm(true);
+    }
+
     public void contain(BlockPos pos) {
+        chamber = pos.immutable();
         home = pos.immutable();
     }
 
@@ -92,12 +116,39 @@ public class AnomalyEntity extends CreatureEntity {
     public void addAdditionalSaveData(net.minecraft.nbt.CompoundNBT tag) {
         super.addAdditionalSaveData(tag);
         if (home != null) tag.putLong("home", home.asLong());
+        if (chamber != null) tag.putLong("chamber", chamber.asLong());
     }
 
     @Override
     public void readAdditionalSaveData(net.minecraft.nbt.CompoundNBT tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("home")) home = BlockPos.of(tag.getLong("home"));
+        if (tag.contains("chamber")) chamber = BlockPos.of(tag.getLong("chamber"));
+        else chamber = home;
+    }
+
+    /** Behind the glass: it watches whoever comes near, and the dangerous ones throw themselves at them. */
+    private void notice() {
+        Kind kind = kind();
+        LivingEntity viewer = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(12),
+                        e -> (e instanceof NpcEntity || e instanceof PlayerEntity && !e.isSpectator()) && e.isAlive())
+                .stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
+        boolean angry = viewer != null && (kind.hostile || kind == Kind.SCP_096) && !watched;
+        setAggressive(angry);
+        if (viewer == null || watched) return;
+        getLookControl().setLookAt(viewer.getX(), viewer.getEyeY(), viewer.getZ());
+        // as near to them as the chamber allows
+        double x = net.minecraft.util.math.MathHelper.clamp(viewer.getX(), home.getX() - 2.5, home.getX() + 3.5);
+        double z = net.minecraft.util.math.MathHelper.clamp(viewer.getZ(), home.getZ() - 4, home.getZ() + 6.5);
+        getNavigation().moveTo(x, home.getY(), z, angry ? 1.0 : 0.6);
+        if (angry && tickCount % 60 < 10 && distanceToSqr(viewer) < 64) {
+            swing(net.minecraft.util.Hand.MAIN_HAND);
+            level.playSound(null, blockPosition(), net.minecraft.util.SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR,
+                    net.minecraft.util.SoundCategory.HOSTILE, 0.5F, 0.6F);
+            ((ServerWorld) level).sendParticles(ParticleTypes.ANGRY_VILLAGER, getX(), getY() + getBbHeight(), getZ(), 3, 0.3, 0.2, 0.3, 0);
+        } else if (kind == Kind.SCP_999 && tickCount % 40 < 10) {
+            ((ServerWorld) level).sendParticles(ParticleTypes.HEART, getX(), getY() + 1.2, getZ(), 2, 0.3, 0.2, 0.3, 0);
+        }
     }
 
     private boolean looksAt(LivingEntity viewer, double sharpness) {
@@ -131,6 +182,7 @@ public class AnomalyEntity extends CreatureEntity {
         goalSelector.addGoal(0, new SwimGoal(this));
         goalSelector.addGoal(6, new WaterAvoidingRandomWalkingGoal(this, 0.8));
         goalSelector.addGoal(7, new LookAtGoal(this, PlayerEntity.class, 8));
+        goalSelector.addGoal(8, new LookAtGoal(this, NpcEntity.class, 8));
         if (kind == Kind.GLASS_DEER) {
             goalSelector.addGoal(2, new AvoidEntityGoal<>(this, PlayerEntity.class, 8, 1.0, 1.3));
             return;
@@ -157,15 +209,16 @@ public class AnomalyEntity extends CreatureEntity {
         Kind kind = kind();
         if (home != null && blockPosition().distSqr(home) > 144) {
             // it got out of the chamber
-            home = null;
-            FacilityData.get((ServerWorld) level).count("breaches");
-            FacilityData.get((ServerWorld) level).setAlarm(true);
-            FacilityData.get((ServerWorld) level).report(blockPosition());
+            breakOut();
         }
+        if (home != null && tickCount % 10 == 0) notice();
         if (kind == Kind.SCP_173) {
             boolean before = watched;
+            // the staff have to blink now and then; that is when it moves
+            boolean blink = level.getGameTime() % 100 < 15;
             watched = !level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(32),
-                    e -> (e instanceof PlayerEntity && !e.isSpectator() || e instanceof NpcEntity) && e.isAlive() && looksAt(e, 0.5)).isEmpty();
+                    e -> (e instanceof PlayerEntity && !e.isSpectator() || e instanceof NpcEntity && !blink) && e.isAlive()
+                            && looksAt(e, 0.5)).isEmpty();
             if (watched) {
                 getNavigation().stop();
                 setDeltaMovement(0, getDeltaMovement().y, 0);
@@ -173,8 +226,9 @@ public class AnomalyEntity extends CreatureEntity {
                 playSound(net.minecraft.util.SoundEvents.GRINDSTONE_USE, 1.0F, 0.6F);
             }
         } else if (kind == Kind.SCP_096 && home == null && tickCount % 5 == 0 && getTarget() == null) {
-            for (PlayerEntity player : level.getEntitiesOfClass(PlayerEntity.class, getBoundingBox().inflate(32),
-                    p -> !p.isCreative() && !p.isSpectator() && looksAt(p, 0.985))) {
+            for (LivingEntity player : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(32),
+                    p -> (p instanceof NpcEntity || p instanceof PlayerEntity && !((PlayerEntity) p).isCreative() && !p.isSpectator())
+                            && p.isAlive() && looksAt(p, 0.985))) {
                 setTarget(player);
                 playSound(net.minecraft.util.SoundEvents.GHAST_SCREAM, 2.0F, 0.8F);
                 addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 600, 2));

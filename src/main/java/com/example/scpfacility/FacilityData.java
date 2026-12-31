@@ -31,6 +31,42 @@ public class FacilityData extends WorldSavedData {
     private final Map<String, Integer> stats = new HashMap<>();
     final java.util.List<Missions.Mission> missions = new ArrayList<>();
     int nextMission = 1;
+    Alert alert = Alert.GREEN;
+    boolean reactorOn = true, cooling = true;
+    int reactorPower = 80, reactorTemp = 600, source;
+    int points;
+    final Map<String, Integer> studied = new HashMap<>();
+    Experiments.Running experiment;
+    /** The newest entries first: {"hour", "key", "args"} with the arguments as JSON text. */
+    final java.util.ArrayDeque<CompoundNBT> journal = new java.util.ArrayDeque<>();
+    final int[][] history = new int[3][24];
+    /** Rooms of the built base: floor, x1, z1, x2, z2 and the name, for the map. */
+    final java.util.List<String> rooms = new ArrayList<>();
+    private long hourOffsetTime;
+
+    void log(String key, net.minecraft.util.text.ITextComponent... args) {
+        CompoundNBT entry = new CompoundNBT();
+        entry.putInt("hour", (int) ((hourOffsetTime / 1000 + 6) % 24));
+        entry.putString("key", key);
+        ListNBT list = new ListNBT();
+        for (net.minecraft.util.text.ITextComponent arg : args) {
+            list.add(net.minecraft.nbt.StringNBT.valueOf(net.minecraft.util.text.ITextComponent.Serializer.toJson(arg)));
+        }
+        entry.put("args", list);
+        journal.addFirst(entry);
+        while (journal.size() > 60) journal.removeLast();
+        setDirty();
+    }
+
+    void clock(long dayTime) {
+        hourOffsetTime = dayTime;
+    }
+
+    void sample(int series, int value) {
+        System.arraycopy(history[series], 1, history[series], 0, history[series].length - 1);
+        history[series][history[series].length - 1] = value;
+        setDirty();
+    }
     private String code = "0000";
     private boolean lights = true;
     private boolean alarm = false;
@@ -128,6 +164,12 @@ public class FacilityData extends WorldSavedData {
 
     public void report(BlockPos pos) { breach = pos.immutable(); }
 
+    void resetStats() {
+        stats.clear();
+        journal.clear();
+        setDirty();
+    }
+
     public int stat(String key) {
         return stats.getOrDefault(key, 0);
     }
@@ -137,8 +179,23 @@ public class FacilityData extends WorldSavedData {
         setDirty();
     }
 
+    /** Game time the running alarm began, -1 until the announcement has started. */
+    long alarmSince = -1;
+    /** Ticks a voice takes: the sirens wait, and pause again whenever it is repeated. */
+    static final int VOICE = 210, REPEAT = 600;
+
+    boolean voiceSpeaking(long now) {
+        return alarmSince < 0 || Math.floorMod(now - alarmSince, (long) REPEAT) < VOICE;
+    }
+
     public void setAlarm(boolean value) {
         if (value && !alarm) count("alarms");
+        if (value != alarm) {
+            alarmSince = -1;
+            log(value ? "alarm" : "clear");
+        }
+        if (!value) alert = Alert.GREEN;
+        else if (alert.ordinal() < Alert.ORANGE.ordinal()) alert = Alert.ORANGE;
         alarm = value;
         if (!value) breach = null;
         setDirty();
@@ -178,9 +235,12 @@ public class FacilityData extends WorldSavedData {
 
     public void setLockdown(ServerWorld world, boolean value) {
         if (value && !lockdown) count("lockdowns");
+        if (value != lockdown) alarmSince = -1;
         lockdown = value;
         granted.clear();
         alarm = value;
+        alert = value ? Alert.LOCKDOWN : Alert.GREEN;
+        log(value ? "lockdown" : "clear");
         if (value) setDoors(world, false);
         setDirty();
     }
@@ -214,6 +274,28 @@ public class FacilityData extends WorldSavedData {
             CompoundNBT entry = broken.getCompound(i);
             damage.put(BlockPos.of(entry.getLong("pos")), net.minecraft.nbt.NBTUtil.readBlockState(entry.getCompound("state")));
         }
+        alert = Alert.values()[Math.floorMod(tag.getInt("alert"), Alert.values().length)];
+        if (tag.contains("reactorOn")) {
+            reactorOn = tag.getBoolean("reactorOn");
+            cooling = tag.getBoolean("cooling");
+            reactorPower = tag.getInt("reactorPower");
+            reactorTemp = tag.getInt("reactorTemp");
+            source = Math.floorMod(tag.getInt("source"), 3);
+        }
+        points = tag.getInt("points");
+        studied.clear();
+        for (String key : tag.getCompound("studied").getAllKeys()) studied.put(key, tag.getCompound("studied").getInt(key));
+        experiment = tag.contains("experiment") ? Experiments.Running.load(tag.getCompound("experiment")) : null;
+        journal.clear();
+        ListNBT entries = tag.getList("journal", 10);
+        for (int i = 0; i < entries.size(); i++) journal.add(entries.getCompound(i));
+        for (int i = 0; i < history.length; i++) {
+            int[] saved = tag.getIntArray("history" + i);
+            if (saved.length == history[i].length) System.arraycopy(saved, 0, history[i], 0, saved.length);
+        }
+        rooms.clear();
+        ListNBT plan = tag.getList("rooms", 8);
+        for (int i = 0; i < plan.size(); i++) rooms.add(plan.getString(i));
         stats.clear();
         CompoundNBT counters = tag.getCompound("stats");
         for (String key : counters.getAllKeys()) stats.put(key, counters.getInt(key));
@@ -260,6 +342,24 @@ public class FacilityData extends WorldSavedData {
         CompoundNBT counters = new CompoundNBT();
         stats.forEach(counters::putInt);
         tag.put("stats", counters);
+        tag.putInt("alert", alert.ordinal());
+        tag.putBoolean("reactorOn", reactorOn);
+        tag.putBoolean("cooling", cooling);
+        tag.putInt("reactorPower", reactorPower);
+        tag.putInt("reactorTemp", reactorTemp);
+        tag.putInt("source", source);
+        tag.putInt("points", points);
+        CompoundNBT done = new CompoundNBT();
+        studied.forEach(done::putInt);
+        tag.put("studied", done);
+        if (experiment != null) tag.put("experiment", experiment.save());
+        ListNBT entries = new ListNBT();
+        entries.addAll(journal);
+        tag.put("journal", entries);
+        for (int i = 0; i < history.length; i++) tag.putIntArray("history" + i, history[i]);
+        ListNBT plan = new ListNBT();
+        for (String room : rooms) plan.add(net.minecraft.nbt.StringNBT.valueOf(room));
+        tag.put("rooms", plan);
         ListNBT going = new ListNBT();
         for (Missions.Mission mission : missions) going.add(mission.save());
         tag.put("missions", going);

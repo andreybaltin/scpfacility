@@ -207,6 +207,7 @@ public class Missions {
         }
         data.missions.remove(m);
         data.count(success ? "missions_done" : "missions_failed");
+        data.log(success ? "mission_done" : "mission_failed", name(m.type));
         data.setDirty();
         Announcer.play(world, Registry.voice(success ? "mission_done" : "mission_failed"));
         if (success) {
