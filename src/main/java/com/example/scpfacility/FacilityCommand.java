@@ -48,7 +48,7 @@ public class FacilityCommand {
                     return 0;
                 })))
                 .then(Commands.literal("system").then(Commands.argument("section",
-                        com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> site(c.getSource(),
+                        com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> site(c.getSource(),
                         com.mojang.brigadier.arguments.StringArgumentType.getString(c, "section"), ""))))
                 .then(Commands.literal("run").then(Commands.argument("command",
                         com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> site(c.getSource(), "",
