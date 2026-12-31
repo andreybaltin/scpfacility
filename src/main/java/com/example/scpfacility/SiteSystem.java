@@ -203,7 +203,7 @@ public class SiteSystem {
     }
 
     private static void labs(SitePage page, ServerWorld world, FacilityData data, BlockPos centre, String detail) {
-        page.row(tr("points")).value(Integer.toString(data.points)).color(ACCENT)
+        page.row(tr("points")).value(Integer.toString(data.research)).color(ACCENT)
                 .button(tr("buy_medkit"), "buy medkit").button(tr("buy_egg"), "buy egg");
         if (data.experiment != null) {
             Experiments.Running r = data.experiment;
@@ -404,10 +404,10 @@ public class SiteSystem {
                     return null;
                 case "buy": {
                     int price = arg.equals("egg") ? 60 : 20;
-                    if (data.points < price) return tr("no_points", price);
+                    if (data.research < price) return tr("no_points", price);
                     String[] eggs = {"quartz_crab", "lantern_wisp", "magnet_knot", "ink_slug", "spring_hopper", "moss_giant", "frost_shade", "glass_deer", "warm_stone"};
                     if (player == null) return null;
-                    data.points -= price;
+                    data.research -= price;
                     give(player, arg.equals("egg") ? eggs[world.random.nextInt(eggs.length)] + "_spawn_egg" : "medkit", 1);
                     data.setDirty();
                     return null;

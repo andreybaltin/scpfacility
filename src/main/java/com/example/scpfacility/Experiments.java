@@ -185,7 +185,7 @@ public class Experiments {
             goBack(world, data, r, subject);
         }
         int points = r.test.points * (hostile ? 2 : 1);
-        data.points += points;
+        data.research += points;
         data.studied.merge(r.kind.id(), 1, Integer::sum);
         data.count("experiments");
         data.experiment = null;

@@ -34,7 +34,7 @@ public class FacilityData extends WorldSavedData {
     Alert alert = Alert.GREEN;
     boolean reactorOn = true, cooling = true;
     int reactorPower = 80, reactorTemp = 600, source;
-    int points;
+    int research;
     final Map<String, Integer> studied = new HashMap<>();
     Experiments.Running experiment;
     /** The newest entries first: {"hour", "key", "args"} with the arguments as JSON text. */
@@ -282,7 +282,7 @@ public class FacilityData extends WorldSavedData {
             reactorTemp = tag.getInt("reactorTemp");
             source = Math.floorMod(tag.getInt("source"), 3);
         }
-        points = tag.getInt("points");
+        research = tag.getInt("points");
         studied.clear();
         for (String key : tag.getCompound("studied").getAllKeys()) studied.put(key, tag.getCompound("studied").getInt(key));
         experiment = tag.contains("experiment") ? Experiments.Running.load(tag.getCompound("experiment")) : null;
@@ -348,7 +348,7 @@ public class FacilityData extends WorldSavedData {
         tag.putInt("reactorPower", reactorPower);
         tag.putInt("reactorTemp", reactorTemp);
         tag.putInt("source", source);
-        tag.putInt("points", points);
+        tag.putInt("points", research);
         CompoundNBT done = new CompoundNBT();
         studied.forEach(done::putInt);
         tag.put("studied", done);
