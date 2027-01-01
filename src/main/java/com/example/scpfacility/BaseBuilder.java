@@ -186,6 +186,8 @@ public class BaseBuilder {
                 // "E entity x y z": a creature of the game itself
                 net.minecraft.entity.EntityType<?> type = net.minecraftforge.registries.ForgeRegistries.ENTITIES.getValue(
                         new net.minecraft.util.ResourceLocation(p[1]));
+                // far parts of a big town may not be loaded yet
+                world.getChunkAt(at(p, 2));
                 type.spawn(world, (net.minecraft.item.ItemStack) null, null, at(p, 2),
                         net.minecraft.entity.SpawnReason.STRUCTURE, false, false);
                 break;

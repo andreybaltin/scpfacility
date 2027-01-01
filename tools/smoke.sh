@@ -16,7 +16,6 @@ say() { kill -0 $server 2>/dev/null || { echo "server died"; grep -n -A30 -m3 "E
 wait_for 'Done (' 300
 say "forceload add -170 -220 -1 40"
 say "forceload add 0 -220 170 40" 5
-say "forceload add 230 -120 370 5" 5
 say "execute positioned 0 4 10 run facility build"
 wait_for 'Facility built' 600
 sleep 30
@@ -43,8 +42,8 @@ say "execute positioned 0 9 -60 run facility status" 3
 for v in car bus helicopter transport_plane fighter_jet excavator forklift; do say "summon scpfacility:vehicle_$v 0 13 30"; done
 sleep 10
 say "summon scpfacility:rocket 0 30 30 {Motion:[0.0,-1.0,0.0]}" 5
-say "execute positioned 300 4 10 run facility city"
-wait_for 'City built' 400
+say "execute positioned 600 4 10 run facility city"
+wait_for 'City built' 900
 say "save-all" 10
 say "stop"
 wait $server || true

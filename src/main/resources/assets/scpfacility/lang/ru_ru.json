@@ -547,6 +547,6 @@
  "screen.scpfacility.rockets": "Ракеты: %s  (левая кнопка мыши)",
  "entity.scpfacility.rocket": "Ракета",
  "block.scpfacility.city_builder": "Строитель города",
- "message.scpfacility.city_confirm": "Нажмите ещё раз, чтобы построить город к северу от блока (133×115 блоков, всё там будет снесено).",
+ "message.scpfacility.city_confirm": "Нажмите ещё раз, чтобы построить город к северу от блока (399×230 блоков, всё там будет снесено). Стройка займёт несколько минут.",
  "message.scpfacility.city_built": "Город построен."
 }
